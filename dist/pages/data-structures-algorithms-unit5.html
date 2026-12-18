@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5: Graphs and Hashing, Data Structure & Algorithms</title>
+<meta name="description" content="Graphs and Hashing notes for Data Structure & Algorithms">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../data-structures-algorithms.html">Back to Data Structure & Algorithms</a></p><div class="prose"><h1>Unit 5: Graphs and Hashing</h1>
+<p><strong>Course:</strong> Data Structures &amp; Algorithms (CTBL-PCC-301)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 06 Hours (15% of total)</p>
+<hr>
+<h2>1. Introduction to Graphs</h2>
+<p>A <strong>graph</strong> is a non-linear data structure consisting of <strong>vertices (nodes)</strong> connected by <strong>edges</strong>.</p>
+<p><strong>Formally:</strong> G = (V, E) where V is a set of vertices and E is a set of edges.</p>
+<h3>1.1 Types of Graphs</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Undirected Graph</strong></td>
+<td>Edges have no direction (A ↔ B)</td>
+</tr>
+<tr>
+<td><strong>Directed Graph (Digraph)</strong></td>
+<td>Edges have direction (A → B)</td>
+</tr>
+<tr>
+<td><strong>Weighted Graph</strong></td>
+<td>Edges have weights/values</td>
+</tr>
+<tr>
+<td><strong>Unweighted Graph</strong></td>
+<td>All edges are equal</td>
+</tr>
+<tr>
+<td><strong>Cyclic Graph</strong></td>
+<td>Contains a cycle</td>
+</tr>
+<tr>
+<td><strong>Acyclic Graph</strong></td>
+<td>No cycles</td>
+</tr>
+<tr>
+<td><strong>Tree</strong></td>
+<td>Connected acyclic graph</td>
+</tr>
+<tr>
+<td><strong>Complete Graph</strong></td>
+<td>Every vertex connected to every other</td>
+</tr>
+<tr>
+<td><strong>Bipartite Graph</strong></td>
+<td>Vertices divided into 2 sets, edges only between sets</td>
+</tr>
+<tr>
+<td><strong>Dense Graph</strong></td>
+<td>Many edges (close to V²)</td>
+</tr>
+<tr>
+<td><strong>Sparse Graph</strong></td>
+<td>Few edges (close to V)</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Undirected Graph:           Directed Graph:           Weighted Graph:
+
+    A --- B                  A → B                    A --5-- B
+    |     |                  ↓     ↑                  |     |
+    C --- D                  C ←— D                  3|     |2
+                                                    ↓     ↓
+                                                   (E) --1--
+</code></pre>
+<h3>1.2 Graph Terminology</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Vertex (Node)</strong></td>
+<td>Basic unit of a graph</td>
+</tr>
+<tr>
+<td><strong>Edge</strong></td>
+<td>Connection between two vertices</td>
+</tr>
+<tr>
+<td><strong>Degree</strong></td>
+<td>Number of edges connected to a vertex</td>
+</tr>
+<tr>
+<td><strong>In-degree</strong></td>
+<td>Number of edges coming into a vertex (directed)</td>
+</tr>
+<tr>
+<td><strong>Out-degree</strong></td>
+<td>Number of edges going out of a vertex (directed)</td>
+</tr>
+<tr>
+<td><strong>Path</strong></td>
+<td>Sequence of vertices connected by edges</td>
+</tr>
+<tr>
+<td><strong>Cycle</strong></td>
+<td>Path that starts and ends at the same vertex</td>
+</tr>
+<tr>
+<td><strong>Connected Graph</strong></td>
+<td>Path exists between every pair of vertices</td>
+</tr>
+<tr>
+<td><strong>Weighted Edge</strong></td>
+<td>Edge with a value/cost</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Graph Representations</h2>
+<h3>2.1 Adjacency Matrix</h3>
+<pre><code class="language-python">class GraphMatrix:
+    &quot;&quot;&quot;Graph represented using adjacency matrix.&quot;&quot;&quot;
+    def __init__(self, num_vertices):
+        self.num_vertices = num_vertices
+        self.adj_matrix = [[0] * num_vertices for _ in range(num_vertices)]
+
+    def add_edge(self, u, v, weight=1):
+        &quot;&quot;&quot;Add edge between vertices u and v.&quot;&quot;&quot;
+        self.adj_matrix[u][v] = weight
+        self.adj_matrix[v][u] = weight  # For undirected graph
+
+    def remove_edge(self, u, v):
+        &quot;&quot;&quot;Remove edge between vertices u and v.&quot;&quot;&quot;
+        self.adj_matrix[u][v] = 0
+        self.adj_matrix[v][u] = 0
+
+    def has_edge(self, u, v):
+        &quot;&quot;&quot;Check if edge exists between u and v.&quot;&quot;&quot;
+        return self.adj_matrix[u][v] != 0
+
+    def get_vertices(self):
+        return list(range(self.num_vertices))
+
+    def get_neighbors(self, u):
+        &quot;&quot;&quot;Get all neighbors of vertex u.&quot;&quot;&quot;
+        return [v for v in range(self.num_vertices)
+                if self.adj_matrix[u][v] != 0]
+
+    def __str__(self):
+        header = &quot;    &quot; + &quot; &quot;.join(f&quot;{v:3d}&quot; for v in range(self.num_vertices))
+        rows = [header]
+        for i, row in enumerate(self.adj_matrix):
+            rows.append(f&quot;{i:2d}  &quot; + &quot; &quot;.join(f&quot;{w:3d}&quot; for w in row))
+        return &quot;\n&quot;.join(rows)
+
+# Time Complexity:
+# Add edge: O(1)
+# Remove edge: O(1)
+# Has edge: O(1)
+# Get neighbors: O(V)
+</code></pre>
+<p><strong>Space Complexity:</strong> O(V²)<br>
+<strong>Best for:</strong> Dense graphs (many edges)</p>
+<h3>2.2 Adjacency List</h3>
+<pre><code class="language-python">from collections import defaultdict, deque, OrderedDict
+
+class GraphList:
+    &quot;&quot;&quot;Graph represented using adjacency list.&quot;&quot;&quot;
+    def __init__(self, num_vertices=None, directed=False):
+        self.num_vertices = num_vertices
+        self.directed = directed
+        self.adj_list = defaultdict(list)  # vertex → [(neighbor, weight), ...]
+
+    def add_edge(self, u, v, weight=1):
+        &quot;&quot;&quot;Add edge between u and v.&quot;&quot;&quot;
+        self.adj_list[u].append((v, weight))
+        if not self.directed:
+            self.adj_list[v].append((u, weight))
+
+    def remove_edge(self, u, v):
+        &quot;&quot;&quot;Remove edge between u and v.&quot;&quot;&quot;
+        self.adj_list[u] = [(n, w) for n, w in self.adj_list[u] if n != v]
+        if not self.directed:
+            self.adj_list[v] = [(n, w) for n, w in self.adj_list[v] if n != u]
+
+    def has_edge(self, u, v):
+        return any(n == v for n, w in self.adj_list[u])
+
+    def get_neighbors(self, u):
+        &quot;&quot;&quot;Get neighbors of vertex u.&quot;&quot;&quot;
+        return [(n, w) for n, w in self.adj_list[u]]
+
+    def add_vertex(self, v):
+        &quot;&quot;&quot;Add a vertex to the graph.&quot;&quot;&quot;
+        if v not in self.adj_list:
+            self.adj_list[v] = []
+
+    def vertices(self):
+        return list(self.adj_list.keys())
+
+    def __str__(self):
+        lines = []
+        for v in sorted(self.adj_list.keys()):
+            neighbors = [f&quot;({n}, {w})&quot; for n, w in self.adj_list[v]]
+            lines.append(f&quot;{v}: {', '.join(neighbors)}&quot;)
+        return &quot;\n&quot;.join(lines)
+
+# Time Complexity:
+# Add edge: O(1)
+# Remove edge: O(deg(u))
+# Has edge: O(deg(u))
+# Get neighbors: O(1) — returns reference
+</code></pre>
+<p><strong>Space Complexity:</strong> O(V + E)<br>
+<strong>Best for:</strong> Sparse graphs (few edges)</p>
+<h3>2.3 Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Adjacency Matrix</th>
+<th>Adjacency List</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Space</strong></td>
+<td>O(V²)</td>
+<td>O(V + E)</td>
+</tr>
+<tr>
+<td><strong>Add edge</strong></td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><strong>Remove edge</strong></td>
+<td>O(1)</td>
+<td>O(deg(u))</td>
+</tr>
+<tr>
+<td><strong>Check edge</strong></td>
+<td>O(1)</td>
+<td>O(deg(u))</td>
+</tr>
+<tr>
+<td><strong>Get all neighbors</strong></td>
+<td>O(V)</td>
+<td>O(deg(u))</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Dense graphs</td>
+<td>Sparse graphs</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Graph Traversals</h2>
+<h3>3.1 BFS (Breadth-First Search)</h3>
+<p><strong>Approach:</strong> Visit all vertices at the current depth before moving to vertices at the next depth. Uses a <strong>queue</strong>.</p>
+<pre><code class="language-python">from collections import deque
+
+def bfs(graph, start):
+    &quot;&quot;&quot;
+    BFS traversal using queue.
+    Time: O(V + E), Space: O(V)
+    &quot;&quot;&quot;
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    result = []
+
+    while queue:
+        vertex = queue.popleft()
+        result.append(vertex)
+
+        for neighbor, _ in sorted(graph.get_neighbors(vertex)):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    return result
+
+def bfs_shortest_path(graph, start, end):
+    &quot;&quot;&quot;
+    Find shortest path using BFS (works on unweighted graphs).
+    Returns the path as a list of vertices.
+    &quot;&quot;&quot;
+    if start == end:
+        return [start]
+
+    visited = {start}
+    queue = deque([(start, [start])])
+
+    while queue:
+        vertex, path = queue.popleft()
+
+        for neighbor, _ in graph.get_neighbors(vertex):
+            if neighbor == end:
+                return path + [neighbor]
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append((neighbor, path + [neighbor]))
+
+    return None  # No path found
+</code></pre>
+<p><strong>BFS Example:</strong></p>
+<pre><code class="language-python">#     0
+#    / \
+#   1 — 2
+#   |   |
+#   3   4
+
+g = GraphList()
+g.add_edge(0, 1)
+g.add_edge(0, 2)
+g.add_edge(1, 3)
+g.add_edge(2, 4)
+g.add_edge(1, 2)
+
+print(bfs(g, 0))  # [0, 1, 2, 3, 4]
+
+# Shortest path from 0 to 4:
+print(bfs_shortest_path(g, 0, 4))  # [0, 2, 4]
+</code></pre>
+<h3>3.2 DFS (Depth-First Search)</h3>
+<p><strong>Approach:</strong> Explore as far as possible along each branch before backtracking. Uses <strong>recursion</strong> (or a stack).</p>
+<pre><code class="language-python">def dfs_recursive(graph, start, visited=None):
+    &quot;&quot;&quot;
+    DFS using recursion.
+    Time: O(V + E), Space: O(V) for recursion stack
+    &quot;&quot;&quot;
+    if visited is None:
+        visited = set()
+
+    visited.add(start)
+    result = [start]
+
+    for neighbor, _ in sorted(graph.get_neighbors(start)):
+        if neighbor not in visited:
+            result.extend(dfs_recursive(graph, neighbor, visited))
+
+    return result
+
+def dfs_iterative(graph, start):
+    &quot;&quot;&quot;
+    DFS using explicit stack.
+    Time: O(V + E), Space: O(V) for stack
+    &quot;&quot;&quot;
+    visited = set()
+    stack = [start]
+    result = []
+
+    while stack:
+        vertex = stack.pop()
+
+        if vertex not in visited:
+            visited.add(vertex)
+            result.append(vertex)
+
+            # Add neighbors in reverse order for consistent output
+            for neighbor, _ in reversed(sorted(graph.get_neighbors(vertex))):
+                if neighbor not in visited:
+                    stack.append(neighbor)
+
+    return result
+
+def dfs_has_path(graph, start, end, visited=None):
+    &quot;&quot;&quot;Check if path exists between start and end.&quot;&quot;&quot;
+    if visited is None:
+        visited = set()
+
+    if start == end:
+        return True
+    if start in visited:
+        return False
+
+    visited.add(start)
+    for neighbor, _ in graph.get_neighbors(start):
+        if dfs_has_path(graph, neighbor, end, visited):
+            return True
+    return False
+</code></pre>
+<p><strong>DFS Example:</strong></p>
+<pre><code class="language-python">print(dfs_recursive(g, 0))  # [0, 1, 2, 3, 4]
+print(dfs_iterative(g, 0))  # [0, 1, 2, 4, 3] (order may vary)
+</code></pre>
+<h3>3.3 BFS vs DFS</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>BFS</th>
+<th>DFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Structure</strong></td>
+<td>Queue</td>
+<td>Stack / Recursion</td>
+</tr>
+<tr>
+<td><strong>Order</strong></td>
+<td>Level by level</td>
+<td>Depth first</td>
+</tr>
+<tr>
+<td><strong>Space</strong></td>
+<td>O(V) — queue</td>
+<td>O(V) — recursion stack</td>
+</tr>
+<tr>
+<td><strong>Shortest path</strong></td>
+<td>✅ (unweighted)</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Cycle detection</strong></td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>Shortest path, BFS</td>
+<td>Topological sort, MST</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Connected Components and Cycle Detection</h2>
+<h3>4.1 Connected Components (Undirected Graph)</h3>
+<pre><code class="language-python">def find_connected_components(graph):
+    &quot;&quot;&quot;Find all connected components in an undirected graph.&quot;&quot;&quot;
+    visited = set()
+    components = []
+
+    for vertex in graph.vertices():
+        if vertex not in visited:
+            component = []
+            stack = [vertex]
+            while stack:
+                v = stack.pop()
+                if v not in visited:
+                    visited.add(v)
+                    component.append(v)
+                    for neighbor, _ in graph.get_neighbors(v):
+                        if neighbor not in visited:
+                            stack.append(neighbor)
+            components.append(sorted(component))
+
+    return components
+
+# Example: Two separate components
+# Component 1: 0-1-2-3-4
+# Component 2: 5-6
+g = GraphList()
+g.add_edge(0, 1)
+g.add_edge(1, 2)
+g.add_edge(2, 0)
+g.add_edge(5, 6)
+print(find_connected_components(g))  # [[0, 1, 2], [5, 6]]
+</code></pre>
+<h3>4.2 Cycle Detection</h3>
+<pre><code class="language-python">def has_cycle_undirected(graph):
+    &quot;&quot;&quot;Detect cycle in undirected graph using DFS.&quot;&quot;&quot;
+    visited = set()
+
+    def dfs(vertex, parent):
+        visited.add(vertex)
+        for neighbor, _ in graph.get_neighbors(vertex):
+            if neighbor not in visited:
+                if dfs(neighbor, vertex):
+                    return True
+            elif neighbor != parent:
+                return True
+        return False
+
+    for vertex in graph.vertices():
+        if vertex not in visited:
+            if dfs(vertex, -1):
+                return True
+    return False
+
+def has_cycle_directed(graph):
+    &quot;&quot;&quot;Detect cycle in directed graph using DFS (3-color algorithm).&quot;&quot;&quot;
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = {v: WHITE for v in graph.vertices()}
+
+    def dfs(vertex):
+        color[vertex] = GRAY  # Currently being processed
+
+        for neighbor, _ in graph.get_neighbors(vertex):
+            if color[neighbor] == GRAY:
+                return True  # Back edge — cycle found
+            if color[neighbor] == WHITE and dfs(neighbor):
+                return True
+
+        color[vertex] = BLACK  # Fully processed
+        return False
+
+    for vertex in graph.vertices():
+        if color[vertex] == WHITE:
+            if dfs(vertex):
+                return True
+    return False
+</code></pre>
+<hr>
+<h2>5. Shortest Path Algorithms</h2>
+<h3>5.1 Dijkstra's Algorithm (Non-negative weights)</h3>
+<pre><code class="language-python">import heapq
+
+def dijkstra(graph, start):
+    &quot;&quot;&quot;
+    Dijkstra's algorithm for shortest path from single source.
+    Time: O((V + E) log V) using heap
+    Space: O(V)
+    Works only with non-negative weights.
+    &quot;&quot;&quot;
+    # distances from start to all other vertices
+    distances = {v: float('inf') for v in graph.vertices()}
+    distances[start] = 0
+    # (distance, vertex)
+    pq = [(0, start)]
+    previous = {v: None for v in graph.vertices()}
+
+    while pq:
+        current_dist, current_vertex = heapq.heappop(pq)
+
+        if current_dist &gt; distances[current_vertex]:
+            continue  # Skip if we already found a shorter path
+
+        for neighbor, weight in graph.get_neighbors(current_vertex):
+            distance = current_dist + weight
+            if distance &lt; distances[neighbor]:
+                distances[neighbor] = distance
+                previous[neighbor] = current_vertex
+                heapq.heappush(pq, (distance, neighbor))
+
+    return distances, previous
+
+def get_shortest_path(previous, start, end):
+    &quot;&quot;&quot;Reconstruct path from previous pointers.&quot;&quot;&quot;
+    path = []
+    vertex = end
+    while vertex is not None:
+        path.append(vertex)
+        vertex = previous[vertex]
+    path.reverse()
+
+    if path[0] != start:
+        return None  # No path exists
+    return path
+
+# Example
+g = GraphList()
+g.add_edge(0, 1, 4)
+g.add_edge(0, 2, 1)
+g.add_edge(2, 1, 2)
+g.add_edge(1, 3, 1)
+g.add_edge(2, 3, 5)
+
+distances, previous = dijkstra(g, 0)
+print(distances)  # {0: 0, 1: 3, 2: 1, 3: 4}
+print(get_shortest_path(previous, 0, 3))  # [0, 2, 1, 3]
+</code></pre>
+<h3>5.2 Bellman-Ford Algorithm (Handles negative weights)</h3>
+<pre><code class="language-python">def bellman_ford(graph, start):
+    &quot;&quot;&quot;
+    Bellman-Ford algorithm.
+    Time: O(V × E)
+    Handles negative weights. Can detect negative cycles.
+    &quot;&quot;&quot;
+    vertices = graph.vertices()
+    distances = {v: float('inf') for v in vertices}
+    distances[start] = 0
+    previous = {v: None for v in vertices}
+
+    # Relax edges V-1 times
+    for _ in range(len(vertices) - 1):
+        for u in vertices:
+            for v, weight in graph.get_neighbors(u):
+                if distances[u] + weight &lt; distances[v]:
+                    distances[v] = distances[u] + weight
+                    previous[v] = u
+
+    # Check for negative cycles
+    for u in vertices:
+        for v, weight in graph.get_neighbors(u):
+            if distances[u] + weight &lt; distances[v]:
+                raise ValueError(&quot;Graph contains a negative weight cycle&quot;)
+
+    return distances, previous
+</code></pre>
+<h3>5.3 Floyd-Warshall Algorithm (All pairs shortest path)</h3>
+<pre><code class="language-python">def floyd_warshall(adj_matrix):
+    &quot;&quot;&quot;
+    Floyd-Warshall algorithm for all-pairs shortest paths.
+    Time: O(V³), Space: O(V²)
+    Works with negative weights (but no negative cycles).
+    &quot;&quot;&quot;
+    V = len(adj_matrix)
+    dist = [row[:] for row in adj_matrix]  # Copy matrix
+
+    for k in range(V):
+        for i in range(V):
+            for j in range(V):
+                if dist[i][k] != float('inf') and dist[k][j] != float('inf'):
+                    dist[i][j] = min(dist[i][j], dist[i][k] + dist[k][j])
+
+    return dist
+
+# Example usage
+INF = float('inf')
+matrix = [
+    [0, 3, INF, 7],
+    [8, 0, 2, INF],
+    [5, INF, 0, 1],
+    [2, INF, INF, 0]
+]
+result = floyd_warshall(matrix)
+for row in result:
+    print([f&quot;{x:4d}&quot; if x != INF else &quot;  ∞&quot; for x in row])
+</code></pre>
+<hr>
+<h2>6. Minimum Spanning Tree (MST)</h2>
+<p>A <strong>Spanning Tree</strong> of a connected undirected graph is a subgraph that includes all vertices with minimum number of edges (no cycles).<br>
+A <strong>Minimum Spanning Tree</strong> is a spanning tree with minimum total weight.</p>
+<h3>6.1 Kruskal's Algorithm</h3>
+<p><strong>Approach:</strong> Sort all edges by weight and add edges one by one, avoiding cycles using Union-Find.</p>
+<pre><code class="language-python">class UnionFind:
+    &quot;&quot;&quot;Union-Find (Disjoint Set Union) data structure.&quot;&quot;&quot;
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.rank = [0] * n
+
+    def find(self, x):
+        &quot;&quot;&quot;Find root with path compression.&quot;&quot;&quot;
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])  # Path compression
+        return self.parent[x]
+
+    def union(self, x, y):
+        &quot;&quot;&quot;Union by rank.&quot;&quot;&quot;
+        root_x = self.find(x)
+        root_y = self.find(y)
+
+        if root_x == root_y:
+            return False  # Already in same set
+
+        # Union by rank
+        if self.rank[root_x] &lt; self.rank[root_y]:
+            self.parent[root_x] = root_y
+        elif self.rank[root_x] &gt; self.rank[root_y]:
+            self.parent[root_y] = root_x
+        else:
+            self.parent[root_y] = root_x
+            self.rank[root_x] += 1
+
+        return True
+
+def kruskal(vertices, edges):
+    &quot;&quot;&quot;
+    Kruskal's algorithm for MST.
+    edges = [(weight, u, v), ...]
+    Time: O(E log E)
+    &quot;&quot;&quot;
+    edges.sort()  # Sort by weight
+    uf = UnionFind(vertices)
+    mst = []
+    total_weight = 0
+
+    for weight, u, v in edges:
+        if uf.union(u, v):
+            mst.append((u, v, weight))
+            total_weight += weight
+
+    return mst, total_weight
+
+# Example
+edges = [
+    (1, 0, 1), (2, 1, 2), (3, 0, 2),
+    (4, 2, 3), (5, 0, 3)
+]
+mst, weight = kruskal(4, edges)
+print(mst)       # [(0, 1, 1), (1, 2, 2), (2, 3, 3)]
+print(weight)    # 6
+</code></pre>
+<h3>6.2 Prim's Algorithm</h3>
+<p><strong>Approach:</strong> Start from a vertex and grow the MST by adding the minimum weight edge connecting the tree to an unvisited vertex.</p>
+<pre><code class="language-python">import heapq
+
+def prim(graph, start=0):
+    &quot;&quot;&quot;
+    Prim's algorithm for MST.
+    Time: O((V + E) log V)
+    &quot;&quot;&quot;
+    mst = []
+    visited = {start}
+    # (weight, from_vertex, to_vertex)
+    edges = [(w, start, v) for v, w in graph.get_neighbors(start)]
+    heapq.heapify(edges)
+    total_weight = 0
+
+    while edges and len(visited) &lt; len(graph.vertices()):
+        weight, u, v = heapq.heappop(edges)
+
+        if v not in visited:
+            visited.add(v)
+            mst.append((u, v, weight))
+            total_weight += weight
+
+            for neighbor, w in graph.get_neighbors(v):
+                if neighbor not in visited:
+                    heapq.heappush(edges, (w, v, neighbor))
+
+    return mst, total_weight
+</code></pre>
+<h3>6.3 Kruskal's vs Prim's</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Kruskal's</th>
+<th>Prim's</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Approach</strong></td>
+<td>Sort edges, add safely</td>
+<td>Grow from vertex</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>O(E log E)</td>
+<td>O((V + E) log V)</td>
+</tr>
+<tr>
+<td><strong>Best for</strong></td>
+<td>Sparse graphs</td>
+<td>Dense graphs</td>
+</tr>
+<tr>
+<td><strong>Data structure</strong></td>
+<td>Union-Find</td>
+<td>Priority Queue</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. Topological Sort</h2>
+<p><strong>Topological sorting</strong> is a linear ordering of vertices in a <strong>Directed Acyclic Graph (DAG)</strong> such that for every directed edge u → v, vertex u comes before v.</p>
+<pre><code class="language-python">def topological_sort(graph):
+    &quot;&quot;&quot;
+    Topological sort using Kahn's algorithm (BFS).
+    Time: O(V + E), Space: O(V)
+    Returns ordering or None if cycle exists.
+    &quot;&quot;&quot;
+    # Calculate in-degrees
+    in_degree = {v: 0 for v in graph.vertices()}
+    for u in graph.vertices():
+        for v, _ in graph.get_neighbors(u):
+            in_degree[v] += 1
+
+    # Start with vertices with in-degree 0
+    queue = deque([v for v in graph.vertices() if in_degree[v] == 0])
+    order = []
+
+    while queue:
+        vertex = queue.popleft()
+        order.append(vertex)
+
+        for neighbor, _ in graph.get_neighbors(vertex):
+            in_degree[neighbor] -= 1
+            if in_degree[neighbor] == 0:
+                queue.append(neighbor)
+
+    if len(order) != len(graph.vertices()):
+        return None  # Cycle exists — not a DAG
+    return order
+
+# Alternative: DFS-based topological sort
+def topological_sort_dfs(graph):
+    &quot;&quot;&quot;Topological sort using DFS (postorder reverse).&quot;&quot;&quot;
+    WHITE, GRAY, BLACK = 0, 1, 2
+    color = {v: WHITE for v in graph.vertices()}
+    order = []
+
+    def dfs(v):
+        color[v] = GRAY
+        for neighbor, _ in graph.get_neighbors(v):
+            if color[neighbor] == GRAY:
+                return False  # Cycle detected
+            if color[neighbor] == WHITE:
+                if not dfs(neighbor):
+                    return False
+        color[v] = BLACK
+        order.append(v)
+        return True
+
+    for v in graph.vertices():
+        if color[v] == WHITE:
+            if not dfs(v):
+                return None
+
+    order.reverse()  # Reverse postorder
+    return order
+
+# Example: Course prerequisites
+# A → B, A → C, B → D, C → D
+g = GraphList(directed=True)
+g.add_edge('A', 'B')
+g.add_edge('A', 'C')
+g.add_edge('B', 'D')
+g.add_edge('C', 'D')
+print(topological_sort(g))  # ['A', 'B', 'C', 'D'] or ['A', 'C', 'B', 'D']
+</code></pre>
+<hr>
+<h2>8. Hashing</h2>
+<p><strong>Hashing</strong> is a technique to map data of arbitrary size to fixed-size values using a hash function. It enables O(1) average-case search, insert, and delete.</p>
+<h3>8.1 Hash Function</h3>
+<pre><code class="language-python">class HashTable:
+    &quot;&quot;&quot;Hash table implementation using separate chaining.&quot;&quot;&quot;
+    def __init__(self, capacity=16):
+        self.capacity = capacity
+        self.size = 0
+        self.table = [[] for _ in range(capacity)]  # List of lists (chaining)
+
+    def _hash(self, key):
+        &quot;&quot;&quot;Hash function: maps key to table index.&quot;&quot;&quot;
+        return hash(key) % self.capacity
+
+    def _resize(self):
+        &quot;&quot;&quot;Resize table to 2x capacity.&quot;&quot;&quot;
+        old_table = self.table
+        self.capacity *= 2
+        self.table = [[] for _ in range(self.capacity)]
+        self.size = 0
+
+        for bucket in old_table:
+            for key, value in bucket:
+                self._insert_no_resize(key, value)
+
+    def _insert_no_resize(self, key, value):
+        &quot;&quot;&quot;Insert without checking capacity.&quot;&quot;&quot;
+        idx = self._hash(key)
+        for i, (k, v) in enumerate(self.table[idx]):
+            if k == key:
+                self.table[idx][i] = (key, value)  # Update
+                return
+        self.table[idx].append((key, value))
+        self.size += 1
+
+    def insert(self, key, value):
+        &quot;&quot;&quot;Insert key-value pair.&quot;&quot;&quot;
+        if self.size &gt;= self.capacity // 2:  # Load factor &gt; 0.5
+            self._resize()
+        self._insert_no_resize(key, value)
+
+    def search(self, key):
+        &quot;&quot;&quot;Search for key and return value.&quot;&quot;&quot;
+        idx = self._hash(key)
+        for k, v in self.table[idx]:
+            if k == key:
+                return v
+        return None
+
+    def delete(self, key):
+        &quot;&quot;&quot;Delete key-value pair.&quot;&quot;&quot;
+        idx = self._hash(key)
+        for i, (k, v) in enumerate(self.table[idx]):
+            if k == key:
+                del self.table[idx][i]
+                self.size -= 1
+                return True
+        return False
+
+    def __getitem__(self, key):
+        return self.search(key)
+
+    def __setitem__(self, key, value):
+        self.insert(key, value)
+
+    def __contains__(self, key):
+        return self.search(key) is not None
+
+    def __len__(self):
+        return self.size
+
+    def __str__(self):
+        lines = []
+        for i, bucket in enumerate(self.table):
+            if bucket:
+                lines.append(f&quot;{i}: {bucket}&quot;)
+        return &quot;\n&quot;.join(lines)
+</code></pre>
+<h3>8.2 Collision Resolution</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+<th>Time Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Separate Chaining</strong></td>
+<td>Each bucket is a linked list</td>
+<td>O(1) avg, O(n) worst</td>
+</tr>
+<tr>
+<td><strong>Open Addressing — Linear Probing</strong></td>
+<td>Find next empty slot linearly</td>
+<td>O(1) avg, O(n) worst</td>
+</tr>
+<tr>
+<td><strong>Open Addressing — Quadratic Probing</strong></td>
+<td>Find next slot with quadratic step</td>
+<td>O(1) avg, O(n) worst</td>
+</tr>
+<tr>
+<td><strong>Double Hashing</strong></td>
+<td>Use second hash function</td>
+<td>O(1) avg, O(n) worst</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">class HashTableLinearProbe:
+    &quot;&quot;&quot;Hash table using open addressing with linear probing.&quot;&quot;&quot;
+    def __init__(self, capacity=16):
+        self.capacity = capacity
+        self.size = 0
+        self.table = [None] * capacity
+        self.DELETED = &quot;DELETED&quot;
+
+    def _hash(self, key):
+        return hash(key) % self.capacity
+
+    def insert(self, key, value):
+        if self.size &gt;= self.capacity // 2:
+            self._resize()
+
+        idx = self._hash(key)
+        start_idx = idx
+        count = 0
+
+        while count &lt; self.capacity:
+            if self.table[idx] is None or self.table[idx] == self.DELETED:
+                self.table[idx] = (key, value)
+                self.size += 1
+                return
+            elif self.table[idx][0] == key:
+                self.table[idx] = (key, value)  # Update
+                return
+            idx = (idx + 1) % self.capacity
+            count += 1
+
+    def search(self, key):
+        idx = self._hash(key)
+        start_idx = idx
+        count = 0
+
+        while count &lt; self.capacity:
+            if self.table[idx] is None:
+                return None  # Key not found
+            if self.table[idx] == self.DELETED:
+                pass  # Continue searching
+            elif self.table[idx][0] == key:
+                return self.table[idx][1]
+            idx = (idx + 1) % self.capacity
+            count += 1
+        return None
+
+    def _resize(self):
+        old = self.table
+        self.capacity *= 2
+        self.table = [None] * self.capacity
+        self.size = 0
+        for item in old:
+            if item and item != self.DELETED:
+                self.insert(item[0], item[1])
+</code></pre>
+<h3>8.3 Python's Built-in Hashing</h3>
+<pre><code class="language-python"># Python dictionaries use hash tables internally
+my_dict = {&quot;name&quot;: &quot;John&quot;, &quot;age&quot;: 30, &quot;city&quot;: &quot;NYC&quot;}
+
+# Hash function
+print(hash(&quot;hello&quot;))       # Integer hash value
+print(hash(42))            # 42
+print(hash((1, 2, 3)))     # Hash of tuple
+
+# Common use cases
+from collections import Counter, defaultdict
+
+# Count frequencies
+words = [&quot;apple&quot;, &quot;banana&quot;, &quot;apple&quot;, &quot;cherry&quot;, &quot;banana&quot;, &quot;apple&quot;]
+freq = Counter(words)
+print(freq)  # Counter({'apple': 3, 'banana': 2, 'cherry': 1})
+
+# Group by key
+data = [(&quot;a&quot;, 1), (&quot;b&quot;, 2), (&quot;a&quot;, 3), (&quot;c&quot;, 4)]
+groups = defaultdict(list)
+for k, v in data:
+    groups[k].append(v)
+print(dict(groups))  # {'a': [1, 3], 'b': [2], 'c': [4]}
+
+# Find duplicates
+def find_duplicates(arr):
+    &quot;&quot;&quot;Find duplicate elements using hash set.&quot;&quot;&quot;
+    seen = set()
+    duplicates = set()
+    for item in arr:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)
+
+print(find_duplicates([1, 2, 3, 2, 4, 5, 3]))  # [2, 3]
+</code></pre>
+<h3>8.4 Hash Set Operations</h3>
+<pre><code class="language-python">def two_sum(nums, target):
+    &quot;&quot;&quot;Find two numbers that add up to target.&quot;&quot;&quot;
+    seen = {}
+    for i, num in enumerate(nums):
+        complement = target - num
+        if complement in seen:
+            return (seen[complement], i)
+        seen[num] = i
+    return None
+
+print(two_sum([2, 7, 11, 15], 9))  # (0, 1)
+
+def group_anagrams(strs):
+    &quot;&quot;&quot;Group anagrams together.&quot;&quot;&quot;
+    groups = defaultdict(list)
+    for s in strs:
+        key = tuple(sorted(s))
+        groups[key].append(s)
+    return list(groups.values())
+
+print(group_anagrams([&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;]))
+# [['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]
+
+def longest_substring_without_repeating(s):
+    &quot;&quot;&quot;Find length of longest substring without repeating characters.&quot;&quot;&quot;
+    char_index = {}
+    max_len = 0
+    start = 0
+
+    for end, char in enumerate(s):
+        if char in char_index and char_index[char] &gt;= start:
+            start = char_index[char] + 1
+        char_index[char] = end
+        max_len = max(max_len, end - start + 1)
+
+    return max_len
+
+print(longest_substring_without_repeating(&quot;abcabcbb&quot;))  # 3 (&quot;abc&quot;)
+print(longest_substring_without_repeating(&quot;bbbbbb&quot;))    # 1 (&quot;b&quot;)
+</code></pre>
+<hr>
+<h2>9. Graph Applications in Cybersecurity</h2>
+<table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Graph Technique</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Network Analysis</strong></td>
+<td>BFS/DFS</td>
+<td>Detect network topology</td>
+</tr>
+<tr>
+<td><strong>Intrusion Detection</strong></td>
+<td>Graph traversal</td>
+<td>Find attack patterns</td>
+</tr>
+<tr>
+<td><strong>Vulnerability Analysis</strong></td>
+<td>BFS/Shortest path</td>
+<td>Trace attack paths</td>
+</tr>
+<tr>
+<td><strong>Social Network Analysis</strong></td>
+<td>Connected components</td>
+<td>Identify communities</td>
+</tr>
+<tr>
+<td><strong>Malware Detection</strong></td>
+<td>Graph analysis</td>
+<td>Detect suspicious patterns</td>
+</tr>
+<tr>
+<td><strong>Dependency Analysis</strong></td>
+<td>Topological sort</td>
+<td>Find vulnerable dependencies</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>10. Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Algorithm/Structure</th>
+<th>Time (Search)</th>
+<th>Time (Insert)</th>
+<th>Time (Delete)</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Adjacency Matrix</strong></td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Dense graphs</td>
+</tr>
+<tr>
+<td><strong>Adjacency List</strong></td>
+<td>O(deg)</td>
+<td>O(1)</td>
+<td>O(deg)</td>
+<td>Sparse graphs</td>
+</tr>
+<tr>
+<td><strong>BFS</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Shortest path (unweighted)</td>
+</tr>
+<tr>
+<td><strong>DFS</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>Cycle detection, topo sort</td>
+</tr>
+<tr>
+<td><strong>Dijkstra</strong></td>
+<td>O((V+E)logV)</td>
+<td>—</td>
+<td>—</td>
+<td>Shortest path (non-neg.)</td>
+</tr>
+<tr>
+<td><strong>Bellman-Ford</strong></td>
+<td>O(V×E)</td>
+<td>—</td>
+<td>—</td>
+<td>Shortest path (neg. weights)</td>
+</tr>
+<tr>
+<td><strong>Floyd-Warshall</strong></td>
+<td>O(V³)</td>
+<td>—</td>
+<td>—</td>
+<td>All pairs shortest path</td>
+</tr>
+<tr>
+<td><strong>Kruskal's MST</strong></td>
+<td>—</td>
+<td>O(E log E)</td>
+<td>—</td>
+<td>Minimum spanning tree</td>
+</tr>
+<tr>
+<td><strong>Prim's MST</strong></td>
+<td>—</td>
+<td>O((V+E)logV)</td>
+<td>—</td>
+<td>Minimum spanning tree</td>
+</tr>
+<tr>
+<td><strong>Topological Sort</strong></td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>DAG ordering</td>
+</tr>
+<tr>
+<td><strong>Hash Table</strong></td>
+<td>O(1) avg</td>
+<td>O(1) avg</td>
+<td>O(1) avg</td>
+<td>Fast lookup</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>11. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Graph representations</strong> — Adjacency matrix vs adjacency list
+2. <strong>BFS and DFS</strong> — Implement both, know when to use which
+3. <strong>Shortest path</strong> — Dijkstra, Bellman-Ford, Floyd-Warshall
+4. <strong>MST</strong> — Kruskal's and Prim's algorithms
+5. <strong>Topological sort</strong> — Kahn's algorithm and DFS-based
+6. <strong>Hashing</strong> — Hash functions, collision resolution, applications</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define graph; Define BFS; Define hashing; What is a spanning tree?
+- <strong>5 marks:</strong> Explain adjacency matrix and list; Explain BFS with example; Explain Dijkstra's algorithm
+- <strong>10 marks:</strong> Explain graph traversals (BFS, DFS) with programs; Explain shortest path algorithms; Explain MST algorithms</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Not understanding when to use adjacency matrix vs adjacency list
+- ❌ Confusing BFS (queue) with DFS (stack/recursion)
+- ❌ Using Dijkstra's for graphs with negative weights (use Bellman-Ford)
+- ❌ Not checking for cycles before topological sort
+- ❌ Forgetting that topological sort only works on DAGs
+- ❌ Not handling hash collisions properly</p>
+<hr>
+<h2>12. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I implement a graph using adjacency list and matrix?</li>
+<li>[ ] Can I implement BFS and DFS traversals?</li>
+<li>[ ] Can I detect cycles in undirected and directed graphs?</li>
+<li>[ ] Can I implement Dijkstra's algorithm for shortest path?</li>
+<li>[ ] Can I implement Bellman-Ford algorithm?</li>
+<li>[ ] Can I implement Floyd-Warshall algorithm?</li>
+<li>[ ] Can I implement Kruskal's MST algorithm?</li>
+<li>[ ] Can I implement Prim's MST algorithm?</li>
+<li>[ ] Can I perform topological sort using both Kahn's and DFS?</li>
+<li>[ ] Can I implement a hash table with separate chaining?</li>
+<li>[ ] Can I explain collision resolution methods?</li>
+<li>[ ] Can I use hash tables for common problem-solving patterns?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

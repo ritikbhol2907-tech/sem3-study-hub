@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Laplace Transforms, Engineering Mathematics</title>
+<meta name="description" content="Laplace Transforms notes for Engineering Mathematics">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../engineering-mathematics.html">Back to Engineering Mathematics</a></p><div class="prose"><h1>Unit 4 — Laplace Transforms and Applications</h1>
+<p><strong>Course:</strong> Engineering Mathematics (BSC-301)<br>
+<strong>Unit:</strong> IV — Laplace Transforms and Their Applications<br>
+<strong>Contact Hours:</strong> 10 Hours</p>
+<hr>
+<h2>4.1 Introduction to Laplace Transforms</h2>
+<h3>4.1.1 Definition</h3>
+<p><strong>Definition 4.1 (Laplace Transform)</strong><br>
+Let <span class="math-inline" data-math="f(t)"></span> be a function defined for all <span class="math-inline" data-math="t \geq 0"></span>. The <strong>Laplace transform</strong> of <span class="math-inline" data-math="f(t)"></span>, denoted by <span class="math-inline" data-math="\mathcal{L}\{f(t)\}"></span> or <span class="math-inline" data-math="F(s)"></span>, is defined by:
+<span class="math-block" data-math="\boxed{F(s) = \mathcal{L}\{f(t)\} = \int_{0}^{\infty} e^{-st}f(t)\, dt}"></span>
+provided the integral converges for some values of <span class="math-inline" data-math="s"></span>.</p>
+<p>The inverse Laplace transform is denoted by:
+<span class="math-block" data-math="\boxed{f(t) = \mathcal{L}^{-1}\{F(s)\} = \mathcal{L}^{-1}\left\{\int_{0}^{\infty} e^{-st}f(t)\, dt\right\}}"></span></p>
+<p><strong>Notes:</strong>
+- The variable <span class="math-inline" data-math="t"></span> is the <strong>time domain</strong> variable.
+- The variable <span class="math-inline" data-math="s"></span> is the <strong>frequency domain</strong> (or complex frequency) variable.
+- The Laplace transform exists if <span class="math-inline" data-math="f(t)"></span> is <strong>piecewise continuous</strong> on every finite interval in <span class="math-inline" data-math="[0, \infty)"></span> and is of <strong>exponential order</strong> (i.e., <span class="math-inline" data-math="|f(t)| \leq Me^{at}"></span> for some constants <span class="math-inline" data-math="M, a"></span> and all sufficiently large <span class="math-inline" data-math="t"></span>).</p>
+<hr>
+<h3>4.1.2 Laplace Transforms of Standard Functions</h3>
+<p><strong>Theorem 4.1 (Transforms of Elementary Functions)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Function <span class="math-inline" data-math="f(t)"></span></th>
+<th>Laplace Transform <span class="math-inline" data-math="\mathcal{L}\{f(t)\}"></span></th>
+<th>Condition on <span class="math-inline" data-math="s"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="1"></span></td>
+<td><span class="math-inline" data-math="\dfrac{1}{s}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="t^n"></span> (<span class="math-inline" data-math="n &gt; -1"></span>)</td>
+<td><span class="math-inline" data-math="\dfrac{\Gamma(n+1)}{s^{n+1}}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="t"></span></td>
+<td><span class="math-inline" data-math="\dfrac{1}{s^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="t^2"></span></td>
+<td><span class="math-inline" data-math="\dfrac{2}{s^3}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="t^n"></span> (<span class="math-inline" data-math="n"></span> a positive integer)</td>
+<td><span class="math-inline" data-math="\dfrac{n!}{s^{n+1}}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="e^{at}"></span></td>
+<td><span class="math-inline" data-math="\dfrac{1}{s - a}"></span></td>
+<td><span class="math-inline" data-math="s &gt; a"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\cosh at"></span></td>
+<td><span class="math-inline" data-math="\dfrac{s}{s^2 - a^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; |a|"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\sinh at"></span></td>
+<td><span class="math-inline" data-math="\dfrac{a}{s^2 - a^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; |a|"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\cos at"></span></td>
+<td><span class="math-inline" data-math="\dfrac{s}{s^2 + a^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\sin at"></span></td>
+<td><span class="math-inline" data-math="\dfrac{a}{s^2 + a^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\cos^2 at"></span></td>
+<td><span class="math-inline" data-math="\dfrac{s^2 - 2a^2}{s(s^2 + 4a^2)}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\sin^2 at"></span></td>
+<td><span class="math-inline" data-math="\dfrac{2a^2}{s(s^2 + 4a^2)}"></span></td>
+<td><span class="math-inline" data-math="s &gt; 0"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="t^n e^{at}"></span></td>
+<td><span class="math-inline" data-math="\dfrac{n!}{(s - a)^{n+1}}"></span></td>
+<td><span class="math-inline" data-math="s &gt; a"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="e^{at}\cos bt"></span></td>
+<td><span class="math-inline" data-math="\dfrac{s - a}{(s - a)^2 + b^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; a"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="e^{at}\sin bt"></span></td>
+<td><span class="math-inline" data-math="\dfrac{b}{(s - a)^2 + b^2}"></span></td>
+<td><span class="math-inline" data-math="s &gt; a"></span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gamma Function:</strong>
+<span class="math-block" data-math="\Gamma(n) = \int_{0}^{\infty} x^{n-1}e^{-x}\, dx"></span></p>
+<p><strong>Properties:</strong>
+- <span class="math-inline" data-math="\Gamma(1) = 1"></span>
+- <span class="math-inline" data-math="\Gamma(n+1) = n\Gamma(n)"></span>
+- <span class="math-inline" data-math="\Gamma\left(\frac{1}{2}\right) = \sqrt{\pi}"></span>
+- <span class="math-inline" data-math="\Gamma(n) = (n-1)!"></span> for positive integer <span class="math-inline" data-math="n"></span></p>
+<hr>
+<h4><strong>Example 4.1:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{t^3 + 2t^2 - 3t + 5\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Using linearity:
+<span class="math-block" data-math="\mathcal{L}\{t^3 + 2t^2 - 3t + 5\} = \mathcal{L}\{t^3\} + 2\mathcal{L}\{t^2\} - 3\mathcal{L}\{t\} + 5\mathcal{L}\{1\}"></span></p>
+<p><span class="math-block" data-math="= \frac{3!}{s^4} + 2 \cdot \frac{2!}{s^3} - 3 \cdot \frac{1}{s^2} + \frac{5}{s} = \frac{6}{s^4} + \frac{4}{s^3} - \frac{3}{s^2} + \frac{5}{s}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\{t^3 + 2t^2 - 3t + 5\} = \frac{6}{s^4} + \frac{4}{s^3} - \frac{3}{s^2} + \frac{5}{s}}"></span></p>
+<hr>
+<h4><strong>Example 4.2:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{\sin^3 t\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Using <span class="math-inline" data-math="\sin 3t = 3\sin t - 4\sin^3 t"></span>:
+<span class="math-block" data-math="\sin^3 t = \frac{3\sin t - \sin 3t}{4}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\sin^3 t\} = \frac{1}{4}\left[3\mathcal{L}\{\sin t\} - \mathcal{L}\{\sin 3t\}\right] = \frac{1}{4}\left[\frac{3}{s^2 + 1} - \frac{3}{s^2 + 9}\right]"></span>
+<span class="math-block" data-math="= \frac{3}{4}\left[\frac{1}{s^2 + 1} - \frac{1}{s^2 + 9}\right] = \frac{3}{4}\cdot\frac{8}{(s^2 + 1)(s^2 + 9)}"></span>
+<span class="math-block" data-math="= \boxed{\frac{6}{(s^2 + 1)(s^2 + 9)}}"></span></p>
+<hr>
+<h4><strong>Example 4.3:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{\cos^3 t\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Using <span class="math-inline" data-math="\cos 3t = 4\cos^3 t - 3\cos t"></span>:
+<span class="math-block" data-math="\cos^3 t = \frac{3\cos t + \cos 3t}{4}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\cos^3 t\} = \frac{1}{4}\left[\frac{3s}{s^2 + 1} + \frac{s}{s^2 + 9}\right] = \frac{s}{4}\left[\frac{3}{s^2 + 1} + \frac{1}{s^2 + 9}\right]"></span>
+<span class="math-block" data-math="= \boxed{\frac{s(3s^2 + 28)}{4(s^2 + 1)(s^2 + 9)}}"></span></p>
+<hr>
+<h4><strong>Example 4.4:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{\sqrt{t}\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\sqrt{t}\} = \mathcal{L}\{t^{1/2}\} = \frac{\Gamma(3/2)}{s^{3/2}}"></span></p>
+<p><span class="math-block" data-math="\Gamma\left(\frac{3}{2}\right) = \frac{1}{2}\Gamma\left(\frac{1}{2}\right) = \frac{\sqrt{\pi}}{2}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\{\sqrt{t}\} = \frac{\sqrt{\pi}}{2s^{3/2}}}"></span></p>
+<hr>
+<h2>4.2 Properties of Laplace Transforms</h2>
+<h3>4.2.1 Linearity Property</h3>
+<p><strong>Theorem 4.2 (Linearity)</strong><br>
+For constants <span class="math-inline" data-math="a"></span> and <span class="math-inline" data-math="b"></span>:
+<span class="math-block" data-math="\boxed{\mathcal{L}\{af(t) + bg(t)\} = a\mathcal{L}\{f(t)\} + b\mathcal{L}\{g(t)\}}"></span></p>
+<p>This means:
+<span class="math-block" data-math="\mathcal{L}^{-1}\{aF(s) + bG(s)\} = a\mathcal{L}^{-1}\{F(s)\} + b\mathcal{L}^{-1}\{G(s)\}"></span></p>
+<hr>
+<h3>4.2.2 First Shifting Property</h3>
+<p><strong>Theorem 4.3 (First Shifting Theorem)</strong><br>
+If <span class="math-inline" data-math="\mathcal{L}\{f(t)\} = F(s)"></span>, then:
+<span class="math-block" data-math="\boxed{\mathcal{L}\{e^{at}f(t)\} = F(s - a)}"></span></p>
+<p>In other words, multiplication by <span class="math-inline" data-math="e^{at}"></span> in the time domain corresponds to a shift <span class="math-inline" data-math="s \to s - a"></span> in the frequency domain.</p>
+<hr>
+<h4><strong>Example 4.5:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{e^{2t}\cos 3t\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Using the first shifting property with <span class="math-inline" data-math="a = 2"></span> and <span class="math-inline" data-math="f(t) = \cos 3t"></span>:</p>
+<p><span class="math-block" data-math="\mathcal{L}\{\cos 3t\} = \frac{s}{s^2 + 9}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{e^{2t}\cos 3t\} = \frac{s - 2}{(s - 2)^2 + 9} = \boxed{\frac{s - 2}{s^2 - 4s + 13}}"></span></p>
+<hr>
+<h4><strong>Example 4.6:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{e^{3t}\sinh 2t\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\sinh 2t\} = \frac{2}{s^2 - 4}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{e^{3t}\sinh 2t\} = \frac{2}{(s - 3)^2 - 4} = \boxed{\frac{2}{s^2 - 6s + 5}}"></span></p>
+<hr>
+<h3>4.2.3 Laplace Transform of Derivatives</h3>
+<p><strong>Theorem 4.4 (Transform of First Derivative)</strong><br>
+If <span class="math-inline" data-math="f(t)"></span> is continuous and <span class="math-inline" data-math="f&#x27;(t)"></span> is piecewise continuous and of exponential order:
+<span class="math-block" data-math="\boxed{\mathcal{L}\{f&#x27;(t)\} = sF(s) - f(0)}"></span></p>
+<p><strong>Theorem 4.5 (Transform of Second Derivative)</strong>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{f&#x27;&#x27;(t)\} = s^2F(s) - sf(0) - f&#x27;(0)}"></span></p>
+<p><strong>Theorem 4.6 (Transform of <span class="math-inline" data-math="n"></span>-th Derivative)</strong>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{f^{(n)}(t)\} = s^nF(s) - s^{n-1}f(0) - s^{n-2}f&#x27;(0) - \cdots - f^{(n-1)}(0)}"></span></p>
+<hr>
+<h3>4.2.4 Laplace Transform of Integrals</h3>
+<p><strong>Theorem 4.7 (Transform of Integral)</strong><br>
+<span class="math-block" data-math="\boxed{\mathcal{L}\left\{\int_{0}^{t}f(u)\, du\right\} = \frac{F(s)}{s}}"></span></p>
+<p><strong>Corollary:</strong>
+<span class="math-block" data-math="\mathcal{L}\left\{\int_{0}^{t}\int_{0}^{v}f(u)\, du\, dv\right\} = \frac{F(s)}{s^2}"></span></p>
+<p>In general:
+<span class="math-block" data-math="\mathcal{L}\left\{\int_{0}^{t}\int_{0}^{v_{1}}\cdots\int_{0}^{v_{n-1}}f(u)\, du\, dv_{n-1}\cdots dv_{1}\right\} = \frac{F(s)}{s^n}"></span></p>
+<hr>
+<h4><strong>Example 4.7:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{\sin at\}"></span> using the derivative property.</h4>
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math-inline" data-math="f(t) = \sin at"></span>. Then:
+<span class="math-block" data-math="f&#x27;(t) = a\cos at, \quad f&#x27;&#x27;(t) = -a^2\sin at = -a^2f(t)"></span></p>
+<p>Using <span class="math-inline" data-math="\mathcal{L}\{f&#x27;&#x27;(t)\} = s^2F(s) - sf(0) - f&#x27;(0)"></span>:
+<span class="math-block" data-math="\mathcal{L}\{-a^2\sin at\} = s^2F(s) - s \cdot 0 - a"></span>
+<span class="math-block" data-math="-a^2F(s) = s^2F(s) - a"></span>
+<span class="math-block" data-math="F(s)(s^2 + a^2) = a"></span>
+<span class="math-block" data-math="\boxed{F(s) = \frac{a}{s^2 + a^2}}"></span></p>
+<hr>
+<h4><strong>Example 4.8:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{\int_{0}^{t}e^{3u}\cos 2u\, du\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math-inline" data-math="g(t) = e^{3t}\cos 2t"></span>. Then:
+<span class="math-block" data-math="\mathcal{L}\{g(t)\} = \frac{s - 3}{(s - 3)^2 + 4} = \frac{s - 3}{s^2 - 6s + 13}"></span></p>
+<p>Using the integral property:
+<span class="math-block" data-math="\mathcal{L}\left\{\int_{0}^{t}e^{3u}\cos 2u\, du\right\} = \frac{s - 3}{s(s^2 - 6s + 13)}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\left\{\int_{0}^{t}e^{3u}\cos 2u\, du\right\} = \frac{s - 3}{s(s^2 - 6s + 13)}}"></span></p>
+<hr>
+<h3>4.2.5 Differentiation of Transforms</h3>
+<p><strong>Theorem 4.8 (Differentiation in <span class="math-inline" data-math="s"></span>-domain)</strong><br>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{t^n f(t)\} = (-1)^n\frac{d^n}{ds^n}F(s)}"></span></p>
+<p>In particular:
+<span class="math-block" data-math="\mathcal{L}\{tf(t)\} = -\frac{d}{ds}F(s)"></span>
+<span class="math-block" data-math="\mathcal{L}\{t^2f(t)\} = \frac{d^2}{ds^2}F(s)"></span></p>
+<hr>
+<h4><strong>Example 4.9:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{t\sin at\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\sin at\} = \frac{a}{s^2 + a^2}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{t\sin at\} = -\frac{d}{ds}\left(\frac{a}{s^2 + a^2}\right) = -a\cdot\frac{-(2s)}{(s^2 + a^2)^2} = \boxed{\frac{2as}{(s^2 + a^2)^2}}"></span></p>
+<hr>
+<h4><strong>Example 4.10:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{t^2\cos at\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\cos at\} = \frac{s}{s^2 + a^2}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{t^2\cos at\} = \frac{d^2}{ds^2}\left(\frac{s}{s^2 + a^2}\right)"></span></p>
+<p>First derivative:
+<span class="math-block" data-math="\frac{d}{ds}\left(\frac{s}{s^2 + a^2}\right) = \frac{(s^2 + a^2) - s(2s)}{(s^2 + a^2)^2} = \frac{a^2 - s^2}{(s^2 + a^2)^2}"></span></p>
+<p>Second derivative:
+<span class="math-block" data-math="\frac{d}{ds}\left(\frac{a^2 - s^2}{(s^2 + a^2)^2}\right) = \frac{(s^2 + a^2)^2(-2s) - (a^2 - s^2)\cdot 2(s^2 + a^2)\cdot 2s}{(s^2 + a^2)^4}"></span>
+<span class="math-block" data-math="= \frac{-2s(s^2 + a^2) - 4s(a^2 - s^2)}{(s^2 + a^2)^3} = \frac{-2s^3 - 2a^2s - 4a^2s + 4s^3}{(s^2 + a^2)^3}"></span>
+<span class="math-block" data-math="= \frac{2s^3 - 6a^2s}{(s^2 + a^2)^3} = \frac{2s(s^2 - 3a^2)}{(s^2 + a^2)^3}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\{t^2\cos at\} = \frac{2s(s^2 - 3a^2)}{(s^2 + a^2)^3}}"></span></p>
+<hr>
+<h3>4.2.6 Integration of Transforms</h3>
+<p><strong>Theorem 4.9 (Integration in <span class="math-inline" data-math="s"></span>-domain)</strong><br>
+<span class="math-block" data-math="\boxed{\mathcal{L}\left\{\frac{f(t)}{t}\right\} = \int_{s}^{\infty}F(u)\, du}"></span></p>
+<p><strong>Condition:</strong> The integral <span class="math-inline" data-math="\displaystyle\int_{s}^{\infty}F(u)\, du"></span> must converge.</p>
+<hr>
+<h4><strong>Example 4.11:</strong> Find <span class="math-inline" data-math="\mathcal{L}\left\{\dfrac{\sin at}{t}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{\sin at\} = \frac{a}{s^2 + a^2}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\left\{\frac{\sin at}{t}\right\} = \int_{s}^{\infty}\frac{a}{u^2 + a^2}\, du = a\left[\frac{1}{a}\tan^{-1}\frac{u}{a}\right]_{s}^{\infty}"></span>
+<span class="math-block" data-math="= \left[\tan^{-1}\frac{u}{a}\right]_{s}^{\infty} = \frac{\pi}{2} - \tan^{-1}\frac{s}{a}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\left\{\frac{\sin at}{t}\right\} = \cot^{-1}\frac{s}{a} = \tan^{-1}\frac{a}{s}}"></span></p>
+<hr>
+<h4><strong>Example 4.12:</strong> Find <span class="math-inline" data-math="\mathcal{L}\left\{\dfrac{e^{at} - e^{bt}}{t}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{e^{at} - e^{bt}\} = \frac{1}{s - a} - \frac{1}{s - b}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\left\{\frac{e^{at} - e^{bt}}{t}\right\} = \int_{s}^{\infty}\left(\frac{1}{u - a} - \frac{1}{u - b}\right)\, du"></span>
+<span class="math-block" data-math="= [\ln(u - a) - \ln(u - b)]_{s}^{\infty} = [\ln(u - a) - \ln(u - b)]_{s}^{\infty}"></span></p>
+<p>As <span class="math-inline" data-math="u \to \infty"></span>: <span class="math-inline" data-math="\ln\dfrac{u - a}{u - b} \to \ln 1 = 0"></span></p>
+<p><span class="math-block" data-math="= -\left[\ln\frac{s - a}{s - b}\right] = \ln\frac{s - b}{s - a}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\left\{\frac{e^{at} - e^{bt}}{t}\right\} = \ln\frac{s - b}{s - a}}"></span></p>
+<hr>
+<h3>4.2.7 Periodic Function Property</h3>
+<p><strong>Theorem 4.10 (Laplace Transform of Periodic Function)</strong><br>
+If <span class="math-inline" data-math="f(t)"></span> is periodic with period <span class="math-inline" data-math="T"></span>, then:
+<span class="math-block" data-math="\boxed{\mathcal{L}\{f(t)\} = \frac{1}{1 - e^{-sT}}\int_{0}^{T}e^{-st}f(t)\, dt}"></span></p>
+<hr>
+<h4><strong>Example 4.13:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{f(t)\}"></span> where <span class="math-inline" data-math="f(t)"></span> is a square wave of period <span class="math-inline" data-math="2\pi"></span>:</h4>
+<p><span class="math-block" data-math="f(t) = \begin{cases} 1, &amp; 0 &lt; t &lt; \pi \\ -1, &amp; \pi &lt; t &lt; 2\pi \end{cases}"></span></p>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\mathcal{L}\{f(t)\} = \frac{1}{1 - e^{-2\pi s}}\int_{0}^{2\pi}e^{-st}f(t)\, dt"></span>
+<span class="math-block" data-math="= \frac{1}{1 - e^{-2\pi s}}\left[\int_{0}^{\pi}e^{-st}\, dt - \int_{\pi}^{2\pi}e^{-st}\, dt\right]"></span>
+<span class="math-block" data-math="= \frac{1}{1 - e^{-2\pi s}}\left[-\frac{1}{s}(e^{-\pi s} - 1) + \frac{1}{s}(e^{-2\pi s} - e^{-\pi s})\right]"></span>
+<span class="math-block" data-math="= \frac{1}{s(1 - e^{-2\pi s})}(1 - 2e^{-\pi s} + e^{-2\pi s}) = \frac{1 - e^{-\pi s}}{s(1 + e^{-\pi s})}"></span>
+<span class="math-block" data-math="= \frac{1 - e^{-\pi s}}{s(1 - e^{-2\pi s})} = \frac{1}{s}\cdot\frac{1 - e^{-\pi s}}{1 + e^{-\pi s}}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\{f(t)\} = \frac{1}{s}\tanh\frac{\pi s}{2}}"></span></p>
+<p>Wait, let me redo:
+<span class="math-block" data-math="= \frac{(1 - e^{-\pi s})^2}{s(1 - e^{-2\pi s})} = \frac{(1 - e^{-\pi s})^2}{s(1 - e^{-\pi s})(1 + e^{-\pi s})} = \frac{1 - e^{-\pi s}}{s(1 + e^{-\pi s})}"></span>
+<span class="math-block" data-math="= \frac{1}{s}\cdot\frac{e^{\pi s/2} - e^{-\pi s/2}}{e^{\pi s/2} + e^{-\pi s/2}} = \frac{1}{s}\tanh\frac{\pi s}{2}"></span></p>
+<hr>
+<h2>4.3 Inverse Laplace Transform</h2>
+<h3>4.3.1 Definition and Basic Method</h3>
+<p><strong>Definition 4.2 (Inverse Laplace Transform)</strong><br>
+The inverse Laplace transform of <span class="math-inline" data-math="F(s)"></span> is the function <span class="math-inline" data-math="f(t)"></span> such that <span class="math-inline" data-math="\mathcal{L}\{f(t)\} = F(s)"></span>.</p>
+<p><strong>Notation:</strong>
+<span class="math-block" data-math="f(t) = \mathcal{L}^{-1}\{F(s)\}"></span></p>
+<p><strong>Linearity:</strong>
+<span class="math-block" data-math="\mathcal{L}^{-1}\{aF(s) + bG(s)\} = a\mathcal{L}^{-1}\{F(s)\} + b\mathcal{L}^{-1}\{G(s)\}"></span></p>
+<hr>
+<h3>4.3.2 Partial Fraction Method</h3>
+<p><strong>Method:</strong> To find <span class="math-inline" data-math="\mathcal{L}^{-1}\{F(s)\}"></span>, express <span class="math-inline" data-math="F(s)"></span> as a sum of partial fractions whose inverse transforms are known.</p>
+<p><strong>Cases:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Form of <span class="math-inline" data-math="F(s)"></span></th>
+<th>Partial Fraction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct linear factors</td>
+<td><span class="math-inline" data-math="\dfrac{P(s)}{(s - a_1)(s - a_2)\cdots(s - a_n)}"></span></td>
+<td><span class="math-inline" data-math="\dfrac{A_1}{s - a_1} + \dfrac{A_2}{s - a_2} + \cdots + \dfrac{A_n}{s - a_n}"></span></td>
+</tr>
+<tr>
+<td>Repeated linear factor</td>
+<td><span class="math-inline" data-math="\dfrac{P(s)}{(s - a)^m Q(s)}"></span></td>
+<td><span class="math-inline" data-math="\dfrac{A_1}{s - a} + \dfrac{A_2}{(s - a)^2} + \cdots + \dfrac{A_m}{(s - a)^m} + \cdots"></span></td>
+</tr>
+<tr>
+<td>Irreducible quadratic</td>
+<td><span class="math-inline" data-math="\dfrac{P(s)}{(s^2 + bs + c)Q(s)}"></span></td>
+<td><span class="math-inline" data-math="\dfrac{As + B}{s^2 + bs + c} + \cdots"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4><strong>Example 4.14:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{3s + 5}{(s - 2)(s + 3)}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math-inline" data-math="\dfrac{3s + 5}{(s - 2)(s + 3)} = \dfrac{A}{s - 2} + \dfrac{B}{s + 3}"></span>.</p>
+<p>Then:
+<span class="math-block" data-math="3s + 5 = A(s + 3) + B(s - 2)"></span></p>
+<p>Putting <span class="math-inline" data-math="s = 2"></span>: <span class="math-inline" data-math="6 + 5 = 11 = 5A \Rightarrow A = \dfrac{11}{5}"></span></p>
+<p>Putting <span class="math-inline" data-math="s = -3"></span>: <span class="math-inline" data-math="-9 + 5 = -4 = -5B \Rightarrow B = \dfrac{4}{5}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{3s + 5}{(s - 2)(s + 3)}\right\} = \frac{11}{5}e^{2t} + \frac{4}{5}e^{-3t}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{3s + 5}{(s - 2)(s + 3)}\right\} = \frac{11e^{2t} + 4e^{-3t}}{5}}"></span></p>
+<hr>
+<h4><strong>Example 4.15:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{s^2 + 1}{(s - 1)(s + 2)(s - 3)}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math-inline" data-math="\dfrac{s^2 + 1}{(s - 1)(s + 2)(s - 3)} = \dfrac{A}{s - 1} + \dfrac{B}{s + 2} + \dfrac{C}{s - 3}"></span>.</p>
+<p>Then:
+<span class="math-block" data-math="s^2 + 1 = A(s + 2)(s - 3) + B(s - 1)(s - 3) + C(s - 1)(s + 2)"></span></p>
+<p>Putting <span class="math-inline" data-math="s = 1"></span>: <span class="math-inline" data-math="2 = A(3)(-2) = -6A \Rightarrow A = -\dfrac{1}{3}"></span></p>
+<p>Putting <span class="math-inline" data-math="s = -2"></span>: <span class="math-inline" data-math="5 = B(-3)(-5) = 15B \Rightarrow B = \dfrac{1}{3}"></span></p>
+<p>Putting <span class="math-inline" data-math="s = 3"></span>: <span class="math-inline" data-math="10 = C(2)(5) = 10C \Rightarrow C = 1"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{s^2 + 1}{(s - 1)(s + 2)(s - 3)}\right\} = -\frac{1}{3}e^t + \frac{1}{3}e^{-2t} + e^{3t}}"></span></p>
+<hr>
+<h4><strong>Example 4.16:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{2s^2 + 3s + 1}{s(s - 1)(s + 2)}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math-inline" data-math="\dfrac{2s^2 + 3s + 1}{s(s - 1)(s + 2)} = \dfrac{A}{s} + \dfrac{B}{s - 1} + \dfrac{C}{s + 2}"></span>.</p>
+<p>Then:
+<span class="math-block" data-math="2s^2 + 3s + 1 = A(s - 1)(s + 2) + Bs(s + 2) + Cs(s - 1)"></span></p>
+<p>Putting <span class="math-inline" data-math="s = 0"></span>: <span class="math-inline" data-math="1 = A(-1)(2) = -2A \Rightarrow A = -\dfrac{1}{2}"></span></p>
+<p>Putting <span class="math-inline" data-math="s = 1"></span>: <span class="math-inline" data-math="6 = B(1)(3) = 3B \Rightarrow B = 2"></span></p>
+<p>Putting <span class="math-inline" data-math="s = -2"></span>: <span class="math-inline" data-math="8 - 6 + 1 = 3 = C(-2)(-3) = 6C \Rightarrow C = \dfrac{1}{2}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{2s^2 + 3s + 1}{s(s - 1)(s + 2)}\right\} = -\frac{1}{2} + 2e^t + \frac{1}{2}e^{-2t}}"></span></p>
+<hr>
+<h4><strong>Example 4.17:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{s + 1}{s^2 + 4s + 5}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Completing the square: <span class="math-inline" data-math="s^2 + 4s + 5 = (s + 2)^2 + 1"></span></p>
+<p><span class="math-block" data-math="\frac{s + 1}{s^2 + 4s + 5} = \frac{s + 2 - 1}{(s + 2)^2 + 1} = \frac{s + 2}{(s + 2)^2 + 1} - \frac{1}{(s + 2)^2 + 1}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{s + 1}{s^2 + 4s + 5}\right\} = e^{-2t}\cos t - e^{-2t}\sin t"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{s + 1}{s^2 + 4s + 5}\right\} = e^{-2t}(\cos t - \sin t)}"></span></p>
+<hr>
+<h4><strong>Example 4.18:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{s^2 + 4s + 5}{s^3 + 3s^2 + 3s + 1}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>The denominator: <span class="math-inline" data-math="s^3 + 3s^2 + 3s + 1 = (s + 1)^3"></span>.</p>
+<p>Let <span class="math-inline" data-math="\dfrac{s^2 + 4s + 5}{(s + 1)^3} = \dfrac{A}{s + 1} + \dfrac{B}{(s + 1)^2} + \dfrac{C}{(s + 1)^3}"></span>.</p>
+<p>Then:
+<span class="math-block" data-math="s^2 + 4s + 5 = A(s + 1)^2 + B(s + 1) + C"></span></p>
+<p>Putting <span class="math-inline" data-math="s = -1"></span>: <span class="math-inline" data-math="1 - 4 + 5 = 2 = C"></span>.</p>
+<p>Coefficient of <span class="math-inline" data-math="s^2"></span>: <span class="math-inline" data-math="1 = A \Rightarrow A = 1"></span>.</p>
+<p>Coefficient of <span class="math-inline" data-math="s"></span>: <span class="math-inline" data-math="4 = 2A + B = 2 + B \Rightarrow B = 2"></span>.</p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{s^2 + 4s + 5}{(s + 1)^3}\right\} = e^{-t} + 2te^{-t} + \frac{t^2}{2}e^{-t}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{s^2 + 4s + 5}{(s + 1)^3}\right\} = e^{-t}\left(1 + 2t + \frac{t^2}{2}\right)}"></span></p>
+<hr>
+<h4><strong>Example 4.19:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{1}{s^2(s^2 + 4)}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Using partial fractions:
+<span class="math-block" data-math="\frac{1}{s^2(s^2 + 4)} = \frac{A}{s} + \frac{B}{s^2} + \frac{Cs + D}{s^2 + 4}"></span></p>
+<p>Or more simply:
+<span class="math-block" data-math="\frac{1}{s^2(s^2 + 4)} = \frac{1}{4}\cdot\frac{(s^2 + 4) - s^2}{s^2(s^2 + 4)} = \frac{1}{4}\left[\frac{1}{s^2} - \frac{1}{s^2 + 4}\right]"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{1}{s^2(s^2 + 4)}\right\} = \frac{1}{4}\left[t - \frac{\sin 2t}{2}\right] = \boxed{\frac{t}{4} - \frac{\sin 2t}{8}}"></span></p>
+<hr>
+<h4><strong>Example 4.20:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{3s - 1}{(s^2 + 2s + 5)(s - 1)}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>First, factor the denominator. Note <span class="math-inline" data-math="s^2 + 2s + 5 = (s + 1)^2 + 4"></span>.</p>
+<p>Let <span class="math-inline" data-math="\dfrac{3s - 1}{(s^2 + 2s + 5)(s - 1)} = \dfrac{As + B}{s^2 + 2s + 5} + \dfrac{C}{s - 1}"></span>.</p>
+<p>Then:
+<span class="math-block" data-math="3s - 1 = (As + B)(s - 1) + C(s^2 + 2s + 5)"></span></p>
+<p>Putting <span class="math-inline" data-math="s = 1"></span>: <span class="math-inline" data-math="2 = C(1 + 2 + 5) = 8C \Rightarrow C = \dfrac{1}{4}"></span>.</p>
+<p>Comparing coefficients of <span class="math-inline" data-math="s^2"></span>: <span class="math-inline" data-math="0 = A + C \Rightarrow A = -\dfrac{1}{4}"></span>.</p>
+<p>Comparing coefficients of <span class="math-inline" data-math="s"></span>: <span class="math-inline" data-math="3 = -A + B + 2C = \dfrac{1}{4} + B + \dfrac{1}{2} = B + \dfrac{3}{4} \Rightarrow B = \dfrac{9}{4}"></span>.</p>
+<p><span class="math-block" data-math="\frac{3s - 1}{(s^2 + 2s + 5)(s - 1)} = \frac{-\frac{1}{4}s + \frac{9}{4}}{s^2 + 2s + 5} + \frac{1}{4(s - 1)}"></span>
+<span class="math-block" data-math="= \frac{1}{4}\cdot\frac{-s + 9}{(s + 1)^2 + 4} + \frac{1}{4(s - 1)}"></span>
+<span class="math-block" data-math="= \frac{1}{4}\left[\frac{-(s + 1) + 10}{(s + 1)^2 + 4}\right] + \frac{1}{4(s - 1)} = \frac{1}{4}\left[\frac{-(s + 1)}{(s + 1)^2 + 4} + \frac{10}{(s + 1)^2 + 4}\right] + \frac{1}{4(s - 1)}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{3s - 1}{(s^2 + 2s + 5)(s - 1)}\right\} = \frac{1}{4}(-e^{-t}\cos 2t + 5e^{-t}\sin 2t) + \frac{e^t}{4}"></span></p>
+<p><span class="math-block" data-math="\boxed{= \frac{1}{4}\left[e^t + e^{-t}(5\sin 2t - \cos 2t)\right]}"></span></p>
+<hr>
+<h3>4.3.3 Convolution Theorem</h3>
+<p><strong>Definition 4.3 (Convolution)</strong><br>
+The <strong>convolution</strong> of two functions <span class="math-inline" data-math="f(t)"></span> and <span class="math-inline" data-math="g(t)"></span> is defined as:
+<span class="math-block" data-math="\boxed{(f * g)(t) = \int_{0}^{t}f(u)g(t - u)\, du = \int_{0}^{t}f(t - u)g(u)\, du}"></span></p>
+<hr>
+<p><strong>Theorem 4.11 (Convolution Theorem)</strong><br>
+If <span class="math-inline" data-math="\mathcal{L}\{f(t)\} = F(s)"></span> and <span class="math-inline" data-math="\mathcal{L}\{g(t)\} = G(s)"></span>, then:
+<span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\{F(s) \cdot G(s)\} = (f * g)(t) = \int_{0}^{t}f(u)g(t - u)\, du}"></span></p>
+<p>Or equivalently:
+<span class="math-block" data-math="\mathcal{L}\{f * g\} = F(s) \cdot G(s)"></span></p>
+<hr>
+<h4><strong>Example 4.21:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{1}{(s^2 + 1)(s^2 + 4)}\right\}"></span> using the convolution theorem.</h4>
+<p><strong>Solution:</strong></p>
+<p>Let <span class="math-inline" data-math="F(s) = \dfrac{1}{s^2 + 1}"></span> and <span class="math-inline" data-math="G(s) = \dfrac{1}{s^2 + 4}"></span>.</p>
+<p>Then <span class="math-inline" data-math="f(t) = \sin t"></span> and <span class="math-inline" data-math="g(t) = \dfrac{\sin 2t}{2}"></span>.</p>
+<p>By the convolution theorem:
+<span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{1}{(s^2 + 1)(s^2 + 4)}\right\} = \int_{0}^{t}\sin u \cdot \frac{\sin 2(t - u)}{2}\, du"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{2}\int_{0}^{t}\sin u \cdot \sin(2t - 2u)\, du"></span></p>
+<p>Using <span class="math-inline" data-math="2\sin A\sin B = \cos(A - B) - \cos(A + B)"></span>:
+<span class="math-block" data-math="= \frac{1}{4}\int_{0}^{t}[\cos(u - 2t + 2u) - \cos(u + 2t - 2u)]\, du = \frac{1}{4}\int_{0}^{t}[\cos(3u - 2t) - \cos(2t - u)]\, du"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{4}\left[\frac{\sin(3u - 2t)}{3} + \sin(2t - u)\right]_{0}^{t}"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{4}\left[\frac{\sin t}{3} + \sin t - \left(\frac{-\sin 2t}{3} + \sin 2t\right)\right]"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{4}\left[\frac{4\sin t}{3} - \frac{2\sin 2t}{3}\right] = \frac{\sin t}{3} - \frac{\sin 2t}{6}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{1}{(s^2 + 1)(s^2 + 4)}\right\} = \frac{1}{3}(\sin t - \frac{1}{2}\sin 2t)}"></span></p>
+<p>Alternatively, using partial fractions:
+<span class="math-block" data-math="\frac{1}{(s^2 + 1)(s^2 + 4)} = \frac{1}{3}\left[\frac{1}{s^2 + 1} - \frac{1}{s^2 + 4}\right]"></span>
+<span class="math-block" data-math="\mathcal{L}^{-1} = \frac{1}{3}(\sin t - \frac{\sin 2t}{2})"></span></p>
+<p>Both methods give the same result, confirming the convolution theorem.</p>
+<hr>
+<h4><strong>Example 4.22:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{1}{s^2(s^2 + a^2)}\right\}"></span> using the convolution theorem.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="F(s) = \dfrac{1}{s^2} \Rightarrow f(t) = t"></span></p>
+<p><span class="math-inline" data-math="G(s) = \dfrac{1}{s^2 + a^2} \Rightarrow g(t) = \dfrac{\sin at}{a}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{1}{s^2(s^2 + a^2)}\right\} = \int_{0}^{t}u \cdot \frac{\sin a(t - u)}{a}\, du"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{a}\int_{0}^{t}u\sin(a t - au)\, du"></span></p>
+<p>Let <span class="math-inline" data-math="v = at - au"></span>, then <span class="math-inline" data-math="u = \dfrac{at - v}{a}"></span> and <span class="math-inline" data-math="du = -\dfrac{dv}{a}"></span>:</p>
+<p><span class="math-block" data-math="= \frac{1}{a}\int_{at}^{0}\frac{at - v}{a}\sin v\left(-\frac{dv}{a}\right) = \frac{1}{a^3}\int_{0}^{at}(at - v)\sin v\, dv"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{a^3}\left[at\int_{0}^{at}\sin v\, dv - \int_{0}^{at}v\sin v\, dv\right]"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{a^3}\left[at(-\cos v)|_{0}^{at} - [v(-\cos v) + \sin v]|_{0}^{at}\right]"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{a^3}\left[(-at\cos at + at) - (-at\cos at + \sin at)\right]"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{a^3}(at - \sin at) = \boxed{\frac{t}{a^2} - \frac{\sin at}{a^3}}"></span></p>
+<hr>
+<h2>4.4 Applications of Laplace Transforms</h2>
+<h3>4.4.1 Solving Ordinary Differential Equations</h3>
+<p><strong>Method:</strong> To solve a linear ODE with constant coefficients using Laplace transforms:</p>
+<p><strong>Step 1:</strong> Take the Laplace transform of both sides of the equation.</p>
+<p><strong>Step 2:</strong> Use the derivative properties to express <span class="math-inline" data-math="\mathcal{L}\{y^{(n)}\}"></span> in terms of <span class="math-inline" data-math="\mathcal{L}\{y\} = Y(s)"></span> and initial conditions.</p>
+<p><strong>Step 3:</strong> Solve algebraically for <span class="math-inline" data-math="Y(s)"></span>.</p>
+<p><strong>Step 4:</strong> Find <span class="math-inline" data-math="y(t) = \mathcal{L}^{-1}\{Y(s)\}"></span> using partial fractions or other methods.</p>
+<hr>
+<h4><strong>Example 4.23:</strong> Solve <span class="math-inline" data-math="y&#x27;&#x27; - 3y&#x27; + 2y = e^t"></span>, given <span class="math-inline" data-math="y(0) = 1"></span>, <span class="math-inline" data-math="y&#x27;(0) = 0"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Taking Laplace transform:
+<span class="math-block" data-math="\mathcal{L}\{y&#x27;&#x27;\} - 3\mathcal{L}\{y&#x27;\} + 2\mathcal{L}\{y\} = \mathcal{L}\{e^t\}"></span>
+<span class="math-block" data-math="s^2Y(s) - sy(0) - y&#x27;(0) - 3[sY(s) - y(0)] + 2Y(s) = \frac{1}{s - 1}"></span>
+<span class="math-block" data-math="s^2Y - s - 3sY + 3 + 2Y = \frac{1}{s - 1}"></span>
+<span class="math-block" data-math="Y(s^2 - 3s + 2) = s - 3 + \frac{1}{s - 1}"></span>
+<span class="math-block" data-math="Y(s - 1)(s - 2) = \frac{s - 3}{1} + \frac{1}{s - 1} = \frac{(s - 3)(s - 1) + 1}{s - 1}"></span>
+<span class="math-block" data-math="Y(s - 1)(s - 2) = \frac{s^2 - 4s + 4}{s - 1} = \frac{(s - 2)^2}{s - 1}"></span>
+<span class="math-block" data-math="Y = \frac{s - 2}{(s - 1)^2}"></span></p>
+<p>Using partial fractions:
+<span class="math-block" data-math="\frac{s - 2}{(s - 1)^2} = \frac{A}{s - 1} + \frac{B}{(s - 1)^2}"></span>
+<span class="math-block" data-math="s - 2 = A(s - 1) + B"></span>
+<span class="math-block" data-math="s = 1: \quad -1 = B"></span>
+<span class="math-block" data-math="1 = A"></span></p>
+<p><span class="math-block" data-math="Y = \frac{1}{s - 1} - \frac{1}{(s - 1)^2}"></span></p>
+<p><span class="math-block" data-math="\boxed{y(t) = e^t - te^t = e^t(1 - t)}"></span></p>
+<hr>
+<h4><strong>Example 4.24:</strong> Solve <span class="math-inline" data-math="y&#x27;&#x27; + 4y = \sin 2t"></span>, given <span class="math-inline" data-math="y(0) = 0"></span>, <span class="math-inline" data-math="y&#x27;(0) = 1"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="s^2Y - sy(0) - y&#x27;(0) + 4Y = \frac{2}{s^2 + 4}"></span>
+<span class="math-block" data-math="s^2Y - 1 + 4Y = \frac{2}{s^2 + 4}"></span>
+<span class="math-block" data-math="Y(s^2 + 4) = 1 + \frac{2}{s^2 + 4}"></span>
+<span class="math-block" data-math="Y = \frac{1}{s^2 + 4} + \frac{2}{(s^2 + 4)^2}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{1}{s^2 + 4}\right\} = \frac{\sin 2t}{2}"></span></p>
+<p>For the second term, using convolution or the formula <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{1}{(s^2 + a^2)^2}\right\} = \dfrac{\sin at - at\cos at}{2a^3}"></span>:</p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{2}{(s^2 + 4)^2}\right\} = 2 \cdot \frac{\sin 2t - 2t\cos 2t}{16} = \frac{\sin 2t - 2t\cos 2t}{8}"></span></p>
+<p><span class="math-block" data-math="\boxed{y(t) = \frac{\sin 2t}{2} + \frac{\sin 2t - 2t\cos 2t}{8} = \frac{5\sin 2t - 2t\cos 2t}{8}}"></span></p>
+<hr>
+<h4><strong>Example 4.25:</strong> Solve <span class="math-inline" data-math="\dfrac{d^2y}{dt^2} + 4\dfrac{dy}{dt} + 4y = 0"></span>, given <span class="math-inline" data-math="y(0) = 2"></span>, <span class="math-inline" data-math="y&#x27;(0) = -1"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="s^2Y - 2s + 1 + 4(sY - 2) + 4Y = 0"></span>
+<span class="math-block" data-math="Y(s^2 + 4s + 4) = 2s - 1 + 8 = 2s + 7"></span>
+<span class="math-block" data-math="Y = \frac{2s + 7}{(s + 2)^2} = \frac{2(s + 2) + 3}{(s + 2)^2} = \frac{2}{s + 2} + \frac{3}{(s + 2)^2}"></span></p>
+<p><span class="math-block" data-math="\boxed{y(t) = 2e^{-2t} + 3te^{-2t} = e^{-2t}(2 + 3t)}"></span></p>
+<hr>
+<h4><strong>Example 4.26:</strong> Solve <span class="math-inline" data-math="(D^2 - 4D + 4)y = e^{2t}\sin t"></span>, given <span class="math-inline" data-math="y(0) = 0"></span>, <span class="math-inline" data-math="y&#x27;(0) = 0"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="s^2Y + 4sY + 4Y = \frac{1}{(s - 2)^2 + 1} = \frac{1}{s^2 - 4s + 5}"></span>
+<span class="math-block" data-math="Y(s - 2)^2 = \frac{1}{(s - 2)^2 + 1}"></span>
+<span class="math-block" data-math="Y = \frac{1}{(s - 2)^2((s - 2)^2 + 1)}"></span></p>
+<p>Let <span class="math-inline" data-math="p = s - 2"></span>:
+<span class="math-block" data-math="Y = \frac{1}{p^2(p^2 + 1)} = \frac{1}{p^2} - \frac{1}{p^2 + 1}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{1}{(s - 2)^2}\right\} = te^{2t}"></span>
+<span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{1}{(s - 2)^2 + 1}\right\} = e^{2t}\sin t"></span></p>
+<p><span class="math-block" data-math="\boxed{y(t) = e^{2t}(t - \sin t)}"></span></p>
+<hr>
+<h3>4.4.2 Solving Integral Equations</h3>
+<p><strong>Method:</strong> Take Laplace transform of both sides and use the convolution theorem.</p>
+<hr>
+<h4><strong>Example 4.27:</strong> Solve <span class="math-inline" data-math="y(t) = t^2 + \int_{0}^{t}y(u)\, du"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Taking Laplace transform:
+<span class="math-block" data-math="Y(s) = \frac{2}{s^3} + Y(s) \cdot \frac{1}{s}"></span>
+<span class="math-block" data-math="Y(s)\left(1 - \frac{1}{s}\right) = \frac{2}{s^3}"></span>
+<span class="math-block" data-math="Y(s)\left(\frac{s - 1}{s}\right) = \frac{2}{s^3}"></span>
+<span class="math-block" data-math="Y(s) = \frac{2}{s^2(s - 1)}"></span></p>
+<p>Using partial fractions:
+<span class="math-block" data-math="\frac{2}{s^2(s - 1)} = \frac{A}{s} + \frac{B}{s^2} + \frac{C}{s - 1}"></span></p>
+<p><span class="math-inline" data-math="2 = As(s-1) + B(s-1) + Cs^2"></span></p>
+<p><span class="math-inline" data-math="s = 0"></span>: <span class="math-inline" data-math="2 = -B \Rightarrow B = -2"></span></p>
+<p><span class="math-inline" data-math="s = 1"></span>: <span class="math-inline" data-math="2 = C \Rightarrow C = 2"></span></p>
+<p>Coefficient of <span class="math-inline" data-math="s^2"></span>: <span class="math-inline" data-math="0 = A + C \Rightarrow A = -2"></span></p>
+<p><span class="math-block" data-math="Y(s) = -\frac{2}{s} - \frac{2}{s^2} + \frac{2}{s - 1}"></span></p>
+<p><span class="math-block" data-math="\boxed{y(t) = -2 - 2t + 2e^t}"></span></p>
+<hr>
+<h3>4.4.3 Solving Systems of Differential Equations</h3>
+<h4><strong>Example 4.28:</strong> Solve the system:</h4>
+<p><span class="math-block" data-math="\begin{cases}\dfrac{dx}{dt} + y = e^t \\ \dfrac{dy}{dt} + x = 0\end{cases}"></span>
+given <span class="math-inline" data-math="x(0) = 1"></span>, <span class="math-inline" data-math="y(0) = 0"></span>.</p>
+<p><strong>Solution:</strong></p>
+<p>Taking Laplace transform:
+<span class="math-block" data-math="sX - 1 + Y = \frac{1}{s - 1}"></span>
+<span class="math-block" data-math="sY + X = 0 \Rightarrow X = -sY"></span></p>
+<p>Substituting:
+<span class="math-block" data-math="s(-sY) - 1 + Y = \frac{1}{s - 1}"></span>
+<span class="math-block" data-math="-s^2Y - 1 + Y = \frac{1}{s - 1}"></span>
+<span class="math-block" data-math="Y(1 - s^2) = \frac{s}{s - 1}"></span>
+<span class="math-block" data-math="Y = \frac{s}{(s - 1)(1 - s^2)} = \frac{s}{-(s - 1)^2(s + 1)}"></span></p>
+<p>Using partial fractions:
+<span class="math-block" data-math="\frac{s}{(s - 1)^2(s + 1)} = \frac{A}{s - 1} + \frac{B}{(s - 1)^2} + \frac{C}{s + 1}"></span></p>
+<p><span class="math-inline" data-math="s = 1"></span>: <span class="math-inline" data-math="\dfrac{1}{2} = B"></span></p>
+<p><span class="math-inline" data-math="s = -1"></span>: <span class="math-inline" data-math="\dfrac{-1}{4} = C"></span></p>
+<p><span class="math-inline" data-math="s = 0"></span>: <span class="math-inline" data-math="0 = -A + 2B - C = -A + 1 + \frac{1}{4} = -A + \frac{5}{4} \Rightarrow A = \frac{5}{4}"></span></p>
+<p><span class="math-block" data-math="Y = -\left[\frac{5/4}{s - 1} + \frac{1/2}{(s - 1)^2} - \frac{1/4}{s + 1}\right] = -\frac{5}{4(s - 1)} - \frac{1}{2(s - 1)^2} + \frac{1}{4(s + 1)}"></span></p>
+<p><span class="math-block" data-math="y(t) = -\frac{5}{4}e^t - \frac{t}{2}e^t + \frac{1}{4}e^{-t}"></span></p>
+<p><span class="math-block" data-math="x(t) = -sY \Rightarrow X(s) = -s\left[\frac{5}{4(s - 1)} + \frac{1}{2(s - 1)^2} - \frac{1}{4(s + 1)}\right]"></span></p>
+<p><span class="math-block" data-math="\boxed{\begin{aligned}x(t) &amp;= -\frac{5}{4}e^t - \frac{t}{2}e^t - \frac{1}{2}e^t + \frac{1}{4}e^{-t} = -\frac{7}{4}e^t - \frac{t}{2}e^t + \frac{1}{4}e^{-t} \\ y(t) &amp;= -\frac{5}{4}e^t - \frac{t}{2}e^t + \frac{1}{4}e^{-t}\end{aligned}}"></span></p>
+<hr>
+<h2>4.5 Special Functions and Transform Properties</h2>
+<h3>4.5.1 Dirac's Delta Function</h3>
+<p><strong>Definition 4.4 (Dirac's Delta Function)</strong><br>
+The <strong>Dirac delta function</strong> <span class="math-inline" data-math="\delta(t - a)"></span> (where <span class="math-inline" data-math="a \geq 0"></span>) is defined by:
+<span class="math-block" data-math="\delta(t - a) = \begin{cases} \infty, &amp; t = a \\ 0, &amp; t \neq a \end{cases}"></span>
+with the property:
+<span class="math-block" data-math="\boxed{\int_{-\infty}^{\infty}f(t)\delta(t - a)\, dt = f(a)}"></span></p>
+<p><strong>Laplace Transform:</strong>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{\delta(t - a)\} = e^{-as} \quad \text{for } a \geq 0}"></span>
+<span class="math-block" data-math="\mathcal{L}\{\delta(t)\} = 1"></span></p>
+<p><strong>Shifting Property:</strong>
+<span class="math-block" data-math="\mathcal{L}\{f(t)\delta(t - a)\} = f(a)e^{-as}"></span></p>
+<hr>
+<h4><strong>Example 4.29:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{\delta(t - \pi)\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\{\delta(t - \pi)\} = e^{-\pi s}}"></span></p>
+<hr>
+<h4><strong>Example 4.30:</strong> Solve <span class="math-inline" data-math="y&#x27;&#x27; + y = \delta(t - \pi)"></span>, given <span class="math-inline" data-math="y(0) = 0"></span>, <span class="math-inline" data-math="y&#x27;(0) = 0"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="s^2Y + Y = e^{-\pi s}"></span>
+<span class="math-block" data-math="Y = \frac{e^{-\pi s}}{s^2 + 1}"></span></p>
+<p><span class="math-block" data-math="y(t) = \mathcal{L}^{-1}\left\{\frac{e^{-\pi s}}{s^2 + 1}\right\}"></span></p>
+<p>Using <span class="math-inline" data-math="\mathcal{L}^{-1}\{e^{-as}F(s)\} = f(t - a)H(t - a)"></span> (where <span class="math-inline" data-math="H"></span> is the Heaviside step function):</p>
+<p><span class="math-block" data-math="y(t) = \sin(t - \pi)H(t - \pi) = -\sin t \cdot H(t - \pi)"></span></p>
+<p><span class="math-block" data-math="\boxed{y(t) = \begin{cases} 0, &amp; t &lt; \pi \\ -\sin t, &amp; t \geq \pi \end{cases}}"></span></p>
+<hr>
+<h3>4.5.2 Heaviside Step Function</h3>
+<p><strong>Definition 4.5 (Heaviside Step Function)</strong><br>
+The Heaviside step function is defined as:
+<span class="math-block" data-math="H(t - a) = \begin{cases} 0, &amp; t &lt; a \\ 1, &amp; t \geq a \end{cases}"></span></p>
+<p><strong>Laplace Transform:</strong>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{H(t - a)\} = \frac{e^{-as}}{s} \quad \text{for } a &gt; 0}"></span></p>
+<p><strong>Shifting Property:</strong>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{f(t - a)H(t - a)\} = e^{-as}F(s)}"></span></p>
+<p>or equivalently:
+<span class="math-block" data-math="\mathcal{L}^{-1}\{e^{-as}F(s)\} = f(t - a)H(t - a)"></span></p>
+<hr>
+<h4><strong>Example 4.31:</strong> Find <span class="math-inline" data-math="\mathcal{L}\{(t - 3)^2H(t - 3)\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Here <span class="math-inline" data-math="f(t - 3) = (t - 3)^2"></span>, so <span class="math-inline" data-math="f(t) = t^2"></span>.</p>
+<p><span class="math-block" data-math="\mathcal{L}\{t^2\} = \frac{2}{s^3}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}\{(t - 3)^2H(t - 3)\} = e^{-3s}\cdot\frac{2}{s^3}"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}\{(t - 3)^2H(t - 3)\} = \frac{2e^{-3s}}{s^3}}"></span></p>
+<hr>
+<h4><strong>Example 4.32:</strong> Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{e^{-s}}{s^2 + 4}\right\}"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="F(s) = \frac{1}{s^2 + 4} \Rightarrow f(t) = \frac{\sin 2t}{2}"></span></p>
+<p><span class="math-block" data-math="\mathcal{L}^{-1}\left\{\frac{e^{-s}}{s^2 + 4}\right\} = \frac{\sin 2(t - 1)}{2}H(t - 1)"></span></p>
+<p><span class="math-block" data-math="\boxed{\mathcal{L}^{-1}\left\{\frac{e^{-s}}{s^2 + 4}\right\} = \frac{1}{2}\sin(2t - 2)H(t - 1)}"></span></p>
+<hr>
+<h3>4.5.3 Second Shifting Property</h3>
+<p><strong>Theorem 4.12 (Second Shifting Property)</strong><br>
+<span class="math-block" data-math="\boxed{\mathcal{L}\{f(t)H(t - a)\} = e^{-as}\mathcal{L}\{f(t + a)\}}"></span></p>
+<p>Equivalently:
+<span class="math-block" data-math="\mathcal{L}^{-1}\{e^{-as}F(s)\} = f(t - a)H(t - a)"></span></p>
+<hr>
+<h2>4.6 Summary of Key Results</h2>
+<h3><strong>Formula Sheet</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Definition</strong></td>
+<td><span class="math-inline" data-math="F(s) = \displaystyle\int_{0}^{\infty}e^{-st}f(t)\, dt"></span></td>
+</tr>
+<tr>
+<td><strong>Linearity</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{af + bg\} = aF + bG"></span></td>
+</tr>
+<tr>
+<td><strong>First Shifting</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{e^{at}f(t)\} = F(s - a)"></span></td>
+</tr>
+<tr>
+<td><strong>Derivative</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{f&#x27;\} = sF - f(0)"></span></td>
+</tr>
+<tr>
+<td><strong>2nd Derivative</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{f&#x27;&#x27;\} = s^2F - sf(0) - f&#x27;(0)"></span></td>
+</tr>
+<tr>
+<td><strong>Integral</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\left\{\int_{0}^{t}f(u)\, du\right\} = \dfrac{F(s)}{s}"></span></td>
+</tr>
+<tr>
+<td><strong>Differentiation</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{tf\} = -F&#x27;(s)"></span></td>
+</tr>
+<tr>
+<td><strong>Integration</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\left\{\dfrac{f}{t}\right\} = \displaystyle\int_{s}^{\infty}F(u)\, du"></span></td>
+</tr>
+<tr>
+<td><strong>Periodic</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{f\} = \dfrac{1}{1 - e^{-sT}}\displaystyle\int_{0}^{T}e^{-st}f(t)\, dt"></span></td>
+</tr>
+<tr>
+<td><strong>Convolution</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}^{-1}\{FG\} = f * g"></span></td>
+</tr>
+<tr>
+<td><strong>Delta Function</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{\delta(t - a)\} = e^{-as}"></span></td>
+</tr>
+<tr>
+<td><strong>Step Function</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{H(t - a)\} = \dfrac{e^{-as}}{s}"></span></td>
+</tr>
+<tr>
+<td><strong>Time Shifting</strong></td>
+<td><span class="math-inline" data-math="\mathcal{L}\{f(t-a)H(t-a)\} = e^{-as}F(s)"></span></td>
+</tr>
+<tr>
+<td><strong>Standard: <span class="math-inline" data-math="t^n"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{n!}{s^{n+1}}"></span></td>
+</tr>
+<tr>
+<td><strong>Standard: <span class="math-inline" data-math="e^{at}"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{1}{s - a}"></span></td>
+</tr>
+<tr>
+<td><strong>Standard: <span class="math-inline" data-math="\sin at"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{a}{s^2 + a^2}"></span></td>
+</tr>
+<tr>
+<td><strong>Standard: <span class="math-inline" data-math="\cos at"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{s}{s^2 + a^2}"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4.7 Practice Problems</h2>
+<h3><strong>Exercise A (Easy — Basic Transforms)</strong></h3>
+<ol>
+<li>Find <span class="math-inline" data-math="\mathcal{L}\{t^3 - 4t^2 + 2t - 7\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}\{e^{3t}\sin 2t\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}\{\cos^2 3t\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}\{\sinh^2 t\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{5s - 2}{s^2 - 9}\right\}"></span>.</li>
+</ol>
+<h3><strong>Exercise B (Moderate — Properties &amp; Partial Fractions)</strong></h3>
+<ol start="6">
+<li>Find <span class="math-inline" data-math="\mathcal{L}\{t^2e^{3t}\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{2s^2 - 6s + 5}{(s - 1)^2(s - 2)}\right\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}\left\{\dfrac{\sin t}{t}\right\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}\{t\sin 3t\}"></span>.</li>
+<li>Find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{s + 3}{s^2 + 6s + 13}\right\}"></span>.</li>
+</ol>
+<h3><strong>Exercise C (Hard — Applications)</strong></h3>
+<ol start="11">
+<li>Solve <span class="math-inline" data-math="y&#x27;&#x27; - 3y&#x27; + 2y = \sin t"></span>, <span class="math-inline" data-math="y(0) = 0"></span>, <span class="math-inline" data-math="y&#x27;(0) = 1"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^2 + 2D + 5)y = e^{-t}\sin t"></span>, <span class="math-inline" data-math="y(0) = 0"></span>, <span class="math-inline" data-math="y&#x27;(0) = 0"></span>.</li>
+<li>Solve <span class="math-inline" data-math="y&#x27;&#x27; + y = \delta(t - \pi)"></span>, <span class="math-inline" data-math="y(0) = 0"></span>, <span class="math-inline" data-math="y&#x27;(0) = 0"></span>.</li>
+<li>Solve <span class="math-inline" data-math="y&#x27; + 2y = H(t - 1)"></span>, <span class="math-inline" data-math="y(0) = 0"></span>.</li>
+<li>Use the convolution theorem to find <span class="math-inline" data-math="\mathcal{L}^{-1}\left\{\dfrac{1}{s(s^2 + 1)}\right\}"></span>.</li>
+</ol>
+<hr>
+<p><em>End of Unit 4 — Laplace Transforms and Applications</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

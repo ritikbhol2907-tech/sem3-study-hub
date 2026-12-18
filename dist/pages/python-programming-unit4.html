@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Exception Handling, File Handling, and Networking, Computer Programming with Python</title>
+<meta name="description" content="Exception Handling, File Handling, and Networking notes for Computer Programming with Python">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../python-programming.html">Back to Computer Programming with Python</a></p><div class="prose"><h1>Unit 4: Exception Handling, File Handling, Networking</h1>
+<p><strong>Course:</strong> Computer Programming with Python (CTBL-PCC-303)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 09 Hours (30.0% of total)</p>
+<hr>
+<h2>1. Exception Handling</h2>
+<h3>1.1 Introduction to Exceptions</h3>
+<p>An <strong>exception</strong> is an event that occurs during program execution that disrupts the normal flow of instructions. Python handles exceptions using <code>try</code>, <code>except</code>, <code>else</code>, and <code>finally</code> blocks.</p>
+<p><strong>Types of Errors in Python:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Syntax Error</strong></td>
+<td>Violation of Python syntax rules</td>
+<td><code>if x = 5:</code></td>
+</tr>
+<tr>
+<td><strong>Runtime Error (Exception)</strong></td>
+<td>Error during execution</td>
+<td><code>1 / 0</code></td>
+</tr>
+<tr>
+<td><strong>Logical Error</strong></td>
+<td>Program runs but produces wrong output</td>
+<td>Off-by-one errors</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 Common Built-in Exceptions</h3>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Description</th>
+<th>Example Trigger</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ValueError</strong></td>
+<td>Wrong value type</td>
+<td><code>int("abc")</code></td>
+</tr>
+<tr>
+<td><strong>TypeError</strong></td>
+<td>Wrong data type for operation</td>
+<td><code>"1" + 1</code></td>
+</tr>
+<tr>
+<td><strong>IndexError</strong></td>
+<td>Index out of range</td>
+<td><code>lst[10]</code> on 3-element list</td>
+</tr>
+<tr>
+<td><strong>KeyError</strong></td>
+<td>Key not in dictionary</td>
+<td><code>d["missing"]</code></td>
+</tr>
+<tr>
+<td><strong>FileNotFoundError</strong></td>
+<td>File doesn't exist</td>
+<td><code>open("missing.txt")</code></td>
+</tr>
+<tr>
+<td><strong>ZeroDivisionError</strong></td>
+<td>Division by zero</td>
+<td><code>1 / 0</code></td>
+</tr>
+<tr>
+<td><strong>NameError</strong></td>
+<td>Variable not defined</td>
+<td><code>print(x)</code> (x not defined)</td>
+</tr>
+<tr>
+<td><strong>AttributeError</strong></td>
+<td>Invalid attribute reference</td>
+<td><code>obj.nonexistent_method()</code></td>
+</tr>
+<tr>
+<td><strong>ImportError</strong></td>
+<td>Module not found</td>
+<td><code>import nonexistent_module</code></td>
+</tr>
+<tr>
+<td><strong>IOError</strong></td>
+<td>Input/output operation fails</td>
+<td>Disk read error</td>
+</tr>
+<tr>
+<td><strong>OverflowError</strong></td>
+<td>Arithmetic operation overflows</td>
+<td><code>2 ** 1000</code> (with limits)</td>
+</tr>
+<tr>
+<td><strong>RuntimeError</strong></td>
+<td>Generic runtime error</td>
+<td>Raised when error doesn't fit other types</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 try-except Block</h3>
+<pre><code class="language-python"># Basic try-except
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print(&quot;Error: Cannot divide by zero!&quot;)
+
+# Multiple exceptions
+try:
+    value = int(&quot;abc&quot;)
+except ValueError:
+    print(&quot;Error: Invalid number!&quot;)
+except TypeError:
+    print(&quot;Error: Wrong data type!&quot;)
+
+# Catching multiple exceptions in one block
+try:
+    value = int(&quot;abc&quot;)
+except (ValueError, TypeError):
+    print(&quot;Error: Invalid value or type!&quot;)
+
+# Accessing exception details
+try:
+    result = 10 / 0
+except ZeroDivisionError as e:
+    print(f&quot;Error: {e}&quot;)  # &quot;Error: division by zero&quot;
+
+# else block (executes if no exception)
+try:
+    result = 10 / 2
+except ZeroDivisionError:
+    print(&quot;Error: Division by zero!&quot;)
+else:
+    print(f&quot;Result: {result}&quot;)  # Runs only if no exception
+
+# finally block (always executes)
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print(&quot;Error: Division by zero!&quot;)
+else:
+    print(f&quot;Result: {result}&quot;)
+finally:
+    print(&quot;This always executes!&quot;)  # Always runs
+</code></pre>
+<h3>1.4 Complete Exception Handling Structure</h3>
+<pre><code class="language-python">try:
+    # Code that might raise an exception
+    file = open(&quot;data.txt&quot;, &quot;r&quot;)
+    content = file.read()
+    number = int(content)
+except FileNotFoundError:
+    print(&quot;Error: File not found!&quot;)
+except ValueError:
+    print(&quot;Error: Invalid number in file!&quot;)
+except IOError:
+    print(&quot;Error: Cannot read file!&quot;)
+except Exception as e:
+    print(f&quot;Unexpected error: {e}&quot;)  # Catch-all for any other exception
+else:
+    print(f&quot;Number read: {number}&quot;)
+finally:
+    print(&quot;Operation completed&quot;)
+    try:
+        file.close()
+    except:
+        pass  # File might not have been opened
+</code></pre>
+<h3>1.5 Raising Exceptions</h3>
+<pre><code class="language-python"># Using raise to explicitly raise an exception
+def divide(a, b):
+    if b == 0:
+        raise ZeroDivisionError(&quot;Cannot divide by zero!&quot;)
+    return a / b
+
+try:
+    divide(10, 0)
+except ZeroDivisionError as e:
+    print(e)  # &quot;Cannot divide by zero!&quot;
+
+# Raising different exception types
+def set_age(age):
+    if age &lt; 0:
+        raise ValueError(&quot;Age cannot be negative!&quot;)
+    if age &gt; 150:
+        raise ValueError(&quot;Age seems unrealistic!&quot;)
+    return age
+
+try:
+    set_age(-5)
+except ValueError as e:
+    print(e)
+</code></pre>
+<h3>1.6 User-Defined Exceptions</h3>
+<pre><code class="language-python"># Define custom exception class
+class InsufficientBalanceError(Exception):
+    &quot;&quot;&quot;Exception raised when account balance is insufficient.&quot;&quot;&quot;
+    def __init__(self, balance, amount):
+        self.balance = balance
+        self.amount = amount
+        self.message = f&quot;Insufficient balance! Available: {balance}, Requested: {amount}&quot;
+        super().__init__(self.message)
+
+class Account:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.balance = balance
+
+    def withdraw(self, amount):
+        if amount &gt; self.balance:
+            raise InsufficientBalanceError(self.balance, amount)
+        self.balance -= amount
+        return self.balance
+
+# Using custom exception
+account = Account(&quot;Alice&quot;, 1000)
+try:
+    account.withdraw(1500)
+except InsufficientBalanceError as e:
+    print(f&quot;Error: {e.message}&quot;)
+    print(f&quot;Available: {e.balance}, Requested: {e.amount}&quot;)
+</code></pre>
+<h3>1.7 assert Statement</h3>
+<p>The <code>assert</code> statement is used for debugging. If the condition is False, it raises an <code>AssertionError</code>.</p>
+<pre><code class="language-python"># assert condition, message
+def divide(a, b):
+    assert b != 0, &quot;Cannot divide by zero!&quot;
+    return a / b
+
+# assert with message
+assert 2 + 2 == 4, &quot;Math is broken!&quot;
+
+# assert can be disabled with -O flag when running Python
+# python -O script.py  # Disables assertions
+</code></pre>
+<hr>
+<h2>2. File Handling</h2>
+<h3>2.1 File Operations Overview</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+<th>Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Open</strong></td>
+<td>Open a file</td>
+<td><code>open()</code></td>
+</tr>
+<tr>
+<td><strong>Read</strong></td>
+<td>Read file content</td>
+<td><code>'r'</code></td>
+</tr>
+<tr>
+<td><strong>Write</strong></td>
+<td>Write to file (overwrites)</td>
+<td><code>'w'</code></td>
+</tr>
+<tr>
+<td><strong>Append</strong></td>
+<td>Add to end of file</td>
+<td><code>'a'</code></td>
+</tr>
+<tr>
+<td><strong>Read+Write</strong></td>
+<td>Both read and write</td>
+<td><code>'r+'</code>, <code>'w+'</code>, <code>'a+'</code></td>
+</tr>
+<tr>
+<td><strong>Binary</strong></td>
+<td>Read/write binary files</td>
+<td><code>'rb'</code>, <code>'wb'</code>, <code>'ab'</code></td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Opening and Closing Files</h3>
+<pre><code class="language-python"># Method 1: Using try-finally
+f = open(&quot;test.txt&quot;, &quot;r&quot;)
+try:
+    content = f.read()
+finally:
+    f.close()
+
+# Method 2: Using context manager (recommended)
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    content = f.read()  # File automatically closed when exiting with block
+</code></pre>
+<h3>2.3 File Reading Methods</h3>
+<pre><code class="language-python"># Read entire file
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    content = f.read()
+    print(content)
+
+# Read line by line
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    line = f.readline()  # Read one line
+    lines = f.readlines()  # Read all lines into list
+
+# Iterate line by line (memory efficient)
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    for line in f:
+        print(line.strip())  # strip() removes newline character
+
+# Read specific number of characters
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    chunk = f.read(100)  # Read first 100 characters
+
+# Check file encoding
+with open(&quot;test.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+    content = f.read()
+</code></pre>
+<h3>2.4 File Writing Methods</h3>
+<pre><code class="language-python"># Write (overwrites existing file)
+with open(&quot;output.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Hello, World!\n&quot;)
+    f.write(&quot;This is a new file.\n&quot;)
+
+# Append (adds to end of file)
+with open(&quot;output.txt&quot;, &quot;a&quot;) as f:
+    f.write(&quot;This line is appended.\n&quot;)
+
+# Write multiple lines
+lines = [&quot;Line 1\n&quot;, &quot;Line 2\n&quot;, &quot;Line 3\n&quot;]
+with open(&quot;output.txt&quot;, &quot;w&quot;) as f:
+    f.writelines(lines)
+
+# Write with formatting
+with open(&quot;output.txt&quot;, &quot;w&quot;) as f:
+    for i in range(10):
+        f.write(f&quot;Number: {i}\n&quot;)
+</code></pre>
+<h3>2.5 File Position and Random Access</h3>
+<pre><code class="language-python"># tell() - Get current position
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    f.read(10)
+    print(f.tell())  # Current position
+
+# seek() - Change file position
+with open(&quot;test.txt&quot;, &quot;r&quot;) as f:
+    f.seek(10)  # Move to position 10
+    content = f.read()
+    f.seek(0)  # Move to beginning
+    content = f.read()
+
+# Seek modes
+# f.seek(0)      # Move to start
+# f.seek(5)      # Move to position 5
+# f.seek(0, 2)   # Move to end
+# f.seek(-5, 2)  # Move 5 characters from end
+</code></pre>
+<h3>2.6 Text Files vs Binary Files</h3>
+<p><strong>Text Files:</strong>
+- Store data as human-readable characters
+- Use newline translation
+- Slower for numerical data
+- Operations: <code>read()</code>, <code>write()</code>, <code>readline()</code>, <code>readlines()</code></p>
+<p><strong>Binary Files:</strong>
+- Store data as raw bytes
+- No newline translation
+- Faster for numerical/binary data
+- Use <code>pickle</code> module for serialization
+- Operations: <code>read()</code>, <code>write()</code> with bytes</p>
+<pre><code class="language-python"># Working with binary files
+with open(&quot;data.bin&quot;, &quot;wb&quot;) as f:
+    f.write(b&quot;\x00\x01\x02\x03&quot;)  # Write bytes
+
+with open(&quot;data.bin&quot;, &quot;rb&quot;) as f:
+    data = f.read()
+    print(data)  # b'\x00\x01\x02\x03'
+</code></pre>
+<h3>2.7 Pickle Module</h3>
+<p><strong>Pickle</strong> is used to serialize and deserialize Python objects.</p>
+<pre><code class="language-python">import pickle
+
+# Pickle (serialize) - Save to binary file
+data = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;scores&quot;: [90, 85, 88]}
+
+with open(&quot;data.pkl&quot;, &quot;wb&quot;) as f:
+    pickle.dump(data, f)  # Serialize and write
+
+with open(&quot;data.pkl&quot;, &quot;rb&quot;) as f:
+    loaded_data = pickle.load(f)  # Deserialize and read
+    print(loaded_data)  # {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;scores&quot;: [90, 85, 88]}
+
+# Pickle multiple objects
+with open(&quot;data.pkl&quot;, &quot;wb&quot;) as f:
+    pickle.dump([1, 2, 3], f)
+    pickle.dump({&quot;a&quot;: 1, &quot;b&quot;: 2}, f)
+
+with open(&quot;data.pkl&quot;, &quot;rb&quot;) as f:
+    list1 = pickle.load(f)  # [1, 2, 3]
+    dict1 = pickle.load(f)  # {&quot;a&quot;: 1, &quot;b&quot;: 2}
+</code></pre>
+<h3>2.8 Zipping and Unzipping Files</h3>
+<pre><code class="language-python">import zipfile
+
+# Create a ZIP file
+with zipfile.ZipFile(&quot;archive.zip&quot;, &quot;w&quot;) as zipf:
+    zipf.write(&quot;file1.txt&quot;)
+    zipf.write(&quot;file2.txt&quot;)
+    zipf.writestr(&quot;newfile.txt&quot;, &quot;Content of new file&quot;)  # Write string directly
+
+# Read contents of ZIP file
+with zipfile.ZipFile(&quot;archive.zip&quot;, &quot;r&quot;) as zipf:
+    print(zipf.namelist())      # List of files in ZIP
+    print(zipf.infolist())      # Detailed info
+    info = zipf.getinfo(&quot;file1.txt&quot;)
+    print(f&quot;Size: {info.file_size}, Compressed: {info.compress_size}&quot;)
+
+# Extract ZIP file
+with zipfile.ZipFile(&quot;archive.zip&quot;, &quot;r&quot;) as zipf:
+    zipf.extractall(&quot;extracted&quot;)  # Extract all
+    zipf.extract(&quot;file1.txt&quot;)     # Extract specific file
+    # zipf.close()  # Not needed in with statement
+
+# Read a file inside ZIP without extracting
+with zipfile.ZipFile(&quot;archive.zip&quot;, &quot;r&quot;) as zipf:
+    content = zipf.read(&quot;file1.txt&quot;).decode(&quot;utf-8&quot;)
+    print(content)
+</code></pre>
+<h3>2.9 CSV Module</h3>
+<pre><code class="language-python">import csv
+
+# Writing CSV
+with open(&quot;data.csv&quot;, &quot;w&quot;, newline=&quot;&quot;) as f:
+    writer = csv.writer(f)
+    writer.writerow([&quot;Name&quot;, &quot;Age&quot;, &quot;City&quot;])
+    writer.writerow([&quot;Alice&quot;, 25, &quot;Mumbai&quot;])
+    writer.writerow([&quot;Bob&quot;, 30, &quot;Delhi&quot;])
+    writer.writerows([[&quot;Charlie&quot;, 35, &quot;Chennai&quot;], [&quot;Diana&quot;, 28, &quot;Kolkata&quot;]])
+
+# Reading CSV
+with open(&quot;data.csv&quot;, &quot;r&quot;) as f:
+    reader = csv.reader(f)
+    for row in reader:
+        print(row)  # ['Name', 'Age', 'City']
+
+# CSV as dictionary
+with open(&quot;data.csv&quot;, &quot;r&quot;) as f:
+    reader = csv.DictReader(f)
+    for row in reader:
+        print(row[&quot;Name&quot;], row[&quot;Age&quot;], row[&quot;City&quot;])
+</code></pre>
+<hr>
+<h2>3. Networking</h2>
+<h3>3.1 Socket Programming</h3>
+<p><strong>Sockets</strong> are endpoints for inter-process communication. Python provides the <code>socket</code> module for networking.</p>
+<p><strong>Key Concepts:</strong>
+- <strong>TCP (Transmission Control Protocol):</strong> Connection-oriented, reliable, ordered
+- <strong>UDP (User Datagram Protocol):</strong> Connectionless, fast, no guarantees
+- <strong>IP Address:</strong> Unique identifier for devices on a network
+- <strong>Port:</strong> Number identifying a specific process/service (0-65535)</p>
+<h3>3.2 TCP Server and Client</h3>
+<pre><code class="language-python"># TCP Server
+import socket
+
+def start_server():
+    # Create socket (AF_INET = IPv4, SOCK_STREAM = TCP)
+    server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+    # Allow port reuse
+    server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+
+    # Bind to address and port
+    server_address = ('localhost', 8080)
+    server_socket.bind(server_address)
+
+    # Listen for connections (max 5 pending)
+    server_socket.listen(5)
+    print(&quot;Server listening on port 8080...&quot;)
+
+    while True:
+        # Accept connection
+        client_socket, client_address = server_socket.accept()
+        print(f&quot;Connected to {client_address}&quot;)
+
+        try:
+            # Receive data
+            data = client_socket.recv(1024)
+            message = data.decode('utf-8')
+            print(f&quot;Received: {message}&quot;)
+
+            # Send response
+            response = f&quot;Server received: {message}&quot;
+            client_socket.sendall(response.encode('utf-8'))
+        except Exception as e:
+            print(f&quot;Error: {e}&quot;)
+        finally:
+            client_socket.close()
+            print(&quot;Client disconnected&quot;)
+
+# TCP Client
+import socket
+
+def start_client():
+    # Create socket
+    client_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+    # Connect to server
+    server_address = ('localhost', 8080)
+    client_socket.connect(server_address)
+
+    try:
+        # Send message
+        message = &quot;Hello, Server!&quot;
+        client_socket.sendall(message.encode('utf-8'))
+        print(f&quot;Sent: {message}&quot;)
+
+        # Receive response
+        data = client_socket.recv(1024)
+        print(f&quot;Received: {data.decode('utf-8')}&quot;)
+    except Exception as e:
+        print(f&quot;Error: {e}&quot;)
+    finally:
+        client_socket.close()
+
+# Run: start_server() in one terminal, start_client() in another
+</code></pre>
+<h3>3.3 UDP Server and Client</h3>
+<pre><code class="language-python"># UDP Server (connectionless)
+import socket
+
+def udp_server():
+    server_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    server_address = ('localhost', 9090)
+    server_socket.bind(server_address)
+    print(&quot;UDP Server listening on port 9090...&quot;)
+
+    while True:
+        data, client_address = server_socket.recvfrom(1024)
+        print(f&quot;Received from {client_address}: {data.decode('utf-8')}&quot;)
+
+        response = f&quot;UDP Server received: {data.decode('utf-8')}&quot;
+        server_socket.sendto(response.encode('utf-8'), client_address)
+
+# UDP Client (connectionless)
+def udp_client():
+    client_socket = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    server_address = ('localhost', 9090)
+
+    message = &quot;Hello, UDP Server!&quot;
+    client_socket.sendto(message.encode('utf-8'), server_address)
+
+    data, _ = client_socket.recvfrom(1024)
+    print(f&quot;Received: {data.decode('utf-8')}&quot;)
+
+    client_socket.close()
+</code></pre>
+<h3>3.4 TCP vs UDP Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>TCP</th>
+<th>UDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Connection</strong></td>
+<td>Connection-oriented</td>
+<td>Connectionless</td>
+</tr>
+<tr>
+<td><strong>Reliability</strong></td>
+<td>Reliable (ACK, retransmission)</td>
+<td>Unreliable (no guarantees)</td>
+</tr>
+<tr>
+<td><strong>Ordering</strong></td>
+<td>Guaranteed order</td>
+<td>No ordering guarantee</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Slower (overhead)</td>
+<td>Faster (less overhead)</td>
+</tr>
+<tr>
+<td><strong>Flow Control</strong></td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>Error Checking</strong></td>
+<td>Yes</td>
+<td>Yes (optional)</td>
+</tr>
+<tr>
+<td><strong>Use Cases</strong></td>
+<td>HTTP, FTP, Email</td>
+<td>Video streaming, DNS, gaming</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 HTTP Requests with Requests Module</h3>
+<pre><code class="language-python">import requests
+
+# GET request
+response = requests.get(&quot;https://jsonplaceholder.typicode.com/posts/1&quot;)
+print(response.status_code)  # 200
+print(response.json())       # Parse JSON response
+print(response.text)         # Raw text response
+
+# POST request
+data = {&quot;title&quot;: &quot;Test&quot;, &quot;body&quot;: &quot;Test body&quot;, &quot;userId&quot;: 1}
+response = requests.post(&quot;https://jsonplaceholder.typicode.com/posts&quot;, json=data)
+print(response.status_code)  # 201 (Created)
+
+# PUT request (update)
+response = requests.put(&quot;https://jsonplaceholder.typicode.com/posts/1&quot;, json=data)
+
+# DELETE request
+response = requests.delete(&quot;https://jsonplaceholder.typicode.com/posts/1&quot;)
+
+# Headers
+headers = {&quot;Authorization&quot;: &quot;Bearer token123&quot;}
+response = requests.get(&quot;https://api.example.com/data&quot;, headers=headers)
+
+# With timeout
+response = requests.get(&quot;https://api.example.com/data&quot;, timeout=5)
+
+# Error handling
+try:
+    response = requests.get(&quot;https://api.example.com/data&quot;)
+    response.raise_for_status()  # Raises HTTPError for bad status codes
+except requests.exceptions.HTTPError as e:
+    print(f&quot;HTTP Error: {e}&quot;)
+except requests.exceptions.ConnectionError as e:
+    print(f&quot;Connection Error: {e}&quot;)
+except requests.exceptions.Timeout as e:
+    print(f&quot;Timeout: {e}&quot;)
+except requests.exceptions.RequestException as e:
+    print(f&quot;Request Error: {e}&quot;)
+</code></pre>
+<h3>3.6 URLLib Module</h3>
+<pre><code class="language-python">import urllib.request
+import urllib.parse
+
+# Open URL
+response = urllib.request.urlopen(&quot;https://www.python.org&quot;)
+print(response.status)  # 200
+print(response.read(100))  # First 100 bytes
+
+# POST request with data
+data = urllib.parse.urlencode({&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25}).encode(&quot;utf-8&quot;)
+response = urllib.request.urlopen(&quot;https://httpbin.org/post&quot;, data)
+print(response.read().decode(&quot;utf-8&quot;))
+
+# Download a file
+urllib.request.urlretrieve(&quot;https://www.python.org/ftp/python/3.12.0/Python.tgz&quot;, &quot;python.tgz&quot;)
+
+# Custom headers
+req = urllib.request.Request(&quot;https://www.python.org&quot;, headers={&quot;User-Agent&quot;: &quot;PythonScript&quot;})
+response = urllib.request.urlopen(req)
+</code></pre>
+<hr>
+<h2>4. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write a program that handles multiple exceptions and demonstrates try-except-else-finally.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">def process_data():
+    numbers = [1, 2, 3]
+    data = {&quot;key&quot;: &quot;value&quot;}
+
+    try:
+        print(numbers[5])  # IndexError
+        print(data[&quot;missing_key&quot;])  # KeyError
+        result = 10 / 0  # ZeroDivisionError
+    except IndexError as e:
+        print(f&quot;Index error: {e}&quot;)
+    except KeyError as e:
+        print(f&quot;Key error: {e}&quot;)
+    except ZeroDivisionError as e:
+        print(f&quot;Division error: {e}&quot;)
+    except Exception as e:
+        print(f&quot;Unexpected error: {e}&quot;)
+    else:
+        print(&quot;No exceptions occurred!&quot;)
+    finally:
+        print(&quot;Cleanup complete&quot;)
+
+process_data()
+</code></pre>
+<p><strong>Example 2:</strong> Write a program to demonstrate file operations including text and binary files.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">import pickle
+
+# Text file operations
+with open(&quot;data.txt&quot;, &quot;w&quot;) as f:
+    f.write(&quot;Hello, World!\nThis is a test file.\n&quot;)
+
+with open(&quot;data.txt&quot;, &quot;r&quot;) as f:
+    print(f.read())
+
+# Binary file with pickle
+data = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 25, &quot;scores&quot;: [90, 85, 88]}
+with open(&quot;data.pkl&quot;, &quot;wb&quot;) as f:
+    pickle.dump(data, f)
+
+with open(&quot;data.pkl&quot;, &quot;rb&quot;) as f:
+    loaded = pickle.load(f)
+    print(loaded)
+</code></pre>
+<p><strong>Example 3:</strong> Write a simple echo server using sockets.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">import socket
+
+def echo_server():
+    server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    server.bind(('localhost', 8080))
+    server.listen(5)
+    print(&quot;Echo server listening...&quot;)
+
+    while True:
+        client, addr = server.accept()
+        print(f&quot;Connected: {addr}&quot;)
+
+        while True:
+            data = client.recv(1024)
+            if not data:
+                break
+            print(f&quot;Received: {data.decode()}&quot;)
+            client.sendall(data)  # Echo back
+
+        client.close()
+        print(&quot;Client disconnected&quot;)
+</code></pre>
+<hr>
+<h2>5. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>try-except-else-finally</strong> — All four blocks with examples
+2. <strong>Custom exceptions</strong> — Inheriting from Exception class
+3. <strong>File modes</strong> — r, w, a, r+, rb, wb
+4. <strong>Context manager (with statement)</strong> — Why it's recommended
+5. <strong>Pickle module</strong> — Serialization/deserialization
+6. <strong>Socket programming</strong> — Server and client with TCP</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define exception; What is pickle?; What is a socket?
+- <strong>5 marks:</strong> Explain try-except-else-finally; Explain file modes; Explain TCP vs UDP
+- <strong>10 marks:</strong> Explain exception handling with custom exceptions; Write a TCP server-client program; Explain file handling with examples</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting the <code>finally</code> block always executes
+- ❌ Using bare <code>except:</code> instead of catching specific exceptions
+- ❌ Not using context managers (<code>with</code>) for file handling
+- ❌ Forgetting to close sockets
+- ❌ Confusing text mode ('r') with binary mode ('rb')
+- ❌ Forgetting that <code>pickle.dump()</code> needs 'wb' and <code>pickle.load()</code> needs 'rb'</p>
+<hr>
+<h2>6. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain all types of errors and exceptions?</li>
+<li>[ ] Can I write try-except-else-finally programs?</li>
+<li>[ ] Can I catch multiple exceptions?</li>
+<li>[ ] Can I create and raise custom exceptions?</li>
+<li>[ ] Can I explain the assert statement?</li>
+<li>[ ] Can I open, read, and write text files?</li>
+<li>[ ] Can I use all file modes (r, w, a, r+, rb, wb)?</li>
+<li>[ ] Can I use seek() and tell()?</li>
+<li>[ ] Can I use pickle for serialization?</li>
+<li>[ ] Can I create and extract ZIP files?</li>
+<li>[ ] Can I write a TCP server and client?</li>
+<li>[ ] Can I write a UDP server and client?</li>
+<li>[ ] Can I differentiate between TCP and UDP?</li>
+<li>[ ] Can I use the requests module for HTTP operations?</li>
+<li>[ ] Can I use urllib for URL operations?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

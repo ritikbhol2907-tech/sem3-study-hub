@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: Data Structures in Python, Computer Programming with Python</title>
+<meta name="description" content="Data Structures in Python notes for Computer Programming with Python">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../python-programming.html">Back to Computer Programming with Python</a></p><div class="prose"><h1>Unit 2: Data Structures in Python</h1>
+<p><strong>Course:</strong> Computer Programming with Python (CTBL-PCC-303)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 10 Hours (33.3% of total)</p>
+<hr>
+<h2>1. Strings in Python</h2>
+<h3>1.1 String Creation</h3>
+<pre><code class="language-python"># Single, double, and triple quotes
+s1 = 'Hello'
+s2 = &quot;Hello&quot;
+s3 = '''This is a
+multi-line string'''
+s4 = &quot;&quot;&quot;Another multi-line string&quot;&quot;&quot;
+</code></pre>
+<h3>1.2 String Operations</h3>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Concatenation</strong></td>
+<td>Join strings</td>
+<td><code>"Hello" + " " + "World"</code></td>
+<td><code>"Hello World"</code></td>
+</tr>
+<tr>
+<td><strong>Repetition</strong></td>
+<td>Repeat string</td>
+<td><code>"Hi" * 3</code></td>
+<td><code>"HiHiHi"</code></td>
+</tr>
+<tr>
+<td><strong>Indexing</strong></td>
+<td>Access character</td>
+<td><code>"Python"[1]</code></td>
+<td><code>"y"</code></td>
+</tr>
+<tr>
+<td><strong>Slicing</strong></td>
+<td>Extract substring</td>
+<td><code>"Python"[1:4]</code></td>
+<td><code>"yth"</code></td>
+</tr>
+<tr>
+<td><strong>Length</strong></td>
+<td>Get length</td>
+<td><code>len("Python")</code></td>
+<td><code>6</code></td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 String Slicing</h3>
+<pre><code class="language-python">text = &quot;Hello, World!&quot;
+print(text[0:5])      # &quot;Hello&quot;
+print(text[7:])       # &quot;World!&quot;
+print(text[:-7])      # &quot;Hello&quot;
+print(text[::-1])     # &quot;!dlroW ,olleH&quot; (reverse)
+print(text[::2])      # &quot;Hlo ol!&quot; (step 2)
+</code></pre>
+<h3>1.4 String Methods</h3>
+<pre><code class="language-python">text = &quot;Hello, World!&quot;
+
+# Case conversion
+print(text.upper())       # &quot;HELLO, WORLD!&quot;
+print(text.lower())       # &quot;hello, world!&quot;
+print(text.capitalize())  # &quot;Hello, world!&quot;
+print(text.title())       # &quot;Hello, World!&quot;
+print(text.swapcase())    # &quot;hELLO, wORLD!&quot;
+print(text.casefold())    # &quot;hello, world!&quot; (more aggressive)
+
+# Searching
+print(text.find(&quot;World&quot;))    # 7 (returns -1 if not found)
+print(text.index(&quot;World&quot;))   # 7 (raises error if not found)
+print(text.count(&quot;l&quot;))       # 3
+print(text.startswith(&quot;Hello&quot;))  # True
+print(text.endswith(&quot;!&quot;))      # True
+
+# Stripping
+print(&quot;  Hello  &quot;.strip())    # &quot;Hello&quot; (removes leading/trailing whitespace)
+print(&quot;  Hello  &quot;.lstrip())  # &quot;Hello  &quot;
+print(&quot;  Hello  &quot;.rstrip())  # &quot;  Hello&quot;
+
+# Replacement
+print(text.replace(&quot;World&quot;, &quot;Python&quot;))  # &quot;Hello, Python!&quot;
+
+# Splitting and Joining
+print(text.split(&quot;,&quot;))       # [&quot;Hello&quot;, &quot; World!&quot;]
+print(text.split())          # [&quot;Hello,&quot;, &quot;World!&quot;]
+print(text.split(&quot;o&quot;, 1))    # [&quot;Hell&quot;, &quot;, World!&quot;] (max 1 split)
+
+words = [&quot;Hello&quot;, &quot;World&quot;]
+print(&quot; &quot;.join(words))       # &quot;Hello World&quot;
+print(&quot;-&quot;.join(words))       # &quot;Hello-World&quot;
+
+# Formatting
+print(f&quot;{text:&gt;20}&quot;)          # Right-aligned
+print(f&quot;{text:&lt;20}&quot;)          # Left-aligned
+print(f&quot;{text:^20}&quot;)          # Centered
+print(f&quot;{5:.2f}&quot;)             # &quot;5.00&quot;
+print(f&quot;{100:#010b}&quot;)         # &quot;0b0001100100&quot; (binary)
+
+# Checks
+print(&quot;Hello&quot;.isalpha())      # True (all alphabetic)
+print(&quot;123&quot;.isdigit())        # True (all digits)
+print(&quot;hello123&quot;.isalnum())   # True (alphanumeric)
+print(&quot;hello world&quot;.isspace()) # False (has non-space chars)
+print(&quot;Hello World&quot;.isupper()) # False
+print(&quot;HELLO&quot;.isupper())      # True
+print(&quot;Hello&quot;.islower())      # True
+print(&quot;Hello World&quot;.istitle()) # True
+
+# Encoding/Decoding
+encoded = &quot;Hello&quot;.encode('utf-8')
+print(encoded)                # b'Hello'
+print(encoded.decode('utf-8'))  # &quot;Hello&quot;
+</code></pre>
+<hr>
+<h2>2. Lists in Python</h2>
+<h3>2.1 List Creation and Access</h3>
+<pre><code class="language-python"># Creating lists
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+numbers = [1, 2, 3, 4, 5]
+mixed = [1, &quot;hello&quot;, 3.14, True]
+empty = []
+from_range = list(range(5))  # [0, 1, 2, 3, 4]
+nested = [[1, 2], [3, 4], [5, 6]]
+
+# Accessing elements
+print(fruits[0])        # &quot;apple&quot;
+print(fruits[-1])       # &quot;cherry&quot; (last element)
+print(fruits[1:3])      # [&quot;banana&quot;, &quot;cherry&quot;]
+print(nested[1][0])     # 3 (nested access)
+</code></pre>
+<h3>2.2 List Modification</h3>
+<pre><code class="language-python">fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+
+# Adding elements
+fruits.append(&quot;date&quot;)              # Add at end
+fruits.insert(1, &quot;apricot&quot;)        # Insert at index
+fruits.extend([&quot;fig&quot;, &quot;grape&quot;])    # Add multiple
+
+# Removing elements
+fruits.pop()                       # Remove last → &quot;grape&quot;
+fruits.pop(1)                      # Remove at index 1 → &quot;apricot&quot;
+fruits.remove(&quot;apple&quot;)             # Remove by value
+del fruits[0]                      # Delete at index
+fruits.clear()                     # Remove all elements
+
+# Modifying elements
+fruits[0] = &quot;orange&quot;
+fruits[1:3] = [&quot;kiwi&quot;, &quot;mango&quot;]   # Slice assignment
+
+# List copy (shallow copy)
+original = [1, 2, [3, 4]]
+shallow = original.copy()  # or list(original) or original[:]
+shallow[2].append(5)       # Mutates nested list in original too!
+
+# Deep copy (import copy)
+import copy
+deep = copy.deepcopy(original)
+</code></pre>
+<h3>2.3 List Methods</h3>
+<pre><code class="language-python">numbers = [3, 1, 4, 1, 5, 9, 2, 6]
+
+# Sorting
+numbers.sort()              # [1, 1, 2, 3, 4, 5, 6, 9] (in-place)
+numbers.sort(reverse=True)  # [9, 6, 5, 4, 3, 2, 1, 1]
+sorted_nums = sorted(numbers)  # New sorted list
+
+# Reversing
+numbers.reverse()           # In-place reverse
+reversed_nums = list(reversed(numbers))  # Returns iterator
+
+# Other methods
+print(numbers.index(5))     # 4 (first occurrence)
+print(numbers.count(1))     # 2 (count of 1)
+numbers.remove(1)           # Remove first occurrence
+</code></pre>
+<h3>2.4 List Comprehensions</h3>
+<pre><code class="language-python"># Basic comprehension
+squares = [x**2 for x in range(10)]
+# [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+
+# With condition
+evens = [x for x in range(20) if x % 2 == 0]
+# [0, 2, 4, 6, 8, 10, 12, 14, 16, 18]
+
+# Nested comprehension (2D matrix)
+matrix = [[i * j for j in range(1, 4)] for i in range(1, 4)]
+# [[1, 2, 3], [2, 4, 6], [3, 6, 9]]
+
+# Flatten a 2D list
+flat = [item for row in matrix for item in row]
+# [1, 2, 3, 2, 4, 6, 3, 6, 9]
+
+# Dictionary from list
+words = [&quot;hello&quot;, &quot;world&quot;, &quot;python&quot;]
+word_lengths = {word: len(word) for word in words}
+# {&quot;hello&quot;: 5, &quot;world&quot;: 5, &quot;python&quot;: 6}
+
+# Set from list
+unique_squares = {x**2 for x in range(-5, 6)}
+# {0, 1, 4, 9, 16, 25}
+</code></pre>
+<h3>2.5 Nested Lists</h3>
+<pre><code class="language-python"># 2D Matrix operations
+matrix = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+# Access
+print(matrix[1][2])     # 6
+
+# Row access
+print(matrix[1])        # [4, 5, 6]
+
+# Column access
+col2 = [row[1] for row in matrix]
+print(col2)             # [2, 5, 8]
+
+# Sum of rows
+row_sums = [sum(row) for row in matrix]
+print(row_sums)         # [6, 15, 24]
+
+# Transpose
+transpose = [[matrix[j][i] for j in range(len(matrix))] for i in range(len(matrix[0]))]
+# [[1, 4, 7], [2, 5, 8], [3, 6, 9]]
+
+# Matrix multiplication (simple 2x2 example)
+A = [[1, 2], [3, 4]]
+B = [[5, 6], [7, 8]]
+C = [[sum(a*b for a, b in zip(row, col)) for col in zip(*B)] for row in zip(*A)]
+</code></pre>
+<hr>
+<h2>3. Tuples in Python</h2>
+<h3>3.1 Tuple Creation and Access</h3>
+<pre><code class="language-python"># Creating tuples
+empty = ()
+singleton = (5,)  # Comma is essential!
+colors = (&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;)
+mixed = (1, &quot;hello&quot;, 3.14, True)
+from_list = tuple([1, 2, 3])  # (1, 2, 3)
+nested = ((1, 2), (3, 4))
+
+# Accessing elements
+print(colors[0])        # &quot;red&quot;
+print(colors[-1])       # &quot;blue&quot;
+print(colors[1:3])      # (&quot;green&quot;, &quot;blue&quot;)
+</code></pre>
+<h3>3.2 Tuple Operations</h3>
+<pre><code class="language-python">colors = (&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;)
+numbers = (1, 2, 3)
+
+# Concatenation and repetition
+print(colors + (&quot;yellow&quot;,))     # ('red', 'green', 'blue', 'yellow')
+print(colors * 2)               # ('red', 'green', 'blue', 'red', 'green', 'blue')
+
+# Methods
+print(len(colors))              # 3
+print(colors.count(&quot;red&quot;))      # 1
+print(colors.index(&quot;green&quot;))    # 1
+
+# Tuple unpacking
+x, y, z = colors
+print(x, y, z)                  # red green blue
+
+# Multiple assignments
+name, age, city = &quot;Alice&quot;, 25, &quot;Mumbai&quot;
+
+# Swapping
+a, b = b, a
+
+# Function returning multiple values
+def get_coords():
+    return (10, 20, 30)
+
+x, y, z = get_coords()
+</code></pre>
+<h3>3.3 Tuple vs List</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>List</th>
+<th>Tuple</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mutability</strong></td>
+<td>Mutable (can change)</td>
+<td>Immutable (cannot change)</td>
+</tr>
+<tr>
+<td><strong>Syntax</strong></td>
+<td><code>[1, 2, 3]</code></td>
+<td><code>(1, 2, 3)</code></td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Slower</td>
+<td>Faster</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>More memory</td>
+<td>Less memory</td>
+</tr>
+<tr>
+<td><strong>Methods</strong></td>
+<td>append, pop, remove, sort</td>
+<td>count, index</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>Variable data</td>
+<td>Fixed data, dictionary keys</td>
+</tr>
+<tr>
+<td><strong>Hashable</strong></td>
+<td>No</td>
+<td>Yes (if elements are hashable)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Dictionaries in Python</h2>
+<h3>4.1 Dictionary Creation and Access</h3>
+<pre><code class="language-python"># Creating dictionaries
+student = {
+    &quot;name&quot;: &quot;Alice&quot;,
+    &quot;age&quot;: 20,
+    &quot;grade&quot;: &quot;A&quot;
+}
+
+# Using dict() constructor
+student2 = dict(name=&quot;Bob&quot;, age=21, grade=&quot;B&quot;)
+
+# Using fromkeys
+keys = [&quot;name&quot;, &quot;age&quot;, &quot;grade&quot;]
+empty_dict = dict.fromkeys(keys)  # {'name': None, 'age': None, 'grade': None}
+empty_dict = dict.fromkeys(keys, &quot;N/A&quot;)  # with default value
+
+# Accessing values
+print(student[&quot;name&quot;])        # &quot;Alice&quot;
+print(student.get(&quot;age&quot;))     # 20
+print(student.get(&quot;phone&quot;, &quot;N/A&quot;))  # &quot;N/A&quot; (default)
+
+# Iterating
+for key in student:           # Iterate keys
+    print(key, student[key])
+for key, value in student.items():  # Iterate key-value pairs
+    print(f&quot;{key}: {value}&quot;)
+for value in student.values():  # Iterate values
+    print(value)
+</code></pre>
+<h3>4.2 Dictionary Modification</h3>
+<pre><code class="language-python">student = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 20}
+
+# Adding/updating
+student[&quot;city&quot;] = &quot;Mumbai&quot;     # Add new key
+student[&quot;age&quot;] = 21            # Update existing
+student.update({&quot;grade&quot;: &quot;A&quot;, &quot;phone&quot;: &quot;123&quot;})  # Add multiple
+
+# Removing
+student.pop(&quot;phone&quot;)           # Remove specific key
+student.popitem()              # Remove last inserted (Python 3.7+)
+del student[&quot;age&quot;]             # Delete specific key
+student.clear()                # Remove all
+
+# Setdefault (add only if key doesn't exist)
+student.setdefault(&quot;city&quot;, &quot;Delhi&quot;)  # Won't overwrite if &quot;city&quot; exists
+</code></pre>
+<h3>4.3 Dictionary Methods</h3>
+<pre><code class="language-python">student = {&quot;name&quot;: &quot;Alice&quot;, &quot;age&quot;: 20, &quot;grade&quot;: &quot;A&quot;}
+
+print(student.keys())     # dict_keys(['name', 'age', 'grade'])
+print(student.values())   # dict_values(['Alice', 20, 'A'])
+print(student.items())    # dict_items([('name', 'Alice'), ...])
+
+# Converting to list
+print(list(student.keys()))   # ['name', 'age', 'grade']
+print(list(student.values())) # ['Alice', 20, 'A']
+
+# Copying
+student_copy = student.copy()  # Shallow copy
+
+# Checking existence
+print(&quot;name&quot; in student)       # True
+print(&quot;phone&quot; in student)      # False
+
+# Merging dictionaries (Python 3.9+)
+d1 = {&quot;a&quot;: 1, &quot;b&quot;: 2}
+d2 = {&quot;c&quot;: 3, &quot;d&quot;: 4}
+merged = d1 | d2              # {'a': 1, 'b': 2, 'c': 3, 'd': 4}
+d1 |= d2                      # In-place merge
+</code></pre>
+<h3>4.4 Dictionary Comprehensions</h3>
+<pre><code class="language-python"># Basic comprehension
+squares = {x: x**2 for x in range(6)}
+# {0: 0, 1: 1, 2: 4, 3: 9, 4: 16, 5: 25}
+
+# With condition
+evens = {x: x**2 for x in range(10) if x % 2 == 0}
+# {0: 0, 2: 4, 4: 16, 6: 36, 8: 64}
+
+# Swapping keys and values
+original = {&quot;a&quot;: 1, &quot;b&quot;: 2, &quot;c&quot;: 3}
+swapped = {v: k for k, v in original.items()}
+# {1: 'a', 2: 'b', 3: 'c'}
+
+# From two lists
+keys = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]
+values = [1, 2, 3]
+merged = {k: v for k, v in zip(keys, values)}
+# {'a': 1, 'b': 2, 'c': 3}
+
+# Nested dictionaries
+nested = {i: {j: i * j for j in range(1, 4)} for i in range(1, 4)}
+# {1: {1: 1, 2: 2, 3: 3}, 2: {1: 2, 2: 4, 3: 6}, 3: {1: 3, 2: 6, 3: 9}}
+</code></pre>
+<h3>4.5 Ordered Dictionary</h3>
+<pre><code class="language-python">from collections import OrderedDict
+
+# OrderedDict preserves insertion order (Python 3.7+ dict does too)
+od = OrderedDict()
+od[&quot;first&quot;] = 1
+od[&quot;second&quot;] = 2
+od[&quot;third&quot;] = 3
+
+# OrderedDict has additional methods
+od.move_to_end(&quot;first&quot;)     # Move to end
+od.move_to_end(&quot;third&quot;, last=False)  # Move to beginning
+
+# OrderedDict comparison (order matters)
+d1 = OrderedDict(a=1, b=2)
+d2 = OrderedDict(b=2, a=1)
+print(d1 == d2)             # False (order matters in OrderedDict)
+
+# Real-world use: LRU Cache (with maxsize parameter)
+from collections import OrderedDict as OD
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.cache = OD()
+        self.capacity = capacity
+
+    def get(self, key):
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)  # Mark as recently used
+        return self.cache[key]
+
+    def put(self, key, value):
+        if key in self.cache:
+            self.cache.move_to_end(key)
+        self.cache[key] = value
+        if len(self.cache) &gt; self.capacity:
+            self.cache.popitem(last=False)  # Remove least recently used
+</code></pre>
+<hr>
+<h2>5. Sets in Python</h2>
+<h3>5.1 Set Creation</h3>
+<pre><code class="language-python"># Creating sets
+s1 = {1, 2, 3, 4, 5}
+s2 = set([1, 2, 3, 3, 4])  # Duplicates removed: {1, 2, 3, 4}
+empty_set = set()           # Empty set ({} creates empty dict!)
+
+# Set from string
+s = set(&quot;hello&quot;)
+print(s)  # {'h', 'e', 'l', 'o'} (unique characters)
+
+# Set from other types
+s = set([1, 2, 2, 3, 3, 3])  # {1, 2, 3}
+s = set((1, 2, 2, 3))         # {1, 2, 3}
+</code></pre>
+<h3>5.2 Set Operations</h3>
+<pre><code class="language-python">a = {1, 2, 3, 4, 5}
+b = {4, 5, 6, 7, 8}
+
+# Union (all elements from both sets)
+print(a | b)        # {1, 2, 3, 4, 5, 6, 7, 8}
+print(a.union(b))   # Same result
+
+# Intersection (common elements)
+print(a &amp; b)        # {4, 5}
+print(a.intersection(b))  # Same
+
+# Difference (elements in a but not in b)
+print(a - b)        # {1, 2, 3}
+print(a.difference(b))  # Same
+
+# Symmetric Difference (elements in either, but not both)
+print(a ^ b)        # {1, 2, 3, 6, 7, 8}
+print(a.symmetric_difference(b))  # Same
+</code></pre>
+<h3>5.3 Set Methods</h3>
+<pre><code class="language-python">s = {1, 2, 3}
+
+# Adding/Removing
+s.add(4)            # {1, 2, 3, 4}
+s.update([5, 6])    # Add multiple: {1, 2, 3, 4, 5, 6}
+s.remove(4)         # Remove 4 (raises error if not found)
+s.discard(4)        # Remove 4 (no error if not found)
+s.pop()             # Remove and return arbitrary element
+s.clear()           # Remove all elements
+
+# Subset/Superset checks
+print({1, 2}.issubset({1, 2, 3}))     # True
+print({1, 2, 3}.issuperset({1, 2}))   # True
+print({1, 2}.issubset({3, 4}))        # False
+
+# Disjoint sets
+print({1, 2}.isdisjoint({3, 4}))  # True (no common elements)
+
+# Frozen set (immutable set)
+fs = frozenset([1, 2, 3])
+# fs.add(4)  # AttributeError! (frozen sets are immutable)
+# Can be used as dictionary keys or set elements
+</code></pre>
+<hr>
+<h2>6. Arrays in Python</h2>
+<h3>6.1 Introduction to Arrays</h3>
+<p>While Python lists are flexible and convenient, <strong>arrays</strong> provide a more efficient way to store homogeneous data. Python provides two main ways to work with arrays:
+1. <strong>Built-in <code>array</code> module</strong> — Stores only numeric types
+2. <strong><code>numpy</code> library</strong> — Powerful numerical computing with multi-dimensional arrays</p>
+<h3>6.2 Python <code>array</code> Module</h3>
+<pre><code class="language-python">import array as arr
+
+# Creating arrays
+a = arr.array('i', [1, 2, 3, 4, 5])    # Signed integers
+b = arr.array('f', [1.0, 2.0, 3.0])    # Floats
+c = arr.array('d', [1.5, 2.5, 3.5])    # Double precision floats
+
+# Type codes:
+# 'i' - signed int (4 bytes), 'f' - float (4 bytes)
+# 'd' - double (8 bytes), 'b' - signed char (1 byte)
+# 'h' - signed short (2 bytes), 'l' - signed long (4/8 bytes)
+
+# Accessing elements
+print(a[0])     # 1
+print(a[2:])    # array('i', [3, 4, 5])
+
+# Modifying elements
+a[0] = 10       # a = array('i', [10, 2, 3, 4, 5])
+
+# Appending
+a.append(6)     # Add at end
+a.extend([7, 8, 9])  # Add multiple
+
+# Inserting
+a.insert(2, 99) # Insert at index 2
+
+# Removing
+a.pop()         # Remove last
+a.remove(2)     # Remove by value
+
+# Length and count
+print(len(a))   # Length of array
+print(a.count(3))  # Count of element 3
+
+# Converting to list
+print(a.tolist())  # [10, 99, 3, 4, 5, 6, 7, 8, 9]
+</code></pre>
+<h3>6.3 NumPy Arrays</h3>
+<pre><code class="language-python">import numpy as np
+
+# Creating arrays
+a = np.array([1, 2, 3, 4, 5])           # 1D array
+b = np.array([[1, 2, 3], [4, 5, 6]])    # 2D array (matrix)
+c = np.zeros((3, 4))                     # 3x4 matrix of zeros
+d = np.ones((2, 3))                      # 2x3 matrix of ones
+e = np.arange(10)                        # [0, 1, 2, ..., 9]
+f = np.linspace(0, 1, 5)                 # [0.0, 0.25, 0.5, 0.75, 1.0]
+g = np.eye(3)                            # 3x3 identity matrix
+h = np.random.randint(1, 10, size=(3, 4))  # Random 3x4 matrix
+
+# Array properties
+print(a.shape)       # (5,)
+print(b.shape)       # (2, 3)
+print(a.ndim)        # 1 (number of dimensions)
+print(b.ndim)        # 2
+print(a.dtype)       # int64 (data type)
+print(a.size)        # 5 (total elements)
+
+# Array operations (element-wise!)
+x = np.array([1, 2, 3])
+y = np.array([4, 5, 6])
+print(x + y)         # [5, 7, 9]
+print(x * y)         # [4, 10, 18]
+print(x * 2)         # [2, 4, 6] (scalar multiplication)
+print(np.dot(x, y))  # 32 (dot product)
+print(np.sum(x))     # 6
+print(np.mean(x))    # 2.0
+print(np.max(x))     # 3
+print(np.min(x))     # 1
+
+# 2D Array operations
+matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+print(matrix.sum(axis=0))     # Sum of columns
+print(matrix.sum(axis=1))     # Sum of rows
+print(matrix.T)               # Transpose
+print(matrix @ matrix.T)      # Matrix multiplication
+
+# Slicing and indexing
+print(b[0, 1])        # 2
+print(b[:, 1])        # [2, 5] (all rows, column 1)
+print(b[1, :])        # [4, 5, 6] (row 1, all columns)
+print(b[b &gt; 3])       # [4, 5, 6] (boolean indexing)
+
+# Reshaping
+a = np.arange(12)
+reshaped = a.reshape(3, 4)  # 3x4 matrix
+transposed = a.reshape(4, 3).T  # 3x4 transposed
+</code></pre>
+<h3>6.4 Array vs List Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Python List</th>
+<th>Python <code>array</code></th>
+<th>NumPy Array</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Homogeneity</strong></td>
+<td>Heterogeneous allowed</td>
+<td>Homogeneous only</td>
+<td>Homogeneous only</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Slower</td>
+<td>Faster than list</td>
+<td>Much faster</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>More memory</td>
+<td>Less memory</td>
+<td>Minimal memory</td>
+</tr>
+<tr>
+<td><strong>Operations</strong></td>
+<td>Element-by-element</td>
+<td>Element-by-element</td>
+<td>Vectorized (fast)</td>
+</tr>
+<tr>
+<td><strong>Dimensions</strong></td>
+<td>Nested lists for multi-D</td>
+<td>1D only</td>
+<td>Multi-dimensional</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>General purpose</td>
+<td>Numeric arrays</td>
+<td>Scientific computing</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write a Python program to remove duplicates from a list.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Method 1: Using set (order not preserved)
+def remove_duplicates(lst):
+    return list(set(lst))
+
+# Method 2: Preserving order
+def remove_duplicates_ordered(lst):
+    seen = set()
+    result = []
+    for item in lst:
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+    return result
+
+# Method 3: Using dict.fromkeys (Python 3.7+ preserves order)
+def remove_duplicates_dict(lst):
+    return list(dict.fromkeys(lst))
+
+print(remove_duplicates([1, 2, 2, 3, 3, 3]))  # [1, 2, 3]
+print(remove_duplicates_ordered([1, 2, 2, 3, 3, 3]))  # [1, 2, 3]
+</code></pre>
+<p><strong>Example 2:</strong> Write a Python program to find the most frequent element in a list.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">from collections import Counter
+
+def most_frequent(lst):
+    counts = Counter(lst)
+    return counts.most_common(1)[0][0]
+
+print(most_frequent([1, 2, 2, 3, 3, 3, 4]))  # 3
+
+# Manual method
+def most_frequent_manual(lst):
+    freq = {}
+    for item in lst:
+        freq[item] = freq.get(item, 0) + 1
+    return max(freq, key=freq.get)
+</code></pre>
+<p><strong>Example 3:</strong> Write a Python program to flatten a nested list.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Recursive method
+def flatten(nested):
+    result = []
+    for item in nested:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+
+nested = [[1, 2], [3, [4, 5]], [6, [7, [8, 9]]]]
+print(flatten(nested))  # [1, 2, 3, 4, 5, 6, 7, 8, 9]
+</code></pre>
+<p><strong>Example 4:</strong> Write a Python program to merge two dictionaries.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">d1 = {&quot;a&quot;: 1, &quot;b&quot;: 2}
+d2 = {&quot;c&quot;: 3, &quot;d&quot;: 4}
+
+# Method 1: Dictionary unpacking (Python 3.5+)
+merged = {**d1, **d2}
+
+# Method 2: Update (Python 3.9+)
+merged = d1 | d2
+
+# Method 3: ChainMap (from collections)
+from collections import ChainMap
+merged = dict(ChainMap(d1, d2))
+</code></pre>
+<p><strong>Example 5:</strong> Explain list comprehension with an example.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Traditional approach
+squares = []
+for x in range(10):
+    if x % 2 == 0:
+        squares.append(x ** 2)
+print(squares)  # [0, 4, 16, 36, 64]
+
+# List comprehension (compact)
+squares = [x ** 2 for x in range(10) if x % 2 == 0]
+print(squares)  # [0, 4, 16, 36, 64]
+
+# Structure: [expression for item in iterable if condition]
+</code></pre>
+<hr>
+<h2>8. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>String methods and slicing</strong> — Almost guaranteed question
+2. <strong>List operations and comprehensions</strong> — Very commonly tested
+3. <strong>Dictionary methods</strong> — keys(), values(), items(), get()
+4. <strong>Set operations</strong> — Union, intersection, difference, symmetric difference
+5. <strong>Ordered Dictionary</strong> — Properties and use cases
+6. <strong>NumPy basics</strong> — Array creation, operations, properties</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define string slicing; What is a tuple?; Define set
+- <strong>5 marks:</strong> Explain dictionary methods; Differentiate between list and tuple; Explain set operations
+- <strong>10 marks:</strong> Explain all string methods with examples; Explain list comprehensions with examples; Explain ordered dictionary with use cases</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Using <code>{}</code> to create an empty set (use <code>set()</code> instead)
+- ❌ Confusing tuple with a single element without a comma: <code>(5,)</code> not <code>(5)</code>
+- ❌ Modifying a dictionary while iterating over it
+- ❌ Forgetting that dictionaries in Python 3.7+ preserve insertion order
+- ❌ Not understanding that NumPy arrays are homogeneous while lists are not</p>
+<hr>
+<h2>9. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I perform all common string operations (slicing, methods)?</li>
+<li>[ ] Can I write string methods programs (reverse, palindrome, anagram)?</li>
+<li>[ ] Can I perform all list operations (add, remove, sort, reverse)?</li>
+<li>[ ] Can I write list comprehensions with conditions?</li>
+<li>[ ] Can I flatten a nested list recursively?</li>
+<li>[ ] Can I explain all tuple operations and unpacking?</li>
+<li>[ ] Can I differentiate between list and tuple with examples?</li>
+<li>[ ] Can I perform all dictionary operations and methods?</li>
+<li>[ ] Can I write dictionary comprehensions?</li>
+<li>[ ] Can I explain ordered dictionary and its methods?</li>
+<li>[ ] Can I perform all set operations (union, intersection, difference, symmetric difference)?</li>
+<li>[ ] Can I explain the Python <code>array</code> module?</li>
+<li>[ ] Can I create and operate on NumPy arrays?</li>
+<li>[ ] Can I compare list, array, and NumPy array?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

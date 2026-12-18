@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: Basics of Cyber Security and Cyber Attacks, Essentials of Cyber Security</title>
+<meta name="description" content="Basics of Cyber Security and Cyber Attacks notes for Essentials of Cyber Security">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../cyber-security.html">Back to Essentials of Cyber Security</a></p><div class="prose"><h1>Unit 2: Basics of Cyber Security and Cyber Attacks</h1>
+<p><strong>Course:</strong> Essentials of Cyber Security (CTBL-ESC-301)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 08 Hours (25.0% of total)</p>
+<hr>
+<h2>1. The CIA Triad and AAA Model</h2>
+<h3>1.1 CIA Triad (Recap with Applications)</h3>
+<p>The CIA Triad is the foundation of information security:</p>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Confidentiality</strong></td>
+<td>Only authorised people can access data</td>
+<td>Password protection, encryption</td>
+</tr>
+<tr>
+<td><strong>Integrity</strong></td>
+<td>Data cannot be altered without detection</td>
+<td>Digital signatures, checksums</td>
+</tr>
+<tr>
+<td><strong>Availability</strong></td>
+<td>Data and systems are accessible when needed</td>
+<td>Redundant servers, backups</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 AAA Model</h3>
+<p>The <strong>AAA Model</strong> is a framework for controlling access to resources and tracking user activity. It stands for:</p>
+<p><strong>Authentication:</strong> Verifying that a user is who they claim to be. This is the "who are you?" step.</p>
+<p><strong>Methods of Authentication:</strong>
+- <strong>Something you know:</strong> Passwords, PINs, security questions
+- <strong>Something you have:</strong> Smart cards, security tokens, mobile devices
+- <strong>Something you are:</strong> Biometrics — fingerprints, facial recognition, iris scans, voice recognition</p>
+<p><strong>Multi-factor authentication (MFA)</strong> combines two or more methods for stronger security. For example, entering a password (something you know) and scanning your fingerprint (something you are).</p>
+<p><strong>Authorization:</strong> Determining what an authenticated user is allowed to do. Just because someone has proven their identity doesn't mean they should have access to everything.</p>
+<p><strong>Examples:</strong>
+- A student can view their grades but cannot modify them
+- An HR manager can view salary information but a regular employee cannot
+- A system administrator can install software but a regular user cannot</p>
+<p><strong>Accountability:</strong> Tracking and recording user actions so that activities can be traced back to individuals. This acts as a deterrent and enables forensic investigation.</p>
+<p><strong>Methods of Accountability:</strong>
+- <strong>Audit logs:</strong> Records of all user actions (login attempts, file access, commands executed)
+- <strong>Digital signatures:</strong> Ensure non-repudiation — a user cannot deny having performed an action
+- <strong>Watermarking:</strong> Identifies the source of leaked information
+- <strong>Security Information and Event Management (SIEM):</strong> Aggregates and analyses log data</p>
+<p><strong>Example:</strong> When an employee accidentally deletes an important database table, the audit logs can show exactly when it happened, who did it, and from which terminal. This enables accountability and helps prevent recurrence.</p>
+<h3>1.3 Relationship Between CIA and AAA</h3>
+<pre><code>Authentication → Authorization → Accountability
+         ↓              ↓               ↓
+     Validates     Controls         Records
+      Identity      Access          Actions
+</code></pre>
+<p>These two frameworks work together:
+- You must <strong>authenticate</strong> before you can be <strong>authorised</strong>
+- Once authorised, your actions are <strong>accountable</strong> through logging
+- The <strong>CIA triad</strong> ensures that the authenticated user's actions protect confidentiality, integrity, and availability</p>
+<hr>
+<h2>2. Understanding Threats, Vulnerabilities, and Attacks</h2>
+<h3>2.1 Key Definitions</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Threat</strong></td>
+<td>Any potential danger that could exploit a vulnerability</td>
+<td>A hacker, malware, natural disaster</td>
+</tr>
+<tr>
+<td><strong>Vulnerability</strong></td>
+<td>A weakness or flaw in a system that can be exploited</td>
+<td>Unpatched software, weak password, misconfigured server</td>
+</tr>
+<tr>
+<td><strong>Attack Vector</strong></td>
+<td>The method or path used by an attacker to reach the target</td>
+<td>Phishing email, exploited software bug, physical access</td>
+</tr>
+<tr>
+<td><strong>Exploit</strong></td>
+<td>Code or technique that takes advantage of a vulnerability</td>
+<td>SQL injection, buffer overflow code</td>
+</tr>
+<tr>
+<td><strong>Risk</strong></td>
+<td>The potential for loss or damage when a threat exploits a vulnerability</td>
+<td>Risk = Likelihood × Impact</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The Security Equation:</strong></p>
+<pre><code>Risk = Threat × Vulnerability × Impact
+</code></pre>
+<p>To reduce risk, you must address at least one of these three factors:
+- Reduce the likelihood of a threat occurring (security awareness)
+- Fix vulnerabilities (patching, updates)
+- Reduce the impact of an attack (backups, incident response)</p>
+<h3>2.2 Types of Threats</h3>
+<p><strong>Natural Threats:</strong>
+- Earthquakes, floods, fires, storms
+- Can destroy physical hardware and data</p>
+<p><strong>Human Threats:</strong>
+- <strong>Malicious:</strong> Hackers, insider threats, corporate espionage
+- <strong>Accidental:</strong> User errors, misconfigurations
+- <strong>Negligent:</strong> Ignoring security policies, using weak passwords</p>
+<p><strong>Technical Threats:</strong>
+- Malware, viruses, worms
+- Network attacks (DDoS, MITM)
+- Software vulnerabilities and bugs</p>
+<h3>2.3 Types of Vulnerabilities</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Software Vulnerabilities</strong></td>
+<td>Bugs or flaws in software</td>
+<td>Buffer overflow, SQL injection</td>
+</tr>
+<tr>
+<td><strong>Configuration Vulnerabilities</strong></td>
+<td>Poor security settings</td>
+<td>Default passwords, open ports</td>
+</tr>
+<tr>
+<td><strong>Design Vulnerabilities</strong></td>
+<td>Flaws in system architecture</td>
+<td>No encryption in data transmission</td>
+</tr>
+<tr>
+<td><strong>Human Vulnerabilities</strong></td>
+<td>User behaviour</td>
+<td>Phishing susceptibility, weak passwords</td>
+</tr>
+<tr>
+<td><strong>Physical Vulnerabilities</strong></td>
+<td>Physical security weaknesses</td>
+<td>Unlocked server room, no CCTV</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Types of Cyber Crimes</h2>
+<h3>3.1 Crime Targeting Computers and Mobiles</h3>
+<p>These are crimes where the computer or mobile device itself is the primary target or tool:</p>
+<p><strong>Computer Crimes:</strong>
+- Hacking (unauthorised access to computer systems)
+- Data theft and intellectual property theft
+- Ransomware attacks
+- Denial-of-service (DDoS) attacks
+- Identity theft
+- Cyber espionage</p>
+<p><strong>Mobile Phone Crimes:</strong>
+- SIM swapping
+- Malicious apps (spyware, adware)
+- Phishing via SMS (smishing)
+- Bluetooth and NFC-based attacks
+- GPS tracking and location spying
+- Mobile banking fraud</p>
+<h3>3.2 Cyber Crime Against Women and Children</h3>
+<p>This is a serious category of cyber crime that has received significant attention in India:</p>
+<p><strong>Against Women:</strong>
+- <strong>Cyberstalking:</strong> Persistent harassment through electronic communication
+- <strong>Cyberbullying:</strong> Harassment, bullying, or intimidation online
+- <strong>Sextortion:</strong> Forcing someone to share intimate content or pay money
+- <strong>Non-consensual sharing of intimate images</strong>
+- <strong>Online harassment and threats</strong>
+- <strong>Impersonation</strong> (creating fake profiles to harass)</p>
+<p><strong>Against Children:</strong>
+- <strong>Child Sexual Abuse Material (CSAM):</strong> Possession, creation, or distribution
+- <strong>Online grooming:</strong> Predators befriending children online
+- <strong>Cyberbullying and online harassment</strong>
+- <strong>Exposure to inappropriate content</strong>
+- <strong>Online predation and exploitation</strong></p>
+<p><strong>Indian Laws Addressing These Crimes:</strong>
+- <strong>IT Act 2000:</strong> Section 67 (publishing obscene material), Section 67A (publishing sexually explicit material)
+- <strong>IPC Sections:</strong> 354A (sexual harassment), 509 (word, gesture causing offence to woman), 384D (extortion)
+- <strong>POCSO Act:</strong> Protection of Children from Sexual Offences
+- <strong>Section 67 of IT Act:</strong> Punishment for publishing obscene information</p>
+<h3>3.3 Financial Frauds</h3>
+<p><strong>Types of Financial Frauds:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phishing</strong></td>
+<td>Fake emails/messages designed to steal credentials</td>
+</tr>
+<tr>
+<td><strong>Ponzi Schemes</strong></td>
+<td>Paying earlier investors with money from new investors (e.g., Saradha Group, Sahara)</td>
+</tr>
+<tr>
+<td><strong>Pump and Dump</strong></td>
+<td>Artificially inflating stock price, then selling</td>
+</tr>
+<tr>
+<td><strong>Advance Fee Fraud</strong></td>
+<td>Promising large returns for a small upfront payment</td>
+</tr>
+<tr>
+<td><strong>Card Skimming</strong></td>
+<td>Devices installed on ATMs to steal card information</td>
+</tr>
+<tr>
+<td><strong>Identity Theft</strong></td>
+<td>Using someone's identity to open accounts or make purchases</td>
+</tr>
+<tr>
+<td><strong>Business Email Compromise</strong></td>
+<td>Compromising email accounts to authorise fraudulent transfers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Spam Mail:</strong>
+Unwanted or unsolicited messages, usually email, sent in bulk. While most spam is harmless (advertisements), it can also be used for:
+- Distributing malware
+- Phishing attacks
+- Spreading misinformation
+- Creating botnets (networks of compromised computers)</p>
+<hr>
+<h2>4. Malware Attacks</h2>
+<p>Malware (short for "malicious software") is any software designed to cause harm to a computer, server, client, or computer network.</p>
+<h3>4.1 Types of Malware</h3>
+<p><strong>1. Virus:</strong>
+A virus is malware that attaches itself to a legitimate program or file and requires human action to spread. When the infected program is executed, the virus code runs and spreads to other files.</p>
+<p><strong>Characteristics:</strong>
+- Requires a host file/program
+- Needs user action to execute (opening the infected file)
+- Can corrupt data, delete files, or consume system resources
+- Types: File infectors, boot sector viruses, macro viruses, polymorphic viruses</p>
+<p><strong>Example:</strong> The CIH (Chernobyl) virus destroyed BIOS chips and overwrote data on hard drives.</p>
+<p><strong>2. Worm:</strong>
+A worm is a standalone malware program that replicates itself to spread to other computers without requiring a host file or user interaction.</p>
+<p><strong>Characteristics:</strong>
+- Self-contained (doesn't need a host)
+- Spreads automatically across networks
+- Exploits security vulnerabilities to spread
+- Can cause significant damage by consuming bandwidth and resources</p>
+<p><strong>Example:</strong> WannaCry ransomware worm encrypted files on infected computers and demanded ransom. It spread to over 200,000 computers in 150 countries in May 2017.</p>
+<p><strong>3. Trojan (Trojan Horse):</strong>
+A Trojan is malware that disguises itself as legitimate software to trick users into installing it. Unlike viruses and worms, Trojans do not replicate themselves.</p>
+<p><strong>Characteristics:</strong>
+- Disguises as legitimate software
+- Does not self-replicate
+- Creates backdoors for attackers
+- Can steal data, install additional malware, or give remote access</p>
+<p><strong>Types of Trojans:</strong>
+- <strong>Banker Trojans:</strong> Steal banking credentials
+- <strong>RAT (Remote Access Trojan):</strong> Gives attacker full control of the infected system
+- <strong>Downloader Trojans:</strong> Download and install other malware
+- <strong>Botnet Trojans:</strong> Turn the computer into a "zombie" for botnet attacks</p>
+<p><strong>Example:</strong> Zeus Trojan was one of the most famous banking Trojans, stealing credentials from millions of bank accounts worldwide.</p>
+<p><strong>4. Ransomware:</strong>
+Ransomware is malware that encrypts a victim's files and demands payment (usually in cryptocurrency) for the decryption key.</p>
+<p><strong>Types:</strong>
+- <strong>Cryptography ransomware:</strong> Encrypts files, making them inaccessible
+- <strong>Locker ransomware:</strong> Locks the user out of the system entirely</p>
+<p><strong>Examples:</strong>
+- <strong>WannaCry (2017):</strong> Affected 200,000+ computers across 150 countries
+- <strong>NotPetya (2017):</strong> Disguised as ransomware but actually a wiper that caused $10 billion in damage
+- <strong>REvil (2020):</strong> Demanded $10 million from JBS Foods, the world's largest meat processor</p>
+<p><strong>5. Spyware:</strong>
+Spyware is malware that secretly monitors and collects information about a user's activities without their knowledge.</p>
+<p><strong>Types:</strong>
+- <strong>Keyloggers:</strong> Record every keystroke to capture passwords and credit card numbers
+- <strong>Adware:</strong> Tracks browsing habits to deliver targeted advertisements
+- <strong>Info-stealers:</strong> Steal sensitive information (cookies, saved passwords, browsing history)
+- <strong>Trojan spyware:</strong> Combines spyware functionality with Trojan disguise</p>
+<p><strong>Example:</strong> Flashback Trojan infected over 600,000 Mac computers and collected sensitive information.</p>
+<p><strong>6. Rootkit:</strong>
+A rootkit is a collection of tools that enables unauthorised access to a computer while hiding its presence. It operates at a very low level in the system, making it extremely difficult to detect.</p>
+<p><strong>Characteristics:</strong>
+- Hides its presence and the presence of other malware
+- Can operate at the kernel level (most dangerous)
+- Modifies system files and processes to avoid detection
+- Very difficult to remove completely</p>
+<p><strong>7. Bot and Botnet:</strong>
+A <strong>bot</strong> is a software programme that performs automated tasks. When controlled by an attacker without the user's knowledge, it's called a <strong>zombie</strong>.</p>
+<p>A <strong>botnet</strong> is a network of infected computers (zombies) controlled by a single attacker (the botmaster).</p>
+<p><strong>Uses of botnets:</strong>
+- DDoS attacks
+- Sending spam and phishing emails
+- Cryptocurrency mining
+- Click fraud
+- Spreading more malware</p>
+<p><strong>Example:</strong> The Mirai botnet infected over 600,000 IoT devices and launched a massive DDoS attack on Dyn, disrupting access to Twitter, Netflix, and Reddit in 2016.</p>
+<h3>4.2 Comparison of Malware Types</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Self-Replicates</th>
+<th>Needs Host</th>
+<th>Needs User Action</th>
+<th>Primary Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virus</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Damage data, corrupt files</td>
+</tr>
+<tr>
+<td>Worm</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+<td>Spread, consume bandwidth</td>
+</tr>
+<tr>
+<td>Trojan</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (to install)</td>
+<td>Backdoor, steal data</td>
+</tr>
+<tr>
+<td>Ransomware</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (to install)</td>
+<td>Encrypt files, demand payment</td>
+</tr>
+<tr>
+<td>Spyware</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (to install)</td>
+<td>Monitor and collect data</td>
+</tr>
+<tr>
+<td>Rootkit</td>
+<td>No</td>
+<td>No</td>
+<td>Yes (to install)</td>
+<td>Hide presence of other malware</td>
+</tr>
+<tr>
+<td>Bot</td>
+<td>Varies</td>
+<td>Varies</td>
+<td>No</td>
+<td>Create botnet, perform tasks</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. Social Engineering Attacks</h2>
+<h3>5.1 What is Social Engineering?</h3>
+<p>Social engineering is the psychological manipulation of people into performing actions or divulging confidential information. Instead of hacking a system technically, the attacker hacks the <strong>human</strong> — the weakest link in any security system.</p>
+<p><strong>Key Concept:</strong> It's much easier to trick a person into giving you a password than it is to break through encryption.</p>
+<h3>5.2 Types of Social Engineering Attacks</h3>
+<p><strong>1. Phishing:</strong>
+Sending fraudulent emails that appear to come from legitimate sources (banks, government, colleagues) to trick recipients into revealing sensitive information or clicking malicious links.</p>
+<p><strong>Types of Phishing:</strong>
+- <strong>Email phishing:</strong> The most common form — mass emails with malicious attachments or links
+- <strong>Spear Phishing:</strong> Targeted phishing aimed at specific individuals or organisations
+- <strong>Whaling:</strong> Spear phishing aimed at high-profile executives (C-level, board members)
+- <strong>Vishing:</strong> Voice phishing — phone calls pretending to be from legitimate organisations
+- <strong>Smishing:</strong> SMS phishing — fraudulent text messages
+- <strong>Pharming:</strong> Redirecting users from legitimate websites to fake ones</p>
+<p><strong>2. Man-in-the-Middle (MitM) Attack:</strong>
+An attacker secretly intercepts and possibly alters communications between two parties who believe they are directly communicating with each other.</p>
+<p><strong>Common MitM Techniques:</strong>
+- <strong>Evil Twin:</strong> Setting up a fake Wi-Fi hotspot that looks legitimate
+- <strong>Session Hijacking:</strong> Stealing session cookies to impersonate a user
+- <strong>SSL Stripping:</strong> Downgrading an HTTPS connection to HTTP
+- <strong>ARP Spoofing:</strong> Sending fake ARP messages to link the attacker's MAC address with the gateway</p>
+<p><strong>3. DNS Spoofing (DNS Poisoning):</strong>
+Corrupting the DNS cache to redirect users to fraudulent websites. When a user tries to visit a legitimate site, they are redirected to a fake site controlled by the attacker.</p>
+<p><strong>Example:</strong> A user types "www.mybank.com" but DNS spoofing redirects them to "www.myb4nk.com" (a fake site that looks identical), where they enter their login credentials.</p>
+<p><strong>4. Typosquatting:</strong>
+Registering domain names that are common misspellings of popular websites to trick users.</p>
+<p><strong>Examples:</strong>
+- www.gooogle.com (instead of www.google.com)
+- www.faceb00k.com
+- www.paypa1.com</p>
+<p>When users accidentally type the wrong URL, they land on the attacker's fake site.</p>
+<h3>5.3 Other Social Engineering Techniques</h3>
+<p><strong>Pretexting:</strong> Creating a fabricated scenario (pretext) to gain the victim's trust and obtain information. For example, an attacker calls IT support pretending to be an employee who has forgotten their password.</p>
+<p><strong>Baiting:</strong> Offering something enticing (free software, USB drive) to trigger the victim's curiosity. The infamous "BadUSB" attack involved leaving infected USB drives in parking lots, hoping someone would plug them in.</p>
+<p><strong>Tailgating/Piggybacking:</strong> Physically following an authorised person into a restricted area without proper authentication.</p>
+<p><strong>Quid Pro Quo:</strong> Offering a service or benefit in exchange for information. For example, an attacker calls IT support offering to "fix" a non-existent problem in exchange for remote access to the system.</p>
+<h3>5.4 Why Social Engineering is Effective</h3>
+<ol>
+<li><strong>Trust:</strong> People are naturally trusting and helpful</li>
+<li><strong>Authority:</strong> People are more likely to comply with someone in a position of authority</li>
+<li><strong>Urgency:</strong> Creating a sense of urgency prevents critical thinking</li>
+<li><strong>Fear:</strong> Making people afraid makes them more compliant</li>
+<li><strong>Curiosity:</strong> Offering something free or intriguing bypasses caution</li>
+</ol>
+<hr>
+<h2>6. Wireless Attacks</h2>
+<h3>6.1 Common Wireless Security Attacks</h3>
+<p><strong>1. Wardriving:</strong>
+Driving around with a wireless-enabled device to discover wireless networks. Attackers map out the location and security of wireless networks in an area.</p>
+<p><strong>Tools:</strong> Wi-Fi scanners (NetStumbler, AiroDump-ng), GPS device, laptop or smartphone.</p>
+<p><strong>2. War Driving to War Chalking:</strong>
+Once networks are discovered, attackers may use war chalking (symbols drawn in public places) to indicate the security status of nearby networks to other attackers.</p>
+<p><strong>3. Rogue Access Points:</strong>
+Setting up a fake Wi-Fi access point that looks legitimate to intercept user data. Users connect to the rogue AP thinking it's a legitimate network.</p>
+<p><strong>4. Evil Twin:</strong>
+A specific type of rogue access point that mimics the SSID (network name) of a legitimate access point.</p>
+<p><strong>5. War Driving Attacks:</strong>
+- <strong>WEP Cracking:</strong> Breaking weak WEP encryption on wireless networks
+- <strong>WPA/WPA2 Cracking:</strong> Using dictionary or brute-force attacks to crack WPA/WPA2 passwords
+- <strong>Deauthentication:</strong> Sending deauth frames to disconnect users and capture handshake for cracking</p>
+<p><strong>6. Bluejacking:</strong>
+Sending unsolicited messages to Bluetooth-enabled devices.</p>
+<p><strong>7. Bluesnarfing:</strong>
+Unauthorized access to information from a Bluetooth-enabled device. The attacker can steal contacts, messages, emails, and more.</p>
+<p><strong>8. Bluebugging:</strong>
+Taking control of a Bluetooth-enabled device to make calls, send messages, or access data without the user's knowledge.</p>
+<h3>6.2 Protecting Wireless Networks</h3>
+<ul>
+<li>Use <strong>WPA3</strong> (or at least WPA2) encryption</li>
+<li>Change default SSIDs and passwords</li>
+<li>Disable WPS (Wi-Fi Protected Setup)</li>
+<li>Disable broadcasting SSID</li>
+<li>Enable MAC address filtering</li>
+<li>Regularly update firmware</li>
+<li>Use a separate guest network for visitors</li>
+<li>Monitor for rogue access points</li>
+</ul>
+<hr>
+<h2>7. Zero-Click Attacks</h2>
+<h3>7.1 What are Zero-Click Attacks?</h3>
+<p>A <strong>zero-click attack</strong> is a type of cyber attack that exploits a vulnerability without any interaction from the victim. The victim doesn't need to click a link, open an attachment, or even know they are being targeted.</p>
+<p>The "zero-click" refers to the fact that the attacker needs zero interaction from the target — the exploit works completely automatically.</p>
+<h3>7.2 How Zero-Click Attacks Work</h3>
+<ol>
+<li><strong>Exploit Development:</strong> The attacker discovers a vulnerability in a system or application</li>
+<li><strong>Payload Delivery:</strong> The exploit is sent automatically (e.g., as part of a message, update, or data packet)</li>
+<li><strong>Automatic Execution:</strong> The vulnerability is triggered without any user action</li>
+<li><strong>Installation:</strong> Malware or a backdoor is installed on the victim's device</li>
+<li><strong>Covert Operation:</strong> The attacker now has access and operates covertly</li>
+</ol>
+<h3>7.3 Notable Zero-Click Attacks</h3>
+<p><strong>Pegasus Spyware (2021):</strong>
+Developed by the Israeli company NSO Group, Pegasus is the most famous zero-click attack. It exploited zero-day vulnerabilities in iOS to infect iPhones without the user clicking anything. The malware could access messages, photos, microphone, camera, and location. It was allegedly used by various governments to spy on journalists, activists, and political opponents.</p>
+<p><strong>CVE-2019-8605:</strong>
+A zero-click exploit in Apple's iMessage that allowed attackers to execute arbitrary code by sending a specially crafted image message.</p>
+<p><strong>Protecting Against Zero-Click Attacks:</strong>
+- Keep software and operating systems updated
+- Use security software with behavioural analysis
+- Enable automatic security patches
+- Be cautious about messages from unknown senders
+- Regular security audits and penetration testing</p>
+<hr>
+<h2>8. Cybercriminals Modus Operandi</h2>
+<h3>8.1 How Cyber Criminals Operate</h3>
+<p><strong>The Cyber Kill Chain:</strong>
+A model describing the stages of a cyber attack:</p>
+<ol>
+<li><strong>Reconnaissance:</strong> Gathering information about the target (social media, website analysis, network scanning)</li>
+<li><strong>Weaponisation:</strong> Creating the attack tool (malware, exploit code, phishing template)</li>
+<li><strong>Delivery:</strong> Transmitting the weapon to the target (email, USB drive, network exploit)</li>
+<li><strong>Exploitation:</strong> Triggering the vulnerability in the target system</li>
+<li><strong>Installation:</strong> Installing malware or backdoor on the target system</li>
+<li><strong>Command and Control (C2):</strong> Establishing communication with the compromised system</li>
+<li><strong>Actions on Objectives:</strong> Achieving the attacker's goal (data theft, encryption, espionage)</li>
+</ol>
+<h3>8.2 Types of Cybercriminals</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Motivation</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hacktivists</strong></td>
+<td>Political or social causes</td>
+<td>Anonymous, LulzSec</td>
+</tr>
+<tr>
+<td><strong>Cybercriminals</strong></td>
+<td>Financial gain</td>
+<td>Phishing, ransomware, credit card fraud</td>
+</tr>
+<tr>
+<td><strong>State-sponsored Hackers</strong></td>
+<td>Espionage, sabotage</td>
+<td>APT groups linked to governments</td>
+</tr>
+<tr>
+<td><strong>Insider Threats</strong></td>
+<td>Disgruntled employees, espionage</td>
+<td>Employees stealing data or sabotaging systems</td>
+</tr>
+<tr>
+<td><strong>Script Kiddies</strong></td>
+<td>Notoriety, curiosity</td>
+<td>Using existing tools without understanding</td>
+</tr>
+<tr>
+<td><strong>Whistleblowers</strong></td>
+<td>Exposing wrongdoing</td>
+<td>Edward Snowden, Chelsea Manning</td>
+</tr>
+</tbody>
+</table>
+<h3>8.3 Anatomy of an Attack — Case Study</h3>
+<p><strong>NotPetya Attack (2017):</strong>
+1. <strong>Reconnaissance:</strong> Attackers targeted Ukrainian businesses and government institutions
+2. <strong>Weaponisation:</strong> Created ransomware disguised as a fake M.E.Doc software update
+3. <strong>Delivery:</strong> Sent malicious update to Ukrainian accounting software
+4. <strong>Exploitation:</strong> Exploited a vulnerability in the software's update mechanism
+5. <strong>Installation:</strong> Installed NotPetya ransomware
+6. <strong>C2:</strong> Communicated with command servers for ransom demands
+7. <strong>Action:</strong> Encrypted files and rendered systems unusable, spreading globally through network shares
+8. <strong>Impact:</strong> Estimated $10 billion in damages worldwide, affecting companies like Maersk, Merck, and FedEx</p>
+<hr>
+<h2>9. Network Reconnaissance Tools</h2>
+<h3>9.1 Nmap (Network Mapper)</h3>
+<p><strong>Nmap</strong> is a powerful, open-source tool used for network discovery and security auditing.</p>
+<p><strong>Common Nmap Commands:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>nmap [target]</code></td>
+<td>Basic scan of the target</td>
+</tr>
+<tr>
+<td><code>nmap -sS [target]</code></td>
+<td>SYN scan (stealthy, doesn't complete the TCP handshake)</td>
+</tr>
+<tr>
+<td><code>nmap -sV [target]</code></td>
+<td>Detects service versions running on ports</td>
+</tr>
+<tr>
+<td><code>nmap -O [target]</code></td>
+<td>OS detection</td>
+</tr>
+<tr>
+<td><code>nmap -A [target]</code></td>
+<td>Aggressive scan (OS, version, script, traceroute)</td>
+</tr>
+<tr>
+<td><code>nmap -p 1-1000 [target]</code></td>
+<td>Scan ports 1 through 1000</td>
+</tr>
+<tr>
+<td><code>nmap -sU [target]</code></td>
+<td>UDP scan</td>
+</tr>
+<tr>
+<td><code>nmap -sC [target]</code></td>
+<td>Use default scripts</td>
+</tr>
+<tr>
+<td><code>nmap -sn [target]</code></td>
+<td>Ping scan (no port scan, just live hosts)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example Output:</strong></p>
+<pre><code>Nmap scan report for 192.168.1.1
+Host is up (0.0023s latency).
+Not shown: 997 closed ports
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     OpenSSH 8.2
+80/tcp  open  http    Apache 2.4.41
+443/tcp open  https   nginx 1.18.0
+</code></pre>
+<h3>9.2 Wireshark</h3>
+<p><strong>Wireshark</strong> is the world's most widely used network protocol analyser. It captures packets in real-time and displays detailed information about network traffic.</p>
+<p><strong>Common Uses:</strong>
+- Network troubleshooting
+- Security analysis (detecting suspicious traffic)
+- Protocol development
+- Educational purposes</p>
+<p><strong>Key Features:</strong>
+- Deep inspection of hundreds of protocols
+- Live capture and offline analysis
+- Rich VoIP analysis
+- Display filters and colourisation
+- Export data in various formats</p>
+<h3>9.3 tcpdump</h3>
+<p><strong>tcpdump</strong> is a command-line packet capture tool. It's similar to Wireshark but operates in the terminal.</p>
+<p><strong>Common Commands:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tcpdump -i eth0</code></td>
+<td>Capture on eth0 interface</td>
+</tr>
+<tr>
+<td><code>tcpdump -i eth0 -w capture.pcap</code></td>
+<td>Save capture to file</td>
+</tr>
+<tr>
+<td><code>tcpdump host 192.168.1.1</code></td>
+<td>Capture traffic to/from a specific host</td>
+</tr>
+<tr>
+<td><code>tcpdump port 80</code></td>
+<td>Capture HTTP traffic</td>
+</tr>
+<tr>
+<td><code>tcpdump -n host 192.168.1.1 and port 80</code></td>
+<td>Filter by host and port</td>
+</tr>
+</tbody>
+</table>
+<h3>9.4 VirusTotal</h3>
+<p><strong>VirusTotal</strong> is a free online service that analyses files and URLs to detect malware and other types of malicious content. It scans uploads with over 70 antivirus scanners and URL/domain blacklisting services.</p>
+<p><strong>Uses:</strong>
+- Checking suspicious files before opening them
+- Verifying if a URL is malicious
+- Getting a second opinion on suspicious content</p>
+<h3>9.5 Whois</h3>
+<p><strong>Whois</strong> is a protocol used to query databases that store the registered users or assignees of an Internet resource (domain name, IP address, autonomous system number).</p>
+<p><strong>Common Uses:</strong>
+- Finding the owner of a domain name
+- Checking domain registration dates
+- Identifying the registrar of a domain
+- Contact information for domain owners (when not privacy-protected)</p>
+<p><strong>Command:</strong> <code>whois example.com</code></p>
+<h3>9.6 IP Tracing and IP Location</h3>
+<p>IP tracing involves determining the geographical location and network path of an IP address.</p>
+<p><strong>Tools for IP Tracing:</strong>
+- <strong>Whois databases:</strong> Show registration information
+- <strong>Geolocation databases:</strong> Map IP addresses to physical locations
+- <strong>Traceroute:</strong> Shows the path packets take to reach a destination
+- <strong>IP lookup websites:</strong> IPinfo.io, whatismyipaddress.com</p>
+<p><strong>Example:</strong></p>
+<pre><code>$ traceroute example.com
+traceroute to example.com (93.184.216.34), 30 hops max, 46 byte packets
+ 1  192.168.1.1 (192.168.1.1)  1.234 ms
+ 2  10.0.0.1 (10.0.0.1)  5.678 ms
+ 3  203.0.113.1 (203.0.113.1)  12.345 ms
+ ...
+</code></pre>
+<hr>
+<h2>10. Solved Examples</h2>
+<p><strong>Example 1:</strong> Explain the difference between authentication, authorisation, and accountability with examples.</p>
+<p><strong>Solution:</strong>
+- <strong>Authentication:</strong> Verifying identity. Example: You enter your password and scan your fingerprint to log in to your phone.
+- <strong>Authorisation:</strong> Determining permissions. Example: As a student, you can view your grades but cannot change them. As a teacher, you can modify grades.
+- <strong>Accountability:</strong> Tracking actions. Example: Every login attempt (success or failure) is logged in a security log, and administrators can review who accessed the system and when.</p>
+<p><strong>Example 2:</strong> Compare virus, worm, and Trojan horse with examples.</p>
+<p><strong>Solution:</strong>
+- A <strong>virus</strong> (e.g., CIH) attaches to a file and needs user action to execute. It replicates by infecting other files.
+- A <strong>worm</strong> (e.g., WannaCry) is standalone, self-replicating, and spreads automatically across networks without user interaction.
+- A <strong>Trojan</strong> (e.g., Zeus) disguises itself as legitimate software and creates a backdoor for the attacker. It does not self-replicate.</p>
+<p><strong>Example 3:</strong> What is a zero-click attack? Give one example and explain how it works.</p>
+<p><strong>Solution:</strong>
+- A zero-click attack exploits a vulnerability without any interaction from the victim.
+- <strong>Example: Pegasus spyware</strong> exploits iOS vulnerabilities. When a user receives a specially crafted iMessage, the vulnerability is triggered automatically — the user doesn't need to open or even see the message. The malware is silently installed, giving the attacker full access to the device.</p>
+<p><strong>Example 4:</strong> Explain the cyber kill chain with its stages.</p>
+<p><strong>Solution:</strong>
+The cyber kill chain describes seven stages of a cyber attack:
+1. <strong>Reconnaissance:</strong> Attacker gathers information about the target
+2. <strong>Weaponisation:</strong> Attacker creates the attack tool (malware, exploit)
+3. <strong>Delivery:</strong> Attacker sends the weapon to the target
+4. <strong>Exploitation:</strong> Attacker triggers the vulnerability
+5. <strong>Installation:</strong> Malware or backdoor is installed
+6. <strong>Command and Control:</strong> Attacker establishes remote control
+7. <strong>Actions on Objectives:</strong> Attacker achieves their goal (data theft, destruction, etc.)</p>
+<p><strong>Example 5:</strong> Explain three social engineering techniques with examples.</p>
+<p><strong>Solution:</strong>
+1. <strong>Phishing:</strong> Sending fake emails from a "bank" asking users to click a link and enter their credentials.
+2. <strong>Man-in-the-Middle (MitM):</strong> Attacker sets up a fake Wi-Fi hotspot at a café, intercepting all communications of users who connect.
+3. <strong>Typosquatting:</strong> Registering the domain "goggle.com" instead of "google.com" to trick users who make a typo.</p>
+<hr>
+<h2>11. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>CIA Triad and AAA Model</strong> — Core concepts, always asked
+2. <strong>Malware types</strong> — Virus, worm, Trojan, ransomware, spyware, rootkit
+3. <strong>Social engineering attacks</strong> — Phishing, MitM, DNS spoofing, typosquatting
+4. <strong>Cyber attack tools</strong> — Nmap, Wireshark, VirusTotal, tcpdump
+5. <strong>Zero-click attacks</strong> — Recent and important topic</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define malware; What is phishing?; Name the AAA model components
+- <strong>5 marks:</strong> Differentiate between virus and worm; Explain phishing and spear phishing; What are zero-click attacks?; List the functions of Nmap
+- <strong>10 marks:</strong> Explain the CIA triad and AAA model; Describe all types of malware with examples; Explain social engineering techniques; Describe the cyber kill chain</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing authentication with authorisation
+- ❌ Forgetting the difference between virus and worm (virus needs a host, worm is standalone)
+- ❌ Not giving examples when explaining social engineering
+- ❌ Forgetting that zero-click attacks require no user interaction
+- ❌ Confusing phishing (email-based) with spear phishing (targeted)</p>
+<hr>
+<h2>12. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain the CIA triad with examples?</li>
+<li>[ ] Can I define and differentiate authentication, authorisation, and accountability?</li>
+<li>[ ] Can I list and describe all types of malware?</li>
+<li>[ ] Can I differentiate between phishing, spear phishing, whaling, vishing, and smishing?</li>
+<li>[ ] Can I explain man-in-the-middle, DNS spoofing, and typosquatting attacks?</li>
+<li>[ ] Can I explain zero-click attacks with an example?</li>
+<li>[ ] Can I describe the cyber kill chain stages?</li>
+<li>[ ] Can I list the functions of Nmap, Wireshark, tcpdump, VirusTotal, and Whois?</li>
+<li>[ ] Can I explain wireless attacks (evil twin, war driving, bluejacking)?</li>
+<li>[ ] Can I categorise cyber crimes (against women, children, financial frauds)?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

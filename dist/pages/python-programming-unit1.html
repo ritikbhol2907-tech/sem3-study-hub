@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: Introduction to Python, Computer Programming with Python</title>
+<meta name="description" content="Introduction to Python notes for Computer Programming with Python">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../python-programming.html">Back to Computer Programming with Python</a></p><div class="prose"><h1>Unit 1: Introduction to Python</h1>
+<p><strong>Course:</strong> Computer Programming with Python (CTBL-PCC-303)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 09 Hours (30.0% of total)</p>
+<hr>
+<h2>1. Introduction to Python</h2>
+<h3>1.1 What is Python?</h3>
+<p><strong>Python</strong> is a high-level, interpreted, dynamically-typed, general-purpose programming language created by <strong>Guido van Rossum</strong> and first released in <strong>1991</strong>. It is designed with emphasis on code readability and simplicity, using significant whitespace and English-like keywords.</p>
+<h3>1.2 Features of Python</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Interpreted</strong></td>
+<td>Code is executed line by line; no separate compilation step</td>
+</tr>
+<tr>
+<td><strong>Dynamically Typed</strong></td>
+<td>Variable types are determined at runtime, not at declaration</td>
+</tr>
+<tr>
+<td><strong>High-Level</strong></td>
+<td>Abstracts away low-level details (memory management, hardware)</td>
+</tr>
+<tr>
+<td><strong>Open Source</strong></td>
+<td>Free to use, modify, and distribute</td>
+</tr>
+<tr>
+<td><strong>Extensible</strong></td>
+<td>Can integrate with C/C++ for performance-critical code</td>
+</tr>
+<tr>
+<td><strong>Cross-Platform</strong></td>
+<td>Runs on Windows, macOS, Linux, and other platforms</td>
+</tr>
+<tr>
+<td><strong>Large Standard Library</strong></td>
+<td>Rich set of built-in modules and third-party packages</td>
+</tr>
+<tr>
+<td><strong>GUI Programming Support</strong></td>
+<td>Supports desktop GUI development (Tkinter, PyQt, etc.)</td>
+</tr>
+<tr>
+<td><strong>Database Integration</strong></td>
+<td>Easily connects to databases (sqlite3, MySQL, PostgreSQL)</td>
+</tr>
+<tr>
+<td><strong>Web Development</strong></td>
+<td>Frameworks like Django, Flask for web applications</td>
+</tr>
+<tr>
+<td><strong>Scalable</strong></td>
+<td>Can be used for small scripts to large enterprise applications</td>
+</tr>
+<tr>
+<td><strong>Embedded</strong></td>
+<td>Can be embedded in systems controlled by other languages</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 Python vs Other Languages</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Python</th>
+<th>C</th>
+<th>Java</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Type System</strong></td>
+<td>Dynamic</td>
+<td>Static</td>
+<td>Static</td>
+</tr>
+<tr>
+<td><strong>Compilation</strong></td>
+<td>Interpreted</td>
+<td>Compiled</td>
+<td>Compiled to bytecode</td>
+</tr>
+<tr>
+<td><strong>Memory Management</strong></td>
+<td>Automatic (GC)</td>
+<td>Manual</td>
+<td>Automatic (GC)</td>
+</tr>
+<tr>
+<td><strong>Execution Speed</strong></td>
+<td>Slow</td>
+<td>Fast</td>
+<td>Fast</td>
+</tr>
+<tr>
+<td><strong>Learning Curve</strong></td>
+<td>Easy</td>
+<td>Steep</td>
+<td>Moderate</td>
+</tr>
+<tr>
+<td><strong>Code Readability</strong></td>
+<td>High</td>
+<td>Moderate</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Use Cases</strong></td>
+<td>Scripting, AI, Web</td>
+<td>System programming</td>
+<td>Enterprise apps</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Python Execution Modes</h2>
+<h3>2.1 Script Mode</h3>
+<p>Code is written in a <code>.py</code> file and executed using the Python interpreter.</p>
+<pre><code class="language-bash"># Creating a file
+$ nano hello.py
+
+# Running the script
+$ python3 hello.py
+</code></pre>
+<p><strong>Example (hello.py):</strong></p>
+<pre><code class="language-python">print(&quot;Hello, World!&quot;)
+name = input(&quot;Enter your name: &quot;)
+print(f&quot;Welcome, {name}!&quot;)
+</code></pre>
+<p><strong>Execution:</strong></p>
+<pre><code class="language-bash">$ python3 hello.py
+Hello, World!
+Enter your name: Alice
+Welcome, Alice!
+</code></pre>
+<h3>2.2 Shell / Interactive Mode (REPL)</h3>
+<p>Code is entered line by line at the Python prompt. Useful for testing small snippets.</p>
+<pre><code class="language-python">$ python3
+&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; name = &quot;Alice&quot;
+&gt;&gt;&gt; print(f&quot;Hello, {name}!&quot;)
+Hello, Alice!
+&gt;&gt;&gt; type(name)
+&lt;class 'str'&gt;
+&gt;&gt;&gt; exit()
+</code></pre>
+<p><strong>REPL stands for:</strong> Read-Eval-Print Loop</p>
+<hr>
+<h2>3. Memory Management</h2>
+<h3>3.1 Python Memory Model</h3>
+<p>Python manages memory through:
+1. <strong>Heap Memory</strong> — All Python objects are stored in heap memory
+2. <strong>Private Heap Space</strong> — Managed by the Python Memory Manager
+3. <strong>Reference Counting</strong> — Primary mechanism for garbage collection
+4. <strong>Garbage Collector (GC)</strong> — Cycles collector for circular references</p>
+<p><strong>Memory Layout:</strong></p>
+<pre><code>┌─────────────────────────────┐
+│       Python Runtime         │
+│  ┌────────────────────────┐  │
+│  │   Memory Manager       │  │
+│  │   ┌──────────────────┐ │  │
+│  │   │  Private Heap    │ │  │
+│  │   │  ┌──────────────┐│ │  │
+│  │   │  │ Variables     ││ │  │
+│  │   │  │ Objects       ││ │  │
+│  │   │  │ References    ││ │  │
+│  │   │  └──────────────┘│ │  │
+│  │   └──────────────────┘ │  │
+│  └────────────────────────┘  │
+│  ┌────────────────────────┐  │
+│  │  Garbage Collector     │  │
+│  │  (cyclic GC)           │  │
+│  └────────────────────────┘  │
+└─────────────────────────────┘
+</code></pre>
+<h3>3.2 Garbage Collection in Python</h3>
+<p><strong>Reference Counting:</strong>
+- Each object maintains a count of references pointing to it
+- When the count reaches zero, the object is deallocated
+- Fast and deterministic</p>
+<pre><code class="language-python">a = [1, 2, 3]  # Reference count of the list = 1
+b = a          # Reference count = 2
+c = a          # Reference count = 3
+
+b = None       # Reference count = 2
+c = None       # Reference count = 1
+a = None       # Reference count = 0 → Object is freed!
+</code></pre>
+<p><strong>Cyclic Garbage Collector:</strong>
+- Reference counting <strong>cannot</strong> detect circular references
+- The GC periodically detects and frees cycles</p>
+<pre><code class="language-python">import gc
+gc.collect()  # Manually trigger garbage collection
+</code></pre>
+<h3>3.3 Key Memory Management Concepts</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reference Counting</strong></td>
+<td>Each object has a counter; freed when count = 0</td>
+</tr>
+<tr>
+<td><strong>Garbage Collection</strong></td>
+<td>Cycles collector handles circular references</td>
+</tr>
+<tr>
+<td><strong>Memory Pools</strong></td>
+<td>Small objects use fixed-size allocators</td>
+</tr>
+<tr>
+<td><strong>Memory Fragmentation</strong></td>
+<td>Managed by Python's memory allocator</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Built-in Data Types</h2>
+<h3>4.1 Numbers</h3>
+<p>Python supports four numeric types:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>int</strong></td>
+<td>Integers (whole numbers)</td>
+<td>10, -5, 0, 999999</td>
+</tr>
+<tr>
+<td><strong>float</strong></td>
+<td>Floating-point numbers</td>
+<td>3.14, -0.5, 2.0</td>
+</tr>
+<tr>
+<td><strong>complex</strong></td>
+<td>Complex numbers</td>
+<td>3 + 4j, 1.5j</td>
+</tr>
+<tr>
+<td><strong>bool</strong></td>
+<td>Boolean (subclass of int)</td>
+<td>True, False</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># Integer
+a = 10
+print(type(a))  # &lt;class 'int'&gt;
+
+# Float
+b = 3.14
+print(type(b))  # &lt;class 'float'&gt;
+
+# Complex
+c = 3 + 4j
+print(type(c))  # &lt;class 'complex'&gt;
+print(c.real)   # 3.0
+print(c.imag)   # 4.0
+
+# Boolean
+d = True
+e = False
+print(type(d))  # &lt;class 'bool'&gt;
+print(True + 1)  # 2 (bool is subclass of int)
+</code></pre>
+<h3>4.2 Strings</h3>
+<p>Strings are sequences of characters enclosed in single, double, or triple quotes. They are <strong>immutable</strong> (cannot be changed after creation).</p>
+<pre><code class="language-python"># String creation
+s1 = 'Hello'
+s2 = &quot;Hello&quot;
+s3 = '''Hello
+World'''  # Multi-line string
+
+# String indexing and slicing
+name = &quot;Python&quot;
+print(name[0])      # P
+print(name[-1])     # n (negative index)
+print(name[1:4])    # yth
+print(name[:4])     # Pyth
+print(name[2:])     # thon
+print(name[::2])    # Pto (step)
+print(name[::-1])   # nohtyP (reverse)
+
+# String methods
+text = &quot;  Hello, World!  &quot;
+print(text.strip())       # &quot;Hello, World!&quot;
+print(text.lower())       # &quot;  hello, world!  &quot;
+print(text.upper())       # &quot;  HELLO, WORLD!  &quot;
+print(text.replace(&quot;World&quot;, &quot;Python&quot;))  # &quot;  Hello, Python!  &quot;
+print(text.split(&quot;,&quot;))    # ['  Hello', ' World!  ']
+print(&quot;Hello&quot;.find(&quot;ll&quot;)) # 2
+print(&quot;Hello&quot;.count(&quot;l&quot;)) # 2
+print(&quot;Hello123&quot;.isalnum())  # True
+print(&quot;Hello&quot;.isalpha())   # True
+print(&quot;123&quot;.isdigit())     # True
+print(&quot;hello&quot;.startswith(&quot;he&quot;))  # True
+print(&quot;hello&quot;.endswith(&quot;lo&quot;))    # True
+</code></pre>
+<h3>4.3 Lists</h3>
+<p>Lists are <strong>mutable</strong>, ordered sequences that can hold elements of different types.</p>
+<pre><code class="language-python"># Creating lists
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+numbers = [1, 2, 3, 4, 5]
+mixed = [1, &quot;hello&quot;, 3.14, True]
+empty = []
+nested = [1, [2, 3], [4, [5, 6]]]
+
+# Accessing elements
+print(fruits[0])    # apple
+print(fruits[-1])   # cherry
+print(fruits[1:3])  # ['banana', 'cherry']
+
+# Modifying lists
+fruits.append(&quot;date&quot;)       # Add at end
+fruits.insert(1, &quot;apricot&quot;) # Insert at index
+fruits.extend([&quot;fig&quot;, &quot;grape&quot;])  # Add multiple
+fruits.remove(&quot;banana&quot;)     # Remove by value
+fruits.pop()                # Remove last element
+fruits.pop(1)               # Remove at index
+
+# List operations
+print(len(fruits))          # Length
+print(min([3, 1, 4, 2]))    # Minimum
+print(max([3, 1, 4, 2]))    # Maximum
+print(sum([1, 2, 3, 4]))    # Sum
+
+# List slicing
+nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+print(nums[2:5])     # [2, 3, 4]
+print(nums[::-1])    # [9, 8, 7, ...] (reverse)
+
+# List comprehension
+squares = [x**2 for x in range(10)]      # [0, 1, 4, 9, ...]
+evens = [x for x in range(10) if x % 2 == 0]  # [0, 2, 4, ...]
+
+# Sorting
+nums.sort()          # In-place sort
+nums.reverse()       # In-place reverse
+sorted_nums = sorted(nums)  # Returns new list
+</code></pre>
+<h3>4.4 Tuples</h3>
+<p>Tuples are <strong>immutable</strong>, ordered sequences. Once created, their elements cannot be changed.</p>
+<pre><code class="language-python"># Creating tuples
+empty = ()
+singleton = (5,)  # Note the comma
+colors = (&quot;red&quot;, &quot;green&quot;, &quot;blue&quot;)
+mixed = (1, &quot;hello&quot;, 3.14)
+
+# Accessing elements
+print(colors[0])       # red
+print(colors[-1])      # blue
+print(colors[1:3])     # ('green', 'blue')
+
+# Tuple operations
+print(len(colors))     # 3
+print(colors.index(&quot;green&quot;))  # 1
+print(colors.count(&quot;red&quot;))    # 1
+
+# Tuple unpacking
+a, b, c = colors
+print(a, b, c)  # red green blue
+
+# Tuple as dictionary key (since immutable)
+point = (10, 20)
+coord = {point: &quot;origin&quot;}
+
+# Tuple vs List
+# Use tuple when:
+# - Data should not change (constant values)
+# - Using as dictionary keys
+# - Faster than lists (no mutability overhead)
+</code></pre>
+<h3>4.5 Sets</h3>
+<p>Sets are <strong>unordered</strong>, <strong>unique</strong> collections. They do not allow duplicate elements.</p>
+<pre><code class="language-python"># Creating sets
+s1 = {1, 2, 3, 4, 5}
+s2 = set([1, 2, 3, 3, 4])  # Duplicates removed: {1, 2, 3, 4}
+
+# Set operations
+a = {1, 2, 3, 4, 5}
+b = {4, 5, 6, 7, 8}
+
+print(a | b)   # Union: {1, 2, 3, 4, 5, 6, 7, 8}
+print(a &amp; b)   # Intersection: {4, 5}
+print(a - b)   # Difference: {1, 2, 3}
+print(a ^ b)   # Symmetric difference: {1, 2, 3, 6, 7, 8}
+
+# Set methods
+a.add(6)          # Add element
+a.remove(1)       # Remove element (raises error if not found)
+a.discard(1)      # Remove element (no error if not found)
+a.pop()           # Remove and return arbitrary element
+a.union(b)        # Union of two sets
+a.intersection(b) # Intersection of two sets
+a.issubset(b)     # Check if a is subset of b
+a.issuperset(b)   # Check if a is superset of b
+
+# Set comprehension
+squares = {x**2 for x in range(5)}  # {0, 1, 4, 9, 16}
+</code></pre>
+<h3>4.6 Dictionaries</h3>
+<p>Dictionaries are <strong>key-value</strong> pairs. Keys must be unique and immutable (strings, numbers, tuples). Values can be of any type.</p>
+<pre><code class="language-python"># Creating dictionaries
+student = {
+    &quot;name&quot;: &quot;Alice&quot;,
+    &quot;age&quot;: 20,
+    &quot;grade&quot;: &quot;A&quot;
+}
+empty = {}
+fromkeys_dict = dict.fromkeys([&quot;a&quot;, &quot;b&quot;, &quot;c&quot;], 0)  # {'a': 0, 'b': 0, 'c': 0}
+
+# Accessing elements
+print(student[&quot;name&quot;])      # Alice
+print(student.get(&quot;age&quot;))   # 20
+print(student.get(&quot;phone&quot;, &quot;N/A&quot;))  # N/A (default value)
+
+# Modifying dictionaries
+student[&quot;phone&quot;] = &quot;12345&quot;  # Add new key-value
+student[&quot;age&quot;] = 21         # Update existing
+student[&quot;city&quot;] = &quot;Mumbai&quot;  # Add new key
+
+# Dictionary methods
+print(student.keys())     # dict_keys(['name', 'age', 'grade', 'phone', 'city'])
+print(student.values())   # dict_values(['Alice', 21, 'A', '12345', 'Mumbai'])
+print(student.items())    # dict_items([('name', 'Alice'), ...])
+student.pop(&quot;phone&quot;)      # Remove and return value for key
+student.popitem()         # Remove and return last key-value pair
+student.update({&quot;grade&quot;: &quot;B&quot;})  # Update multiple keys
+
+# Dictionary comprehension
+squares = {x: x**2 for x in range(6)}  # {0: 0, 1: 1, 2: 4, ...}
+# Swapping keys and values
+inv = {v: k for k, v in student.items()}
+
+# Sorted dictionary (Python 3.7+ maintains insertion order)
+sorted_dict = dict(sorted(student.items()))
+</code></pre>
+<h3>4.7 Type Conversion</h3>
+<table>
+<thead>
+<tr>
+<th>Conversion</th>
+<th>Function</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>int</td>
+<td><code>int()</code></td>
+<td><code>int("5") → 5</code>, <code>int(3.9) → 3</code></td>
+</tr>
+<tr>
+<td>float</td>
+<td><code>float()</code></td>
+<td><code>float("3.14") → 3.14</code></td>
+</tr>
+<tr>
+<td>str</td>
+<td><code>str()</code></td>
+<td><code>str(42) → "42"</code></td>
+</tr>
+<tr>
+<td>list</td>
+<td><code>list()</code></td>
+<td><code>list("abc") → ['a', 'b', 'c']</code></td>
+</tr>
+<tr>
+<td>tuple</td>
+<td><code>tuple()</code></td>
+<td><code>tuple([1, 2, 3]) → (1, 2, 3)</code></td>
+</tr>
+<tr>
+<td>set</td>
+<td><code>set()</code></td>
+<td><code>set([1, 1, 2, 2]) → {1, 2}</code></td>
+</tr>
+<tr>
+<td>dict</td>
+<td><code>dict()</code></td>
+<td><code>dict([('a', 1), ('b', 2)])</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. Operators</h2>
+<h3>5.1 Arithmetic Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>Addition</td>
+<td>5 + 3</td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Subtraction</td>
+<td>10 - 4</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Multiplication</td>
+<td>3 * 4</td>
+<td>12</td>
+</tr>
+<tr>
+<td><code>/</code></td>
+<td>True division</td>
+<td>10 / 3</td>
+<td>3.333...</td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Floor division</td>
+<td>10 // 3</td>
+<td>3</td>
+</tr>
+<tr>
+<td><code>%</code></td>
+<td>Modulus</td>
+<td>10 % 3</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>**</code></td>
+<td>Exponentiation</td>
+<td>2 ** 3</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Relational (Comparison) Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>Equal to</td>
+<td>5 == 5</td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>Not equal to</td>
+<td>5 != 3</td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Greater than</td>
+<td>5 &gt; 3</td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Less than</td>
+<td>5 &lt; 3</td>
+<td>False</td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Greater than or equal</td>
+<td>5 &gt;= 5</td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Less than or equal</td>
+<td>5 &lt;= 3</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Logical Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and</code></td>
+<td>Logical AND</td>
+<td><code>True and False</code></td>
+<td>False</td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>Logical OR</td>
+<td><code>True or False</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>Logical NOT</td>
+<td><code>not True</code></td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<h3>5.4 Bitwise Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&amp;</code></td>
+<td>AND</td>
+<td>5 &amp; 3</td>
+<td>1</td>
+</tr>
+<tr>
+<td><code>\|</code></td>
+<td>OR</td>
+<td>5 | 3</td>
+<td>7</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>XOR</td>
+<td>5 ^ 3</td>
+<td>6</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>NOT</td>
+<td>~5</td>
+<td>-6</td>
+</tr>
+<tr>
+<td><code>&lt;&lt;</code></td>
+<td>Left shift</td>
+<td>5 &lt;&lt; 1</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>&gt;&gt;</code></td>
+<td>Right shift</td>
+<td>5 &gt;&gt; 1</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 Assignment Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Example</th>
+<th>Equivalent To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>=</code></td>
+<td><code>a = 5</code></td>
+<td><code>a = 5</code></td>
+</tr>
+<tr>
+<td><code>+=</code></td>
+<td><code>a += 3</code></td>
+<td><code>a = a + 3</code></td>
+</tr>
+<tr>
+<td><code>-=</code></td>
+<td><code>a -= 3</code></td>
+<td><code>a = a - 3</code></td>
+</tr>
+<tr>
+<td><code>*=</code></td>
+<td><code>a *= 3</code></td>
+<td><code>a = a * 3</code></td>
+</tr>
+<tr>
+<td><code>/=</code></td>
+<td><code>a /= 3</code></td>
+<td><code>a = a / 3</code></td>
+</tr>
+<tr>
+<td><code>//=</code></td>
+<td><code>a //= 3</code></td>
+<td><code>a = a // 3</code></td>
+</tr>
+<tr>
+<td><code>%=</code></td>
+<td><code>a %= 3</code></td>
+<td><code>a = a % 3</code></td>
+</tr>
+<tr>
+<td><code>**=</code></td>
+<td><code>a **= 3</code></td>
+<td><code>a = a ** 3</code></td>
+</tr>
+</tbody>
+</table>
+<h3>5.6 Membership Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td>Check if element is in sequence</td>
+<td><code>3 in [1, 2, 3]</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>not in</code></td>
+<td>Check if element is not in sequence</td>
+<td><code>4 not in [1, 2, 3]</code></td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<h3>5.7 Identity Operators</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>is</code></td>
+<td>Check if two variables point to the same object</td>
+<td><code>a = [1,2]; b = a; a is b</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>is not</code></td>
+<td>Check if two variables do not point to the same object</td>
+<td><code>a = [1,2]; b = [1,2]; a is not b</code></td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<h3>5.8 Ternary Operator</h3>
+<pre><code class="language-python"># Syntax: value_if_true if condition else value_if_false
+age = 20
+status = &quot;Adult&quot; if age &gt;= 18 else &quot;Minor&quot;  # &quot;Adult&quot;
+
+# Nested ternary
+grade = 85
+result = &quot;Excellent&quot; if grade &gt; 90 else &quot;Good&quot; if grade &gt; 70 else &quot;Poor&quot;  # &quot;Good&quot;
+</code></pre>
+<hr>
+<h2>6. Input and Output Statements</h2>
+<h3>6.1 Input</h3>
+<pre><code class="language-python"># Taking string input
+name = input(&quot;Enter your name: &quot;)
+
+# Taking integer input (must convert)
+age = int(input(&quot;Enter your age: &quot;))
+
+# Taking float input (must convert)
+height = float(input(&quot;Enter your height: &quot;))
+
+# Multiple inputs on one line
+a, b = input(&quot;Enter two numbers: &quot;).split()
+
+# Using eval for multiple values
+a, b, c = eval(input(&quot;Enter three numbers: &quot;))  # e.g., 10, 20, 30
+</code></pre>
+<h3>6.2 Output</h3>
+<pre><code class="language-python"># Basic print
+print(&quot;Hello, World!&quot;)
+
+# Printing multiple values
+print(&quot;Name:&quot;, name, &quot;Age:&quot;, age)  # Space-separated
+
+# Formatted output
+name = &quot;Alice&quot;
+age = 25
+print(f&quot;Name: {name}, Age: {age}&quot;)        # f-string (Python 3.6+)
+print(&quot;Name: {}, Age: {}&quot;.format(name, age))  # format() method
+print(&quot;Name: %s, Age: %d&quot; % (name, age))     # % formatting (legacy)
+
+# Print formatting options
+print(f&quot;Pi = {3.14159:.2f}&quot;)  # Pi = 3.14
+print(f&quot;Number: {42:05d}&quot;)     # Number: 00042
+print(f&quot;Percentage: {75:.1%}&quot;) # Percentage: 75.0%
+</code></pre>
+<hr>
+<h2>7. Control Structures</h2>
+<h3>7.1 Conditional Statements</h3>
+<p><strong>if Statement:</strong></p>
+<pre><code class="language-python">num = 10
+if num &gt; 0:
+    print(&quot;Positive number&quot;)
+</code></pre>
+<p><strong>if-else Statement:</strong></p>
+<pre><code class="language-python">num = 10
+if num % 2 == 0:
+    print(&quot;Even&quot;)
+else:
+    print(&quot;Odd&quot;)
+</code></pre>
+<p><strong>if-elif-else Statement:</strong></p>
+<pre><code class="language-python">grade = 85
+if grade &gt;= 90:
+    print(&quot;A Grade&quot;)
+elif grade &gt;= 75:
+    print(&quot;B Grade&quot;)
+elif grade &gt;= 60:
+    print(&quot;C Grade&quot;)
+else:
+    print(&quot;F Grade&quot;)
+</code></pre>
+<p><strong>Nested if-else:</strong></p>
+<pre><code class="language-python">num = 10
+if num &gt; 0:
+    if num % 2 == 0:
+        print(&quot;Positive and Even&quot;)
+    else:
+        print(&quot;Positive and Odd&quot;)
+else:
+    print(&quot;Negative&quot;)
+</code></pre>
+<h3>7.2 Looping Statements</h3>
+<p><strong>for Loop:</strong></p>
+<pre><code class="language-python"># Basic for loop
+for i in range(5):      # 0, 1, 2, 3, 4
+    print(i)
+
+# For loop with range(start, stop, step)
+for i in range(1, 10, 2):  # 1, 3, 5, 7, 9
+    print(i)
+
+# Iterating over a list
+fruits = [&quot;apple&quot;, &quot;banana&quot;, &quot;cherry&quot;]
+for fruit in fruits:
+    print(fruit)
+
+# Iterating over a string
+for char in &quot;Python&quot;:
+    print(char, end=&quot; &quot;)  # P y t h o n
+
+# Enumerate (index + value)
+for i, fruit in enumerate(fruits):
+    print(f&quot;{i}: {fruit}&quot;)
+
+# zip (parallel iteration)
+names = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;]
+ages = [25, 30, 35]
+for name, age in zip(names, ages):
+    print(f&quot;{name} is {age} years old&quot;)
+</code></pre>
+<p><strong>while Loop:</strong></p>
+<pre><code class="language-python"># Basic while loop
+count = 0
+while count &lt; 5:
+    print(count)
+    count += 1
+
+# While loop with condition
+num = 1
+while num &lt;= 10:
+    if num % 2 == 0:
+        print(f&quot;{num} is even&quot;)
+    num += 1
+</code></pre>
+<h3>7.3 Control Statements</h3>
+<p><strong>break:</strong> Terminates the loop immediately.</p>
+<pre><code class="language-python">for i in range(10):
+    if i == 5:
+        break
+    print(i)  # 0, 1, 2, 3, 4
+</code></pre>
+<p><strong>continue:</strong> Skips the current iteration.</p>
+<pre><code class="language-python">for i in range(5):
+    if i == 2:
+        continue
+    print(i)  # 0, 1, 3, 4
+</code></pre>
+<p><strong>pass:</strong> A null statement; does nothing. Used as a placeholder.</p>
+<pre><code class="language-python">for i in range(5):
+    if i == 3:
+        pass  # To be implemented later
+    print(i)
+</code></pre>
+<h3>7.4 Command-line Arguments</h3>
+<pre><code class="language-python"># Using sys.argv
+import sys
+print(&quot;Program name:&quot;, sys.argv[0])
+print(&quot;Arguments:&quot;, sys.argv[1:])
+
+# Run: python script.py arg1 arg2 arg3
+# Output:
+# Program name: script.py
+# Arguments: ['arg1', 'arg2', 'arg3']
+</code></pre>
+<pre><code class="language-python"># Using argparse (better for complex CLI programs)
+import argparse
+
+parser = argparse.ArgumentParser(description=&quot;A sample CLI program&quot;)
+parser.add_argument(&quot;name&quot;, help=&quot;Your name&quot;)
+parser.add_argument(&quot;--age&quot;, type=int, default=0, help=&quot;Your age&quot;)
+parser.add_argument(&quot;--output&quot;, &quot;-o&quot;, help=&quot;Output file&quot;)
+
+args = parser.parse_args()
+print(f&quot;Hello, {args.name}!&quot;)
+print(f&quot;Age: {args.age}&quot;)
+</code></pre>
+<hr>
+<h2>8. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write a Python program to check if a number is prime.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">def is_prime(n):
+    &quot;&quot;&quot;Check if a number is prime.&quot;&quot;&quot;
+    if n &lt; 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+# Test
+num = 29
+if is_prime(num):
+    print(f&quot;{num} is prime&quot;)
+else:
+    print(f&quot;{num} is not prime&quot;)
+</code></pre>
+<p><strong>Example 2:</strong> Write a Python program to reverse a string.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Method 1: Slicing
+def reverse_string(s):
+    return s[::-1]
+
+# Method 2: Using loop
+def reverse_string_loop(s):
+    reversed_s = &quot;&quot;
+    for char in s:
+        reversed_s = char + reversed_s
+    return reversed_s
+
+# Method 3: Using built-in
+def reverse_string_builtin(s):
+    return &quot;&quot;.join(reversed(s))
+
+print(reverse_string(&quot;Python&quot;))  # nohtyP
+</code></pre>
+<p><strong>Example 3:</strong> Write a Python program to find the factorial of a number.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Iterative method
+def factorial_iter(n):
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+# Recursive method
+def factorial_recursive(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial_recursive(n - 1)
+
+print(factorial_iter(5))   # 120
+print(factorial_recursive(5))  # 120
+</code></pre>
+<p><strong>Example 4:</strong> Write a Python program to swap two numbers without using a third variable.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">a = 5
+b = 10
+
+# Method 1: Using tuple unpacking
+a, b = b, a
+
+# Method 2: Using arithmetic
+a = a + b  # a = 15, b = 10
+b = a - b  # a = 15, b = 5
+a = a - b  # a = 10, b = 5
+
+print(f&quot;a = {a}, b = {b}&quot;)  # a = 10, b = 5
+</code></pre>
+<p><strong>Example 5:</strong> Explain the difference between <code>in</code> and <code>is</code> operators with examples.</p>
+<p><strong>Solution:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Purpose</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>in</code></td>
+<td>Membership check (value comparison)</td>
+<td><code>"a" in ["a", "b"]</code></td>
+<td>True</td>
+</tr>
+<tr>
+<td><code>is</code></td>
+<td>Identity check (same object in memory)</td>
+<td><code>a = [1,2,3]; b = a; a is b</code></td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># 'in' checks if a value is in a collection
+print(3 in [1, 2, 3, 4])  # True
+
+# 'is' checks if two variables refer to the same object
+a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+print(a == b)  # True (same values)
+print(a is b)  # False (different objects)
+print(a is c)  # True (same object)
+</code></pre>
+<hr>
+<h2>9. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Python features</strong> — Interpreted, dynamic typing, cross-platform
+2. <strong>Built-in data types</strong> — List, dict, set, tuple with operations
+3. <strong>String operations</strong> — Slicing, methods, immutability
+4. <strong>Operators</strong> — All types, especially membership and identity
+5. <strong>Control structures</strong> — if-elif-else, for, while, break, continue, pass
+6. <strong>Memory management</strong> — Reference counting, garbage collection</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define Python; What is a dynamic type?; What is reference counting?
+- <strong>5 marks:</strong> Explain all Python data types; Differentiate between list and tuple; Explain operators in Python
+- <strong>10 marks:</strong> Explain Python features with examples; Explain control structures with examples; Describe memory management in Python</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing <code>in</code> (membership) with <code>is</code> (identity)
+- ❌ Forgetting that strings are immutable
+- ❌ Forgetting that list slicing <code>[start:stop:step]</code> excludes the stop index
+- ❌ Not distinguishing between mutable and immutable types
+- ❌ Forgetting that <code>break</code> exits the loop and <code>continue</code> skips to the next iteration</p>
+<hr>
+<h2>10. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I list all Python features?</li>
+<li>[ ] Can I explain Python execution modes (script vs interactive)?</li>
+<li>[ ] Can I explain memory management and garbage collection?</li>
+<li>[ ] Can I differentiate between list, tuple, set, and dictionary?</li>
+<li>[ ] Can I perform all common string operations?</li>
+<li>[ ] Can I write list comprehensions and dictionary comprehensions?</li>
+<li>[ ] Can I perform all arithmetic, relational, logical, bitwise, membership, and identity operations?</li>
+<li>[ ] Can I explain the ternary operator?</li>
+<li>[ ] Can I write if-elif-else programs?</li>
+<li>[ ] Can I write for and while loops with break, continue, and pass?</li>
+<li>[ ] Can I use command-line arguments?</li>
+<li>[ ] Can I format output using f-strings, format(), and %?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

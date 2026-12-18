@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: Differential Equations, Engineering Mathematics</title>
+<meta name="description" content="Differential Equations notes for Engineering Mathematics">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../engineering-mathematics.html">Back to Engineering Mathematics</a></p><div class="prose"><h1>Unit 1 — Ordinary Differential Equations &amp; Their Applications</h1>
+<p><strong>Course:</strong> Engineering Mathematics (BSC-301)<br>
+<strong>Unit:</strong> I — Differential Equations &amp; Their Applications<br>
+<strong>Contact Hours:</strong> 9 Hours<br>
+<strong>Reference:</strong> B.S. Grewal, <em>Higher Engineering Mathematics</em></p>
+<hr>
+<h2>1.1 Introduction to Differential Equations</h2>
+<h3>1.1.1 Basic Definitions</h3>
+<p><strong>Definition 1.1 (Dependent and Independent Variables)</strong><br>
+In a relation involving quantities, the variable whose value is freely chosen is called the <strong>independent variable</strong>, and the variable whose value depends on the independent variable is called the <strong>dependent variable</strong>.</p>
+<p>For example, in the relation <span class="math-inline" data-math="y = 3x^2 + 5"></span>, <span class="math-inline" data-math="x"></span> is the independent variable and <span class="math-inline" data-math="y"></span> is the dependent variable.</p>
+<hr>
+<p><strong>Definition 1.2 (Derivative)</strong><br>
+The rate of change of a dependent variable with respect to an independent variable is called the <strong>derivative</strong>.</p>
+<p>If <span class="math-inline" data-math="y = f(x)"></span>, then:
+<span class="math-block" data-math="\frac{dy}{dx} = f&#x27;(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h}"></span></p>
+<p>For higher-order derivatives:
+<span class="math-block" data-math="\frac{d^2y}{dx^2} = \frac{d}{dx}\left(\frac{dy}{dx}\right), \quad \frac{d^3y}{dx^3} = \frac{d}{dx}\left(\frac{d^2y}{dx^2}\right), \quad \ldots, \quad \frac{d^ny}{dx^n} = \frac{d}{dx}\left(\frac{d^{n-1}y}{dx^{n-1}}\right)"></span></p>
+<hr>
+<p><strong>Definition 1.3 (Differential Equation)</strong><br>
+A <strong>differential equation</strong> (D.E.) is an equation that involves an independent variable, a dependent variable, and derivatives of the dependent variable with respect to the independent variable.</p>
+<p><strong>General form:</strong>
+<span class="math-block" data-math="F\left(x,\; y,\; \frac{dy}{dx},\; \frac{d^2y}{dx^2},\; \ldots,\; \frac{d^ny}{dx^n}\right) = 0"></span></p>
+<hr>
+<p><strong>Definition 1.4 (Ordinary Differential Equation — ODE)</strong><br>
+A differential equation involving derivatives with respect to <strong>only one</strong> independent variable is called an <strong>ordinary differential equation</strong> (ODE).</p>
+<p><strong>Examples:</strong>
+- <span class="math-inline" data-math="\displaystyle \frac{dy}{dx} + 2y = \sin x"></span> — ODE
+- <span class="math-inline" data-math="\displaystyle \frac{d^2y}{dx^2} + 3\frac{dy}{dx} + 2y = e^x"></span> — ODE
+- <span class="math-inline" data-math="\displaystyle \frac{dy}{dx} = \frac{x^2 + y^2}{xy}"></span> — ODE</p>
+<p><strong>Note:</strong> An equation involving partial derivatives (derivatives with respect to more than one independent variable) is called a <strong>partial differential equation</strong> (PDE). We will study PDEs in Unit 5.</p>
+<hr>
+<p><strong>Definition 1.5 (Order of a Differential Equation)</strong><br>
+The <strong>order</strong> of a differential equation is the order of the highest derivative occurring in it.</p>
+<table>
+<thead>
+<tr>
+<th>Differential Equation</th>
+<th>Order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} + y = x^2"></span></td>
+<td>1</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + \dfrac{dy}{dx} + y = 0"></span></td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\dfrac{d^3y}{dx^3} + 2\dfrac{d^2y}{dx^2} = \sin x"></span></td>
+<td>3</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\dfrac{d^ny}{dx^n} + a_{n-1}\dfrac{d^{n-1}y}{dx^{n-1}} + \ldots + a_0y = 0"></span></td>
+<td><span class="math-inline" data-math="n"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Definition 1.6 (Degree of a Differential Equation)</strong><br>
+The <strong>degree</strong> of a differential equation is the power (exponent) of the highest order derivative, when the equation has been made rational and free from fractions and radicals as far as derivatives are concerned.</p>
+<p><strong>Important:</strong> The differential equation must be a polynomial equation in its derivatives for the degree to be defined.</p>
+<table>
+<thead>
+<tr>
+<th>Differential Equation</th>
+<th>Order</th>
+<th>Degree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + \left(\dfrac{dy}{dx}\right)^3 = x"></span></td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\left(\dfrac{d^2y}{dx^2}\right)^2 + \dfrac{dy}{dx} = 0"></span></td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\sin\left(\dfrac{d^2y}{dx^2}\right) + \dfrac{dy}{dx} = 0"></span></td>
+<td>2</td>
+<td>Not defined</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\sqrt{1+\dfrac{dy}{dx}} = \dfrac{d^2y}{dx^2}"></span> → On squaring: <span class="math-inline" data-math="\left(\dfrac{d^2y}{dx^2}\right)^2 = 1 + \dfrac{dy}{dx}"></span></td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Definition 1.7 (Solution of a Differential Equation)</strong><br>
+A <strong>solution</strong> (or integral) of a differential equation is a relation between the variables involved, which satisfies the differential equation when it is substituted in the equation along with its derivatives.</p>
+<p>The solution is said to be:
+- <strong>General solution</strong> — Contains as many arbitrary constants as the order of the D.E.
+- <strong>Particular solution</strong> — Obtained by giving specific values to the arbitrary constants in the general solution.
+- <strong>Singular solution</strong> — A solution that cannot be obtained from the general solution by any choice of the arbitrary constants.</p>
+<p><strong>Example:</strong> Consider the ODE <span class="math-inline" data-math="\dfrac{dy}{dx} = 2x"></span></p>
+<p>General solution: <span class="math-inline" data-math="\quad y = x^2 + C"></span> (one arbitrary constant, order = 1)</p>
+<p>Particular solution (when <span class="math-inline" data-math="C = 3"></span>): <span class="math-inline" data-math="\quad y = x^2 + 3"></span></p>
+<hr>
+<h3>1.1.2 Formation of Differential Equations</h3>
+<p><strong>Definition 1.8 (Formation of a Differential Equation)</strong><br>
+A differential equation can be formed from a given relation by eliminating the arbitrary constants (or arbitrary functions) by successive differentiation.</p>
+<p><strong>Rule (Method):</strong>
+1. Write the given relation involving <span class="math-inline" data-math="x"></span>, <span class="math-inline" data-math="y"></span>, and arbitrary constants.
+2. Differentiate it successively with respect to the independent variable.
+3. Eliminate the arbitrary constants using the original equation and the differentiated equations.
+4. The resulting equation free from arbitrary constants is the required differential equation.</p>
+<p><strong>Note:</strong> If there are <span class="math-inline" data-math="n"></span> arbitrary constants, differentiate <span class="math-inline" data-math="n"></span> times to obtain <span class="math-inline" data-math="n"></span> equations, which are used to eliminate the <span class="math-inline" data-math="n"></span> constants.</p>
+<hr>
+<h4><strong>Example 1.1:</strong> Form the differential equation of all straight lines passing through the origin.</h4>
+<p><strong>Solution:</strong></p>
+<p>Equation of a straight line passing through the origin:
+<span class="math-block" data-math="y = mx \qquad \ldots \text{(1)}"></span>
+where <span class="math-inline" data-math="m"></span> is an arbitrary constant.</p>
+<p>Differentiating (1) with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="\frac{dy}{dx} = m \qquad \ldots \text{(2)}"></span></p>
+<p>Substituting the value of <span class="math-inline" data-math="m"></span> from (2) into (1):
+<span class="math-block" data-math="y = x \cdot \frac{dy}{dx}"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{\frac{dy}{dx} - \frac{y}{x} = 0} \quad \text{or} \quad \boxed{x\frac{dy}{dx} - y = 0}"></span></p>
+<p>This is the required differential equation of order 1 and degree 1.</p>
+<hr>
+<h4><strong>Example 1.2:</strong> Form the differential equation of the family of circles having centre at the origin and radius <span class="math-inline" data-math="r"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Equation of the circle:
+<span class="math-block" data-math="x^2 + y^2 = r^2 \qquad \ldots \text{(1)}"></span></p>
+<p>where <span class="math-inline" data-math="r"></span> is an arbitrary constant.</p>
+<p>Differentiating (1) with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="2x + 2y \cdot \frac{dy}{dx} = 0"></span></p>
+<p>Dividing by 2:
+<span class="math-block" data-math="\boxed{x + y\frac{dy}{dx} = 0}"></span></p>
+<p>This is the required differential equation of order 1 and degree 1.</p>
+<hr>
+<h4><strong>Example 1.3:</strong> Form the differential equation of the family of curves <span class="math-inline" data-math="y = ae^{2x} + be^{-x}"></span>, where <span class="math-inline" data-math="a"></span> and <span class="math-inline" data-math="b"></span> are arbitrary constants.</h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="y = ae^{2x} + be^{-x} \qquad \ldots \text{(1)}"></span></p>
+<p>Since there are two arbitrary constants (<span class="math-inline" data-math="a"></span> and <span class="math-inline" data-math="b"></span>), we need to differentiate twice.</p>
+<p>Differentiating (1) with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="\frac{dy}{dx} = 2ae^{2x} - be^{-x} \qquad \ldots \text{(2)}"></span></p>
+<p>Differentiating (2) with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="\frac{d^2y}{dx^2} = 4ae^{2x} + be^{-x} \qquad \ldots \text{(3)}"></span></p>
+<p>From equation (1): <span class="math-inline" data-math="\quad y = ae^{2x} + be^{-x}"></span><br>
+From equation (3): <span class="math-inline" data-math="\quad \dfrac{d^2y}{dx^2} = 4ae^{2x} + be^{-x}"></span></p>
+<p>Subtracting equation (1) from equation (3):
+<span class="math-block" data-math="\frac{d^2y}{dx^2} - y = 4ae^{2x} + be^{-x} - (ae^{2x} + be^{-x})"></span>
+<span class="math-block" data-math="\frac{d^2y}{dx^2} - y = 3ae^{2x} \qquad \ldots \text{(4)}"></span></p>
+<p>Adding equation (2) and equation (1):
+<span class="math-block" data-math="\frac{dy}{dx} + y = 2ae^{2x} - be^{-x} + ae^{2x} + be^{-x} = 3ae^{2x} \qquad \ldots \text{(5)}"></span></p>
+<p>From (4) and (5):
+<span class="math-block" data-math="\frac{d^2y}{dx^2} - y = \frac{dy}{dx} + y"></span>
+<span class="math-block" data-math="\frac{d^2y}{dx^2} - \frac{dy}{dx} - 2y = 0"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{\frac{d^2y}{dx^2} - \frac{dy}{dx} - 2y = 0}"></span></p>
+<p>This is the required differential equation of order 2 and degree 1.</p>
+<hr>
+<hr>
+<h2>1.2 Variables Separable Method</h2>
+<h3>1.2.1 Definition and Method</h3>
+<p><strong>Definition 1.9 (Variable Separable Form)</strong><br>
+A differential equation of the form:
+<span class="math-block" data-math="\frac{dy}{dx} = f(x,\; y)"></span>
+is said to be in <strong>variable separable form</strong> if <span class="math-inline" data-math="f(x, y)"></span> can be expressed as:
+<span class="math-block" data-math="\frac{dy}{dx} = g(x) \cdot h(y)"></span>
+where <span class="math-inline" data-math="g(x)"></span> is a function of <span class="math-inline" data-math="x"></span> only and <span class="math-inline" data-math="h(y)"></span> is a function of <span class="math-inline" data-math="y"></span> only.</p>
+<hr>
+<p><strong>Method (Step-by-Step Procedure):</strong></p>
+<p><strong>Step 1:</strong> Write the given differential equation in the form <span class="math-inline" data-math="\dfrac{dy}{dx} = g(x) \cdot h(y)"></span>.</p>
+<p><strong>Step 2:</strong> Separate the variables:
+<span class="math-block" data-math="\frac{1}{h(y)} \, dy = g(x) \, dx \qquad (\text{provided } h(y) \neq 0)"></span></p>
+<p><strong>Step 3:</strong> Integrate both sides:
+<span class="math-block" data-math="\int \frac{1}{h(y)} \, dy = \int g(x) \, dx + C"></span></p>
+<p><strong>Step 4:</strong> Evaluate the integrals and simplify to obtain the general solution.</p>
+<hr>
+<h4><strong>Example 1.4:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} = \dfrac{x^2 + 1}{y^2 + 1}"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given differential equation:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{x^2 + 1}{y^2 + 1}"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="(y^2 + 1) \, dy = (x^2 + 1) \, dx"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int (y^2 + 1) \, dy = \int (x^2 + 1) \, dx + C"></span></p>
+<p><span class="math-block" data-math="\frac{y^3}{3} + y = \frac{x^3}{3} + x + C"></span></p>
+<p>Multiplying by 3:
+<span class="math-block" data-math="\boxed{y^3 + 3y = x^3 + 3x + C_1} \quad \text{where } C_1 = 3C"></span></p>
+<hr>
+<h4><strong>Example 1.5:</strong> Solve <span class="math-inline" data-math="(1 + x^2)\, dy = (1 + y^2)\, dx"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(1 + x^2) \, dy = (1 + y^2) \, dx"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="\frac{dy}{1 + y^2} = \frac{dx}{1 + x^2}"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int \frac{dy}{1 + y^2} = \int \frac{dx}{1 + x^2} + C"></span></p>
+<p><span class="math-block" data-math="\boxed{\tan^{-1} y = \tan^{-1} x + C}"></span></p>
+<p>This is the general solution.</p>
+<hr>
+<h4><strong>Example 1.6:</strong> Solve <span class="math-inline" data-math="e^{x+y}\, dx + e^{x-y}\, dy = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="e^{x+y}\, dx + e^{x-y}\, dy = 0"></span></p>
+<p>Rewrite using properties of exponents:
+<span class="math-block" data-math="e^x \cdot e^y \, dx + e^x \cdot e^{-y} \, dy = 0"></span></p>
+<p>Dividing by <span class="math-inline" data-math="e^x"></span>:
+<span class="math-block" data-math="e^y \, dx + e^{-y} \, dy = 0"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="e^{-y} \, dy = -e^y \, dx"></span></p>
+<p>Or better, from the original:
+<span class="math-block" data-math="e^x \cdot e^y\, dx = -e^x \cdot e^{-y}\, dy"></span></p>
+<p>Dividing by <span class="math-inline" data-math="e^x"></span>:
+<span class="math-block" data-math="e^y\, dx = -e^{-y}\, dy"></span></p>
+<p><span class="math-block" data-math="e^y\, dx + e^{-y}\, dy = 0"></span></p>
+<p>Separating:
+<span class="math-block" data-math="e^y\, dx = -e^{-y}\, dy"></span>
+<span class="math-block" data-math="\frac{e^y}{e^{-y}}\, dx = -1 \cdot dy \qquad \text{(Let me redo this more carefully)}"></span></p>
+<p>From:
+<span class="math-block" data-math="e^{x+y}\, dx + e^{x-y}\, dy = 0"></span>
+<span class="math-block" data-math="e^x \cdot e^y\, dx + e^x \cdot e^{-y}\, dy = 0"></span>
+<span class="math-block" data-math="e^x(e^y\, dx + e^{-y}\, dy) = 0"></span></p>
+<p>Since <span class="math-inline" data-math="e^x \neq 0"></span>:
+<span class="math-block" data-math="e^y\, dx + e^{-y}\, dy = 0"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="e^{-y}\, dy = -e^y\, dx"></span></p>
+<p>Wait — let me separate properly:
+<span class="math-block" data-math="e^x e^y\, dx = -e^x e^{-y}\, dy"></span></p>
+<p>Divide both sides by <span class="math-inline" data-math="e^x"></span>:
+<span class="math-block" data-math="e^y\, dx = -e^{-y}\, dy"></span></p>
+<p>Now separate:
+<span class="math-block" data-math="e^y\, dx = -e^{-y}\, dy"></span></p>
+<p>Hmm, I need <span class="math-inline" data-math="x"></span> and <span class="math-inline" data-math="y"></span> separated. Let me reconsider:</p>
+<p><span class="math-block" data-math="e^{x+y}\, dx + e^{x-y}\, dy = 0"></span>
+<span class="math-block" data-math="e^x \cdot e^y\, dx = -e^x \cdot e^{-y}\, dy"></span></p>
+<p><span class="math-block" data-math="e^y\, dx = -e^{-y}\, dy"></span></p>
+<p><span class="math-block" data-math="e^y\, dx + e^{-y}\, dy = 0"></span></p>
+<p><span class="math-block" data-math="e^y\, dx = -e^{-y}\, dy"></span></p>
+<p>To separate:
+<span class="math-block" data-math="\frac{e^y}{1} \, dx = -e^{-y}\, dy"></span></p>
+<p>I see the issue — <span class="math-inline" data-math="dx"></span> and <span class="math-inline" data-math="dy"></span> need to be isolated. Let me rewrite:</p>
+<p><span class="math-block" data-math="e^x e^y\, dx + e^x e^{-y}\, dy = 0"></span></p>
+<p>Divide through by <span class="math-inline" data-math="e^x e^y"></span>:
+<span class="math-block" data-math="dx + e^{-2y}\, dy = 0"></span></p>
+<p>So:
+<span class="math-block" data-math="e^{-2y}\, dy = -dx"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int e^{-2y}\, dy = -\int dx + C"></span></p>
+<p><span class="math-block" data-math="\frac{e^{-2y}}{-2} = -x + C"></span></p>
+<p><span class="math-block" data-math="\boxed{e^{-2y} = 2x + C_1} \quad \text{where } C_1 = -2C"></span></p>
+<hr>
+<h4><strong>Example 1.7:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} = \dfrac{2x}{3y^2}"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{2x}{3y^2}"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="3y^2\, dy = 2x\, dx"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int 3y^2\, dy = \int 2x\, dx + C"></span></p>
+<p><span class="math-block" data-math="y^3 = x^2 + C"></span></p>
+<p><span class="math-block" data-math="\boxed{y^3 = x^2 + C}"></span></p>
+<hr>
+<h4><strong>Example 1.8:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} = \dfrac{\cos^2 x}{2 + \tan^2 x} \cdot \sec^2 x"></span>, given that <span class="math-inline" data-math="y = 0"></span> when <span class="math-inline" data-math="x = 0"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{\cos^2 x}{2 + \tan^2 x} \cdot \sec^2 x"></span></p>
+<p>Note that <span class="math-inline" data-math="\sec^2 x = \dfrac{1}{\cos^2 x}"></span>, so:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{\cos^2 x}{2 + \tan^2 x} \cdot \frac{1}{\cos^2 x} = \frac{1}{2 + \tan^2 x}"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="dy = \frac{1}{2 + \tan^2 x}\, dx"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int dy = \int \frac{1}{2 + \tan^2 x}\, dx + C"></span></p>
+<p><span class="math-block" data-math="y = \int \frac{1}{2 + \tan^2 x}\, dx + C"></span></p>
+<p>To evaluate <span class="math-inline" data-math="\displaystyle \int \frac{dx}{2 + \tan^2 x}"></span>, multiply numerator and denominator by <span class="math-inline" data-math="\cos^2 x"></span>:</p>
+<p><span class="math-block" data-math="\int \frac{\cos^2 x}{2\cos^2 x + \sin^2 x}\, dx = \int \frac{\cos^2 x}{2(1 - \sin^2 x) + \sin^2 x}\, dx"></span>
+<span class="math-block" data-math="= \int \frac{\cos^2 x}{2 - 2\sin^2 x + \sin^2 x}\, dx = \int \frac{\cos^2 x}{2 - \sin^2 x}\, dx"></span></p>
+<p>Let <span class="math-inline" data-math="u = \sin x"></span>, then <span class="math-inline" data-math="du = \cos x\, dx"></span>, and <span class="math-inline" data-math="\cos^2 x\, dx = \cos x \cdot \cos x\, dx = \cos x \cdot du"></span></p>
+<p>Hmm, let me use a different approach:
+<span class="math-block" data-math="\int \frac{dx}{2 + \tan^2 x}"></span></p>
+<p>Divide numerator and denominator by <span class="math-inline" data-math="\cos^2 x"></span>:
+<span class="math-block" data-math="\int \frac{\sec^2 x}{2\sec^2 x + \tan^2 x}\, dx"></span>
+<span class="math-block" data-math="= \int \frac{\sec^2 x}{2(1 + \tan^2 x) + \tan^2 x}\, dx = \int \frac{\sec^2 x}{2 + 3\tan^2 x}\, dx"></span></p>
+<p>Let <span class="math-inline" data-math="u = \tan x"></span>, then <span class="math-inline" data-math="du = \sec^2 x\, dx"></span>:</p>
+<p><span class="math-block" data-math="\int \frac{du}{2 + 3u^2} = \frac{1}{3} \int \frac{du}{\frac{2}{3} + u^2}"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{3} \cdot \frac{1}{\sqrt{\frac{2}{3}}} \tan^{-1}\left(\frac{u}{\sqrt{\frac{2}{3}}}\right) = \frac{1}{\sqrt{6}} \tan^{-1}\left(\sqrt{\frac{3}{2}}\, u\right)"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{\sqrt{6}} \tan^{-1}\left(\sqrt{\frac{3}{2}} \tan x\right)"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="y = \frac{1}{\sqrt{6}} \tan^{-1}\left(\sqrt{\frac{3}{2}} \tan x\right) + C"></span></p>
+<p>Using initial condition <span class="math-inline" data-math="y = 0"></span> when <span class="math-inline" data-math="x = 0"></span>:
+<span class="math-block" data-math="0 = \frac{1}{\sqrt{6}} \tan^{-1}(0) + C"></span>
+<span class="math-block" data-math="C = 0"></span></p>
+<p>Thus the particular solution is:
+<span class="math-block" data-math="\boxed{y = \frac{1}{\sqrt{6}} \tan^{-1}\left(\sqrt{\frac{3}{2}} \tan x\right)}"></span></p>
+<hr>
+<h3><strong>Key Formula Box</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Differential Equation</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable Separable</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} = g(x) \cdot h(y)"></span></td>
+<td><span class="math-inline" data-math="\displaystyle \int \frac{dy}{h(y)} = \int g(x)\, dx + C"></span></td>
+</tr>
+<tr>
+<td>Standard Integrals</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math-inline" data-math="\displaystyle \int \frac{dx}{a^2 + x^2} = \dfrac{1}{a}\tan^{-1}\dfrac{x}{a}"></span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math-inline" data-math="\displaystyle \int \frac{dx}{a^2 - x^2} = \dfrac{1}{2a}\ln\left|\dfrac{a+x}{a-x}\right|"></span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math-inline" data-math="\displaystyle \int \frac{dx}{\sqrt{a^2 - x^2}} = \sin^{-1}\dfrac{x}{a}"></span></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td><span class="math-inline" data-math="\displaystyle \int \frac{dx}{x} = \ln\lvert x \rvert"></span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2>1.3 Exact Differential Equations</h2>
+<h3>1.3.1 Definition and Method</h3>
+<p><strong>Definition 1.10 (Exact Differential Equation)</strong><br>
+A differential equation of the form:
+<span class="math-block" data-math="M(x, y)\, dx + N(x, y)\, dy = 0"></span>
+is said to be an <strong>exact differential equation</strong> if there exists a function <span class="math-inline" data-math="u(x, y)"></span> such that:
+<span class="math-block" data-math="du = M(x, y)\, dx + N(x, y)\, dy"></span></p>
+<p>In other words, the differential equation is exact if the expression <span class="math-inline" data-math="M\, dx + N\, dy"></span> is an exact differential of some function <span class="math-inline" data-math="u(x, y)"></span>.</p>
+<hr>
+<p><strong>Theorem 1.1 (Condition for Exactness)</strong><br>
+The differential equation <span class="math-inline" data-math="M(x, y)\, dx + N(x, y)\, dy = 0"></span> is exact if and only if:
+<span class="math-block" data-math="\boxed{\frac{\partial M}{\partial y} = \frac{\partial N}{\partial x}}"></span></p>
+<p>where <span class="math-inline" data-math="\dfrac{\partial M}{\partial y}"></span> denotes the partial derivative of <span class="math-inline" data-math="M"></span> with respect to <span class="math-inline" data-math="y"></span> (treating <span class="math-inline" data-math="x"></span> as constant), and <span class="math-inline" data-math="\dfrac{\partial N}{\partial x}"></span> denotes the partial derivative of <span class="math-inline" data-math="N"></span> with respect to <span class="math-inline" data-math="x"></span> (treating <span class="math-inline" data-math="y"></span> as constant).</p>
+<hr>
+<p><strong>Method (Step-by-Step Procedure):</strong></p>
+<p><strong>Step 1:</strong> Write the equation in the form <span class="math-inline" data-math="M(x, y)\, dx + N(x, y)\, dy = 0"></span>.</p>
+<p><strong>Step 2:</strong> Find <span class="math-inline" data-math="\dfrac{\partial M}{\partial y}"></span> and <span class="math-inline" data-math="\dfrac{\partial N}{\partial x}"></span>.</p>
+<p><strong>Step 3:</strong> Check if <span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}"></span>. If yes, the equation is exact.</p>
+<p><strong>Step 4:</strong> If exact, the solution is:
+<span class="math-block" data-math="\int M\, dx \text{ (treating } y \text{ as constant)} + \int (\text{terms of } N \text{ not containing } x)\, dy = C"></span></p>
+<p>Or alternatively:
+<span class="math-block" data-math="\int N\, dy \text{ (treating } x \text{ as constant)} + \int (\text{terms of } M \text{ not containing } y)\, dx = C"></span></p>
+<hr>
+<h4><strong>Example 1.9:</strong> Test for exactness and solve: <span class="math-inline" data-math="(3x^2y + 2x)\, dx + (x^3 + 1)\, dy = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(3x^2y + 2x)\, dx + (x^3 + 1)\, dy = 0"></span></p>
+<p>Here:
+<span class="math-block" data-math="M = 3x^2y + 2x \quad \text{and} \quad N = x^3 + 1"></span></p>
+<p>Compute partial derivatives:
+<span class="math-block" data-math="\frac{\partial M}{\partial y} = 3x^2 \quad \text{and} \quad \frac{\partial N}{\partial x} = 3x^2"></span></p>
+<p>Since <span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x} = 3x^2"></span>, the equation is <strong>exact</strong>.</p>
+<p>To find the solution:
+<span class="math-block" data-math="\int M\, dx + \int (\text{terms of } N \text{ without } x)\, dy = C"></span></p>
+<p><span class="math-block" data-math="\int (3x^2y + 2x)\, dx + \int (1)\, dy = C"></span></p>
+<p><span class="math-block" data-math="y \int 3x^2\, dx + \int 2x\, dx + \int dy = C"></span></p>
+<p><span class="math-block" data-math="y \cdot x^3 + x^2 + y = C"></span></p>
+<p><span class="math-block" data-math="\boxed{y(x^3 + 1) + x^2 = C}"></span></p>
+<hr>
+<h4><strong>Example 1.10:</strong> Solve: <span class="math-inline" data-math="(2xy + y^2)\, dx + (x^2 + 2xy)\, dy = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(2xy + y^2)\, dx + (x^2 + 2xy)\, dy = 0"></span></p>
+<p>Here:
+<span class="math-block" data-math="M = 2xy + y^2 \quad \text{and} \quad N = x^2 + 2xy"></span></p>
+<p>Compute partial derivatives:
+<span class="math-block" data-math="\frac{\partial M}{\partial y} = 2x + 2y \quad \text{and} \quad \frac{\partial N}{\partial x} = 2x + 2y"></span></p>
+<p>Since <span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}"></span>, the equation is <strong>exact</strong>.</p>
+<p>To find the solution:
+<span class="math-block" data-math="\int M\, dx + \int (\text{terms of } N \text{ without } x)\, dy = C"></span></p>
+<p><span class="math-block" data-math="\int (2xy + y^2)\, dx + \int (0)\, dy = C"></span></p>
+<p>(Terms of <span class="math-inline" data-math="N = x^2 + 2xy"></span> not containing <span class="math-inline" data-math="x"></span>: <strong>None</strong>)</p>
+<p><span class="math-block" data-math="2y \int x\, dx + y^2 \int dx = C"></span></p>
+<p><span class="math-block" data-math="2y \cdot \frac{x^2}{2} + y^2 \cdot x = C"></span></p>
+<p><span class="math-block" data-math="\boxed{x^2y + xy^2 = C}"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{xy(x + y) = C}"></span></p>
+<hr>
+<h4><strong>Example 1.11:</strong> Solve: <span class="math-inline" data-math="(e^x + y)\, dx + (x + e^y)\, dy = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(e^x + y)\, dx + (x + e^y)\, dy = 0"></span></p>
+<p>Here:
+<span class="math-block" data-math="M = e^x + y \quad \text{and} \quad N = x + e^y"></span></p>
+<p>Compute partial derivatives:
+<span class="math-block" data-math="\frac{\partial M}{\partial y} = 1 \quad \text{and} \quad \frac{\partial N}{\partial x} = 1"></span></p>
+<p>Since <span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x} = 1"></span>, the equation is <strong>exact</strong>.</p>
+<p>To find the solution:
+<span class="math-block" data-math="\int M\, dx + \int (\text{terms of } N \text{ without } x)\, dy = C"></span></p>
+<p><span class="math-block" data-math="\int (e^x + y)\, dx + \int e^y\, dy = C"></span></p>
+<p><span class="math-block" data-math="e^x + xy + e^y = C"></span></p>
+<p><span class="math-block" data-math="\boxed{e^x + e^y + xy = C}"></span></p>
+<hr>
+<h4><strong>Example 1.12:</strong> Test for exactness: <span class="math-inline" data-math="(xy^2 + x)\, dx + x^2y\, dy = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(xy^2 + x)\, dx + x^2y\, dy = 0"></span></p>
+<p>Here:
+<span class="math-block" data-math="M = xy^2 + x \quad \text{and} \quad N = x^2y"></span></p>
+<p>Compute partial derivatives:
+<span class="math-block" data-math="\frac{\partial M}{\partial y} = 2xy \quad \text{and} \quad \frac{\partial N}{\partial x} = 2xy"></span></p>
+<p>Since <span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x} = 2xy"></span>, the equation is <strong>exact</strong>.</p>
+<p>To find the solution:
+<span class="math-block" data-math="\int (xy^2 + x)\, dx + \int (\text{terms of } N \text{ without } x)\, dy = C"></span></p>
+<p><span class="math-block" data-math="y^2 \int x\, dx + \int x\, dx + \int 0\, dy = C"></span></p>
+<p><span class="math-block" data-math="\frac{y^2x^2}{2} + \frac{x^2}{2} = C"></span></p>
+<p><span class="math-block" data-math="\boxed{\frac{x^2}{2}(y^2 + 1) = C}"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{x^2(y^2 + 1) = C_1} \quad \text{where } C_1 = 2C"></span></p>
+<hr>
+<h3><strong>Key Formula Box</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General Form</td>
+<td><span class="math-inline" data-math="M(x,y)\,dx + N(x,y)\,dy = 0"></span></td>
+</tr>
+<tr>
+<td>Exactness Condition</td>
+<td><span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}"></span></td>
+</tr>
+<tr>
+<td>Solution (Method 1)</td>
+<td><span class="math-inline" data-math="\displaystyle \int M\, dx + \int (\text{terms of } N \text{ free of } x)\, dy = C"></span></td>
+</tr>
+<tr>
+<td>Solution (Method 2)</td>
+<td><span class="math-inline" data-math="\displaystyle \int N\, dy + \int (\text{terms of } M \text{ free of } y)\, dx = C"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2>1.4 Linear Differential Equations</h2>
+<h3>1.4.1 Definition and Method</h3>
+<p><strong>Definition 1.11 (Linear Differential Equation)</strong><br>
+A first-order differential equation is said to be <strong>linear</strong> if it can be written in the form:
+<span class="math-block" data-math="\boxed{\frac{dy}{dx} + P(x)\, y = Q(x)}"></span>
+where <span class="math-inline" data-math="P(x)"></span> and <span class="math-inline" data-math="Q(x)"></span> are functions of <span class="math-inline" data-math="x"></span> only (or constants).</p>
+<p><strong>Key Features:</strong>
+- The dependent variable <span class="math-inline" data-math="y"></span> and its derivative <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> appear only to the <strong>first power</strong>.
+- There are no products of <span class="math-inline" data-math="y"></span> and its derivatives.
+- <span class="math-inline" data-math="P(x)"></span> and <span class="math-inline" data-math="Q(x)"></span> depend only on <span class="math-inline" data-math="x"></span> (not on <span class="math-inline" data-math="y"></span>).</p>
+<hr>
+<p><strong>Definition 1.12 (Integrating Factor — I.F.)</strong><br>
+The <strong>integrating factor</strong> (I.F.) of a linear differential equation <span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)"></span> is given by:
+<span class="math-block" data-math="\boxed{\text{I.F.} = e^{\int P(x)\, dx}}"></span></p>
+<hr>
+<p><strong>Theorem 1.2 (Solution of Linear Differential Equation)</strong><br>
+The general solution of the linear differential equation <span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)"></span> is:
+<span class="math-block" data-math="\boxed{y \cdot (\text{I.F.}) = \int [Q(x) \cdot (\text{I.F.})]\, dx + C}"></span></p>
+<p>That is:
+<span class="math-block" data-math="\boxed{y \cdot e^{\int P(x)\, dx} = \int Q(x) \cdot e^{\int P(x)\, dx}\, dx + C}"></span></p>
+<hr>
+<p><strong>Method (Step-by-Step Procedure):</strong></p>
+<p><strong>Step 1:</strong> Write the given equation in the standard linear form: <span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)"></span>.</p>
+<p><strong>Step 2:</strong> Identify <span class="math-inline" data-math="P(x)"></span> and <span class="math-inline" data-math="Q(x)"></span>.</p>
+<p><strong>Step 3:</strong> Calculate the integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int P(x)\, dx}"></span></p>
+<p><strong>Step 4:</strong> Multiply the entire equation by the I.F.</p>
+<p><strong>Step 5:</strong> Integrate both sides:
+<span class="math-block" data-math="y \cdot (\text{I.F.}) = \int [Q(x) \cdot (\text{I.F.})]\, dx + C"></span></p>
+<p><strong>Step 6:</strong> Simplify to obtain the general solution.</p>
+<hr>
+<h4><strong>Example 1.13:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + 2y = 4x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} + 2y = 4x"></span></p>
+<p>This is already in standard linear form: <span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)"></span></p>
+<p>Here:
+<span class="math-block" data-math="P(x) = 2, \quad Q(x) = 4x"></span></p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int 2\, dx} = e^{2x}"></span></p>
+<p>Solution:
+<span class="math-block" data-math="y \cdot e^{2x} = \int 4x \cdot e^{2x}\, dx + C"></span></p>
+<p>To evaluate <span class="math-inline" data-math="\displaystyle \int 4x \cdot e^{2x}\, dx"></span>, use integration by parts:</p>
+<p>Let <span class="math-inline" data-math="u = 4x"></span> and <span class="math-inline" data-math="dv = e^{2x}\, dx"></span></p>
+<p>Then <span class="math-inline" data-math="du = 4\, dx"></span> and <span class="math-inline" data-math="v = \dfrac{e^{2x}}{2}"></span></p>
+<p><span class="math-block" data-math="\int 4x \cdot e^{2x}\, dx = 4x \cdot \frac{e^{2x}}{2} - \int 4 \cdot \frac{e^{2x}}{2}\, dx"></span>
+<span class="math-block" data-math="= 2xe^{2x} - \int 2e^{2x}\, dx"></span>
+<span class="math-block" data-math="= 2xe^{2x} - e^{2x}"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="y \cdot e^{2x} = 2xe^{2x} - e^{2x} + C"></span></p>
+<p>Dividing by <span class="math-inline" data-math="e^{2x}"></span>:
+<span class="math-block" data-math="\boxed{y = 2x - 1 + Ce^{-2x}}"></span></p>
+<hr>
+<h4><strong>Example 1.14:</strong> Solve <span class="math-inline" data-math="(1 + x^2)\dfrac{dy}{dx} + xy = 1"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(1 + x^2)\frac{dy}{dx} + xy = 1"></span></p>
+<p>Divide through by <span class="math-inline" data-math="(1 + x^2)"></span> to get standard form:
+<span class="math-block" data-math="\frac{dy}{dx} + \frac{x}{1 + x^2}\, y = \frac{1}{1 + x^2}"></span></p>
+<p>Here:
+<span class="math-block" data-math="P(x) = \frac{x}{1 + x^2}, \quad Q(x) = \frac{1}{1 + x^2}"></span></p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int \frac{x}{1 + x^2}\, dx}"></span></p>
+<p>Let <span class="math-inline" data-math="u = 1 + x^2"></span>, then <span class="math-inline" data-math="du = 2x\, dx"></span>, so <span class="math-inline" data-math="x\, dx = \dfrac{du}{2}"></span>:</p>
+<p><span class="math-block" data-math="\int \frac{x}{1 + x^2}\, dx = \frac{1}{2} \int \frac{du}{u} = \frac{1}{2} \ln u = \frac{1}{2} \ln(1 + x^2) = \ln \sqrt{1 + x^2}"></span></p>
+<p><span class="math-block" data-math="\text{I.F.} = e^{\ln \sqrt{1 + x^2}} = \sqrt{1 + x^2}"></span></p>
+<p>Solution:
+<span class="math-block" data-math="y \cdot \sqrt{1 + x^2} = \int \frac{1}{1 + x^2} \cdot \sqrt{1 + x^2}\, dx + C"></span>
+<span class="math-block" data-math="y \cdot \sqrt{1 + x^2} = \int \frac{1}{\sqrt{1 + x^2}}\, dx + C"></span></p>
+<p><span class="math-block" data-math="y \cdot \sqrt{1 + x^2} = \ln\left(x + \sqrt{1 + x^2}\right) + C"></span></p>
+<p><span class="math-block" data-math="\boxed{y = \frac{\ln\left(x + \sqrt{1 + x^2}\right) + C}{\sqrt{1 + x^2}}}"></span></p>
+<hr>
+<h4><strong>Example 1.15:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} - y \cot x = \sin x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} - y \cot x = \sin x"></span></p>
+<p>This is in standard linear form with:
+<span class="math-block" data-math="P(x) = -\cot x, \quad Q(x) = \sin x"></span></p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int -\cot x\, dx} = e^{-\ln(\sin x)} = \frac{1}{\sin x} = \csc x"></span></p>
+<p>Solution:
+<span class="math-block" data-math="y \cdot \csc x = \int \sin x \cdot \csc x\, dx + C"></span>
+<span class="math-block" data-math="y \cdot \csc x = \int 1\, dx + C"></span>
+<span class="math-block" data-math="y \cdot \csc x = x + C"></span>
+<span class="math-block" data-math="\boxed{y = (x + C)\sin x}"></span></p>
+<hr>
+<h4><strong>Example 1.16:</strong> Solve <span class="math-inline" data-math="x\dfrac{dy}{dx} + y = x^2"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="x\frac{dy}{dx} + y = x^2"></span></p>
+<p>Divide through by <span class="math-inline" data-math="x"></span> (assuming <span class="math-inline" data-math="x \neq 0"></span>):
+<span class="math-block" data-math="\frac{dy}{dx} + \frac{1}{x}\, y = x"></span></p>
+<p>Here:
+<span class="math-block" data-math="P(x) = \frac{1}{x}, \quad Q(x) = x"></span></p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int \frac{1}{x}\, dx} = e^{\ln x} = x"></span></p>
+<p>Solution:
+<span class="math-block" data-math="y \cdot x = \int x \cdot x\, dx + C"></span>
+<span class="math-block" data-math="xy = \int x^2\, dx + C"></span>
+<span class="math-block" data-math="xy = \frac{x^3}{3} + C"></span></p>
+<p><span class="math-block" data-math="\boxed{y = \frac{x^2}{3} + \frac{C}{x}}"></span></p>
+<hr>
+<h4><strong>Example 1.17:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + \dfrac{y}{x} = x^2"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} + \frac{1}{x}\, y = x^2"></span></p>
+<p>Here:
+<span class="math-block" data-math="P(x) = \frac{1}{x}, \quad Q(x) = x^2"></span></p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int \frac{1}{x}\, dx} = e^{\ln x} = x"></span></p>
+<p>Solution:
+<span class="math-block" data-math="y \cdot x = \int x^2 \cdot x\, dx + C"></span>
+<span class="math-block" data-math="xy = \int x^3\, dx + C"></span>
+<span class="math-block" data-math="xy = \frac{x^4}{4} + C"></span></p>
+<p><span class="math-block" data-math="\boxed{y = \frac{x^3}{4} + \frac{C}{x}}"></span></p>
+<hr>
+<h3><strong>Key Formula Box</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard Form</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)"></span></td>
+</tr>
+<tr>
+<td>Integrating Factor</td>
+<td><span class="math-inline" data-math="\text{I.F.} = e^{\int P(x)\, dx}"></span></td>
+</tr>
+<tr>
+<td>General Solution</td>
+<td><span class="math-inline" data-math="y \cdot (\text{I.F.}) = \displaystyle\int Q(x) \cdot (\text{I.F.})\, dx + C"></span></td>
+</tr>
+<tr>
+<td>Linear in <span class="math-inline" data-math="x"></span></td>
+<td><span class="math-inline" data-math="\dfrac{dx}{dy} + P_1(y)\, x = Q_1(y)"></span> → Same method with <span class="math-inline" data-math="P_1, Q_1"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2>1.5 Bernoulli's Equation</h2>
+<h3>1.5.1 Definition and Method</h3>
+<p><strong>Definition 1.13 (Bernoulli's Equation)</strong><br>
+A differential equation of the form:
+<span class="math-block" data-math="\boxed{\frac{dy}{dx} + P(x)\, y = Q(x)\, y^n}"></span>
+where <span class="math-inline" data-math="P(x)"></span> and <span class="math-inline" data-math="Q(x)"></span> are functions of <span class="math-inline" data-math="x"></span> only, and <span class="math-inline" data-math="n"></span> is a real number, is called <strong>Bernoulli's equation</strong>.</p>
+<p><strong>Special Cases:</strong>
+- If <span class="math-inline" data-math="n = 0"></span>, the equation reduces to a linear differential equation.
+- If <span class="math-inline" data-math="n = 1"></span>, the equation can be solved by separation of variables.
+- For <span class="math-inline" data-math="n \neq 0, 1"></span>, it can be reduced to a linear form.</p>
+<hr>
+<p><strong>Method (Step-by-Step Procedure):</strong></p>
+<p><strong>Step 1:</strong> Write the given equation in the form <span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)\, y^n"></span>.</p>
+<p><strong>Step 2:</strong> Divide the entire equation by <span class="math-inline" data-math="y^n"></span>:
+<span class="math-block" data-math="y^{-n} \cdot \frac{dy}{dx} + P(x)\, y^{1-n} = Q(x)"></span></p>
+<p><strong>Step 3:</strong> Substitute <span class="math-inline" data-math="v = y^{1-n}"></span>, so that:
+<span class="math-block" data-math="\frac{dv}{dx} = (1 - n)\, y^{-n} \cdot \frac{dy}{dx}"></span></p>
+<p><strong>Step 4:</strong> The equation becomes:
+<span class="math-block" data-math="\frac{1}{1 - n} \cdot \frac{dv}{dx} + P(x)\, v = Q(x)"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{\frac{dv}{dx} + (1 - n)P(x)\, v = (1 - n)Q(x)}"></span></p>
+<p><strong>Step 5:</strong> This is now a linear differential equation in <span class="math-inline" data-math="v"></span>. Solve using the integrating factor method.</p>
+<p><strong>Step 6:</strong> Substitute back <span class="math-inline" data-math="v = y^{1-n}"></span> to obtain the solution in terms of <span class="math-inline" data-math="y"></span>.</p>
+<hr>
+<h4><strong>Example 1.18:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + y = y^2"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} + y = y^2"></span></p>
+<p>This is a Bernoulli equation with <span class="math-inline" data-math="n = 2"></span>.</p>
+<p>Divide by <span class="math-inline" data-math="y^2"></span>:
+<span class="math-block" data-math="y^{-2}\frac{dy}{dx} + y^{-1} = 1"></span></p>
+<p>Substitute <span class="math-inline" data-math="v = y^{1-2} = y^{-1}"></span>, then:
+<span class="math-block" data-math="\frac{dv}{dx} = -y^{-2}\frac{dy}{dx}"></span>
+<span class="math-block" data-math="y^{-2}\frac{dy}{dx} = -\frac{dv}{dx}"></span></p>
+<p>The equation becomes:
+<span class="math-block" data-math="-\frac{dv}{dx} + v = 1"></span></p>
+<p>or
+<span class="math-block" data-math="\frac{dv}{dx} - v = -1"></span></p>
+<p>This is a linear equation with <span class="math-inline" data-math="P = -1"></span> and <span class="math-inline" data-math="Q = -1"></span>.</p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int (-1)\, dx} = e^{-x}"></span></p>
+<p>Solution:
+<span class="math-block" data-math="v \cdot e^{-x} = \int (-1) \cdot e^{-x}\, dx + C"></span>
+<span class="math-block" data-math="v \cdot e^{-x} = e^{-x} + C"></span>
+<span class="math-block" data-math="v = 1 + Ce^x"></span></p>
+<p>Substitute back <span class="math-inline" data-math="v = y^{-1}"></span>:
+<span class="math-block" data-math="\frac{1}{y} = 1 + Ce^x"></span></p>
+<p><span class="math-block" data-math="\boxed{y = \frac{1}{1 + Ce^x}}"></span></p>
+<hr>
+<h4><strong>Example 1.19:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} - \dfrac{y}{x} = x^2y^3"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} - \frac{y}{x} = x^2y^3"></span></p>
+<p>This is a Bernoulli equation with <span class="math-inline" data-math="n = 3"></span>.</p>
+<p>Divide by <span class="math-inline" data-math="y^3"></span>:
+<span class="math-block" data-math="y^{-3}\frac{dy}{dx} - \frac{y^{-2}}{x} = x^2"></span></p>
+<p>Substitute <span class="math-inline" data-math="v = y^{1-3} = y^{-2}"></span>, then:
+<span class="math-block" data-math="\frac{dv}{dx} = -2y^{-3}\frac{dy}{dx}"></span>
+<span class="math-block" data-math="y^{-3}\frac{dy}{dx} = -\frac{1}{2}\frac{dv}{dx}"></span></p>
+<p>The equation becomes:
+<span class="math-block" data-math="-\frac{1}{2}\frac{dv}{dx} - \frac{v}{x} = x^2"></span></p>
+<p>Multiply by <span class="math-inline" data-math="-2"></span>:
+<span class="math-block" data-math="\frac{dv}{dx} + \frac{2}{x}\, v = -2x^2"></span></p>
+<p>This is linear with <span class="math-inline" data-math="P = \dfrac{2}{x}"></span> and <span class="math-inline" data-math="Q = -2x^2"></span>.</p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int \frac{2}{x}\, dx} = e^{2\ln x} = e^{\ln x^2} = x^2"></span></p>
+<p>Solution:
+<span class="math-block" data-math="v \cdot x^2 = \int (-2x^2) \cdot x^2\, dx + C"></span>
+<span class="math-block" data-math="vx^2 = \int -2x^4\, dx + C"></span>
+<span class="math-block" data-math="vx^2 = -\frac{2x^5}{5} + C"></span>
+<span class="math-block" data-math="v = -\frac{2x^3}{5} + \frac{C}{x^2}"></span></p>
+<p>Substitute back <span class="math-inline" data-math="v = y^{-2}"></span>:
+<span class="math-block" data-math="\boxed{\frac{1}{y^2} = -\frac{2x^3}{5} + \frac{C}{x^2}}"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{y^2 = \frac{5x^2}{Cx^3 - 2x^5}}"></span></p>
+<hr>
+<h4><strong>Example 1.20:</strong> Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + \dfrac{y}{x} = x^2y^2"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="\frac{dy}{dx} + \frac{y}{x} = x^2y^2"></span></p>
+<p>This is a Bernoulli equation with <span class="math-inline" data-math="n = 2"></span>.</p>
+<p>Divide by <span class="math-inline" data-math="y^2"></span>:
+<span class="math-block" data-math="y^{-2}\frac{dy}{dx} + \frac{y^{-1}}{x} = x^2"></span></p>
+<p>Substitute <span class="math-inline" data-math="v = y^{1-2} = y^{-1}"></span>, then:
+<span class="math-block" data-math="\frac{dv}{dx} = -y^{-2}\frac{dy}{dx}"></span>
+<span class="math-block" data-math="y^{-2}\frac{dy}{dx} = -\frac{dv}{dx}"></span></p>
+<p>The equation becomes:
+<span class="math-block" data-math="-\frac{dv}{dx} + \frac{v}{x} = x^2"></span></p>
+<p>or
+<span class="math-block" data-math="\frac{dv}{dx} - \frac{v}{x} = -x^2"></span></p>
+<p>This is linear with <span class="math-inline" data-math="P = -\dfrac{1}{x}"></span> and <span class="math-inline" data-math="Q = -x^2"></span>.</p>
+<p>Integrating factor:
+<span class="math-block" data-math="\text{I.F.} = e^{\int -\frac{1}{x}\, dx} = e^{-\ln x} = \frac{1}{x}"></span></p>
+<p>Solution:
+<span class="math-block" data-math="v \cdot \frac{1}{x} = \int (-x^2) \cdot \frac{1}{x}\, dx + C"></span>
+<span class="math-block" data-math="\frac{v}{x} = \int -x\, dx + C"></span>
+<span class="math-block" data-math="\frac{v}{x} = -\frac{x^2}{2} + C"></span>
+<span class="math-block" data-math="v = -\frac{x^3}{2} + Cx"></span></p>
+<p>Substitute back <span class="math-inline" data-math="v = y^{-1}"></span>:
+<span class="math-block" data-math="\boxed{\frac{1}{y} = -\frac{x^3}{2} + Cx}"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{y = \frac{1}{Cx - \frac{x^3}{2}}}"></span></p>
+<hr>
+<h3><strong>Key Formula Box</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernoulli Equation</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} + P(x)\, y = Q(x)\, y^n"></span></td>
+</tr>
+<tr>
+<td>Substitution</td>
+<td><span class="math-inline" data-math="v = y^{1-n}"></span></td>
+</tr>
+<tr>
+<td>Transformed Equation</td>
+<td><span class="math-inline" data-math="\dfrac{dv}{dx} + (1-n)P(x)\, v = (1-n)Q(x)"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<hr>
+<h2>1.6 Applications of First-Order Differential Equations</h2>
+<h3>1.6.1 Electric Circuits (RL and RC Circuits)</h3>
+<p><strong>Application 1.1 (RL Circuit)</strong></p>
+<p>Consider a series circuit containing a resistor of resistance <span class="math-inline" data-math="R"></span> and an inductor of inductance <span class="math-inline" data-math="L"></span>, connected to a constant voltage source <span class="math-inline" data-math="E"></span>.</p>
+<p>Let <span class="math-inline" data-math="i"></span> be the current at time <span class="math-inline" data-math="t"></span>. By Kirchhoff's Voltage Law (KVL):
+<span class="math-block" data-math="L\frac{di}{dt} + Ri = E"></span></p>
+<p>This is a linear differential equation.</p>
+<p><strong>Standard Form:</strong>
+<span class="math-block" data-math="\frac{di}{dt} + \frac{R}{L}\, i = \frac{E}{L}"></span></p>
+<p>Here <span class="math-inline" data-math="P = \dfrac{R}{L}"></span>, <span class="math-inline" data-math="Q = \dfrac{E}{L}"></span>.</p>
+<p><strong>Integrating Factor:</strong>
+<span class="math-block" data-math="\text{I.F.} = e^{\int \frac{R}{L}\, dt} = e^{\frac{Rt}{L}}"></span></p>
+<p><strong>Solution:</strong>
+<span class="math-block" data-math="i \cdot e^{\frac{Rt}{L}} = \int \frac{E}{L} \cdot e^{\frac{Rt}{L}}\, dt + C"></span>
+<span class="math-block" data-math="i \cdot e^{\frac{Rt}{L}} = \frac{E}{L} \cdot \frac{L}{R} \cdot e^{\frac{Rt}{L}} + C"></span>
+<span class="math-block" data-math="i \cdot e^{\frac{Rt}{L}} = \frac{E}{R} \cdot e^{\frac{Rt}{L}} + C"></span></p>
+<p><span class="math-block" data-math="\boxed{i = \frac{E}{R} + Ce^{-\frac{Rt}{L}}}"></span></p>
+<p>If the current is zero at <span class="math-inline" data-math="t = 0"></span> (initial condition):
+<span class="math-block" data-math="0 = \frac{E}{R} + C \quad \Rightarrow \quad C = -\frac{E}{R}"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{i = \frac{E}{R}\left(1 - e^{-\frac{Rt}{L}}\right)}"></span></p>
+<hr>
+<p><strong>Application 1.2 (RC Circuit)</strong></p>
+<p>Consider a series circuit containing a resistor of resistance <span class="math-inline" data-math="R"></span> and a capacitor of capacitance <span class="math-inline" data-math="C"></span>, connected to a constant voltage source <span class="math-inline" data-math="E"></span>.</p>
+<p>Let <span class="math-inline" data-math="q"></span> be the charge on the capacitor at time <span class="math-inline" data-math="t"></span>. By Kirchhoff's Voltage Law:
+<span class="math-block" data-math="R\frac{dq}{dt} + \frac{q}{C} = E"></span></p>
+<p><strong>Standard Form:</strong>
+<span class="math-block" data-math="\frac{dq}{dt} + \frac{1}{RC}\, q = E"></span></p>
+<p>Here <span class="math-inline" data-math="P = \dfrac{1}{RC}"></span>, <span class="math-inline" data-math="Q = E"></span>.</p>
+<p><strong>Integrating Factor:</strong>
+<span class="math-block" data-math="\text{I.F.} = e^{\int \frac{1}{RC}\, dt} = e^{\frac{t}{RC}}"></span></p>
+<p><strong>Solution:</strong>
+<span class="math-block" data-math="q \cdot e^{\frac{t}{RC}} = \int E \cdot e^{\frac{t}{RC}}\, dt + C"></span>
+<span class="math-block" data-math="q \cdot e^{\frac{t}{RC}} = E \cdot RC \cdot e^{\frac{t}{RC}} + C"></span></p>
+<p><span class="math-block" data-math="\boxed{q = E \cdot RC + Ce^{-\frac{t}{RC}}}"></span></p>
+<p>If <span class="math-inline" data-math="q = 0"></span> at <span class="math-inline" data-math="t = 0"></span>:
+<span class="math-block" data-math="0 = E \cdot RC + C \quad \Rightarrow \quad C = -ERC"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{q = E \cdot RC\left(1 - e^{-\frac{t}{RC}}\right)}"></span></p>
+<hr>
+<h3>1.6.2 Orthogonal Trajectories</h3>
+<p><strong>Definition 1.14 (Orthogonal Trajectories)</strong><br>
+A family of curves is said to have an <strong>orthogonal trajectory</strong> if every curve in the family intersects every curve of the other family at right angles (i.e., the tangents at the point of intersection are perpendicular).</p>
+<hr>
+<p><strong>Method (Step-by-Step Procedure):</strong></p>
+<p><strong>Step 1:</strong> Obtain the differential equation of the given family of curves.</p>
+<p>To do this:
+- Start with the equation of the family: <span class="math-inline" data-math="F(x, y, c) = 0"></span>, where <span class="math-inline" data-math="c"></span> is a parameter.
+- Differentiate with respect to <span class="math-inline" data-math="x"></span> to get an equation involving <span class="math-inline" data-math="\dfrac{dy}{dx}"></span>.
+- Eliminate the parameter <span class="math-inline" data-math="c"></span> from the two equations.
+- The resulting equation is <span class="math-inline" data-math="\dfrac{dy}{dx} = f(x, y)"></span>, which is the differential equation of the given family.</p>
+<p><strong>Step 2:</strong> Replace <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> with <span class="math-inline" data-math="-\dfrac{dx}{dy}"></span> (or equivalently, replace <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> with <span class="math-inline" data-math="-\dfrac{1}{\frac{dy}{dx}}"></span>).</p>
+<p>This gives the differential equation of the orthogonal trajectories.</p>
+<p><strong>Step 3:</strong> Solve the differential equation obtained in Step 2 to get the equation of the orthogonal trajectories.</p>
+<hr>
+<h4><strong>Example 1.21:</strong> Find the orthogonal trajectories of the family of circles <span class="math-inline" data-math="x^2 + y^2 = r^2"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Given family:
+<span class="math-block" data-math="x^2 + y^2 = r^2"></span></p>
+<p>Differentiate with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="2x + 2y \cdot \frac{dy}{dx} = 0"></span>
+<span class="math-block" data-math="x + y \cdot \frac{dy}{dx} = 0"></span></p>
+<p>Therefore, the differential equation of the given family is:
+<span class="math-block" data-math="\frac{dy}{dx} = -\frac{x}{y}"></span></p>
+<p>To find the orthogonal trajectories, replace <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> with <span class="math-inline" data-math="-\dfrac{dx}{dy}"></span>:</p>
+<p><span class="math-block" data-math="-\frac{dx}{dy} = -\frac{x}{y}"></span></p>
+<p><span class="math-block" data-math="\frac{dx}{dy} = \frac{x}{y}"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="\frac{dx}{x} = \frac{dy}{y}"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int \frac{dx}{x} = \int \frac{dy}{y} + C"></span>
+<span class="math-block" data-math="\ln x = \ln y + C"></span>
+<span class="math-block" data-math="\ln x - \ln y = C"></span>
+<span class="math-block" data-math="\boxed{\ln\left(\frac{x}{y}\right) = C}"></span></p>
+<p>or
+<span class="math-block" data-math="\boxed{y = C_1 x}"></span></p>
+<p>Thus, the orthogonal trajectories of the family of concentric circles are straight lines passing through the origin.</p>
+<hr>
+<h4><strong>Example 1.22:</strong> Find the orthogonal trajectories of the family of parabolas <span class="math-inline" data-math="y^2 = 4ax"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Given family:
+<span class="math-block" data-math="y^2 = 4ax"></span></p>
+<p>Differentiate with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="2y \cdot \frac{dy}{dx} = 4a"></span>
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{2a}{y}"></span></p>
+<p>From <span class="math-inline" data-math="y^2 = 4ax"></span>, we have <span class="math-inline" data-math="a = \dfrac{y^2}{4x}"></span>. Substituting:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{2 \cdot \frac{y^2}{4x}}{y} = \frac{y^2}{2xy} = \frac{y}{2x}"></span></p>
+<p>Therefore, the differential equation of the given family is:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{y}{2x}"></span></p>
+<p>To find the orthogonal trajectories, replace <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> with <span class="math-inline" data-math="-\dfrac{dx}{dy}"></span>:</p>
+<p><span class="math-block" data-math="-\frac{dx}{dy} = \frac{y}{2x}"></span>
+<span class="math-block" data-math="\frac{dx}{dy} = -\frac{y}{2x}"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="2x\, dx = -y\, dy"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int 2x\, dx = -\int y\, dy + C"></span>
+<span class="math-block" data-math="x^2 = -\frac{y^2}{2} + C"></span>
+<span class="math-block" data-math="2x^2 + y^2 = 2C"></span></p>
+<p><span class="math-block" data-math="\boxed{2x^2 + y^2 = C_1}"></span></p>
+<p>These are ellipses. Thus, the orthogonal trajectories of the family of parabolas <span class="math-inline" data-math="y^2 = 4ax"></span> are a family of ellipses.</p>
+<hr>
+<h4><strong>Example 1.23:</strong> Find the orthogonal trajectories of the family of curves <span class="math-inline" data-math="y = cx^2"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p>Given family:
+<span class="math-block" data-math="y = cx^2"></span></p>
+<p>Differentiate with respect to <span class="math-inline" data-math="x"></span>:
+<span class="math-block" data-math="\frac{dy}{dx} = 2cx"></span></p>
+<p>From <span class="math-inline" data-math="y = cx^2"></span>, we have <span class="math-inline" data-math="c = \dfrac{y}{x^2}"></span>. Substituting:
+<span class="math-block" data-math="\frac{dy}{dx} = 2 \cdot \frac{y}{x^2} \cdot x = \frac{2y}{x}"></span></p>
+<p>Therefore, the differential equation of the given family is:
+<span class="math-block" data-math="\frac{dy}{dx} = \frac{2y}{x}"></span></p>
+<p>To find the orthogonal trajectories, replace <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> with <span class="math-inline" data-math="-\dfrac{dx}{dy}"></span>:</p>
+<p><span class="math-block" data-math="-\frac{dx}{dy} = \frac{2y}{x}"></span></p>
+<p>Separating variables:
+<span class="math-block" data-math="x\, dx = -2y\, dy"></span></p>
+<p>Integrating both sides:
+<span class="math-block" data-math="\int x\, dx = -2\int y\, dy + C"></span>
+<span class="math-block" data-math="\frac{x^2}{2} = -y^2 + C"></span>
+<span class="math-block" data-math="x^2 + 2y^2 = 2C"></span></p>
+<p><span class="math-block" data-math="\boxed{x^2 + 2y^2 = C_1}"></span></p>
+<p>These are ellipses. Thus, the orthogonal trajectories of the family of parabolas <span class="math-inline" data-math="y = cx^2"></span> are a family of ellipses.</p>
+<hr>
+<hr>
+<h2>1.7 Summary of Key Results</h2>
+<table>
+<thead>
+<tr>
+<th>Type of Differential Equation</th>
+<th>Standard Form</th>
+<th>Solution Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Variable Separable</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} = g(x) \cdot h(y)"></span></td>
+<td><span class="math-inline" data-math="\displaystyle\int \frac{dy}{h(y)} = \int g(x)\, dx + C"></span></td>
+</tr>
+<tr>
+<td>Exact DE</td>
+<td><span class="math-inline" data-math="M\, dx + N\, dy = 0"></span></td>
+<td>Check <span class="math-inline" data-math="\dfrac{\partial M}{\partial y} = \dfrac{\partial N}{\partial x}"></span>, then integrate</td>
+</tr>
+<tr>
+<td>Linear DE</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} + P\, y = Q"></span></td>
+<td><span class="math-inline" data-math="y \cdot \text{I.F.} = \displaystyle\int Q \cdot \text{I.F.}\, dx + C"></span>, where <span class="math-inline" data-math="\text{I.F.} = e^{\int P\, dx}"></span></td>
+</tr>
+<tr>
+<td>Bernoulli's Eq.</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} + P\, y = Q\, y^n"></span></td>
+<td>Sub. <span class="math-inline" data-math="v = y^{1-n}"></span>, then solve as linear</td>
+</tr>
+<tr>
+<td>Orthogonal Traj.</td>
+<td><span class="math-inline" data-math="\dfrac{dy}{dx} = f(x,y)"></span></td>
+<td>Replace <span class="math-inline" data-math="\dfrac{dy}{dx}"></span> with <span class="math-inline" data-math="-\dfrac{dx}{dy}"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>1.8 Practice Problems</h2>
+<h3><strong>Exercise A (Easy)</strong></h3>
+<ol>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} = \dfrac{x}{y}"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(x + y)\, dx - (x - y)\, dy = 0"></span>.</li>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + \dfrac{y}{x} = x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(x^2 + 1)\dfrac{dy}{dx} + y = 2x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + 3y = 6"></span>.</li>
+</ol>
+<h3><strong>Exercise B (Moderate)</strong></h3>
+<ol start="6">
+<li>Solve <span class="math-inline" data-math="(2xy + y^2)\, dx + (x^2 + 2xy)\, dy = 0"></span>.</li>
+<li>Solve <span class="math-inline" data-math="x\dfrac{dy}{dx} - y = x^2"></span>.</li>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + \dfrac{2}{x}\, y = x^3"></span>.</li>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + y = e^x \cdot y^2"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(x^2y - xy^2)\, dx + (x^3 - x^2y)\, dy = 0"></span>.</li>
+</ol>
+<h3><strong>Exercise C (Hard)</strong></h3>
+<ol start="11">
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} - \dfrac{y}{x} + \csc\dfrac{y}{x} = 0"></span>.</li>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + y\cot x = \cos x"></span>.</li>
+<li>Find the orthogonal trajectories of <span class="math-inline" data-math="y^2 = 4ax"></span>.</li>
+<li>Find the orthogonal trajectories of the family of hyperbolas <span class="math-inline" data-math="xy = c"></span>.</li>
+<li>Solve <span class="math-inline" data-math="\dfrac{dy}{dx} + \dfrac{y}{x} = \dfrac{1}{x^2y}"></span>.</li>
+</ol>
+<hr>
+<p><em>End of Unit 1 — Differential Equations &amp; Their Applications</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

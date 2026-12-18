@@ -1,0 +1,950 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: Basic Concepts and Database Architecture, Database Management Systems</title>
+<meta name="description" content="Basic Concepts and Database Architecture notes for Database Management Systems">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../database-management-system.html">Back to Database Management Systems</a></p><div class="prose"><h1>Unit 1: Basic Concepts &amp; Database System Architecture</h1>
+<p><strong>Course:</strong> Database Management Systems (CTBL-PCC-302)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 09 Hours (22.5% of total)</p>
+<hr>
+<h2>1. Introduction to Data and Information</h2>
+<h3>1.1 Key Definitions</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data</strong></td>
+<td>Raw, unorganised facts and figures without context</td>
+<td>101, "Rahul", "Mumbai", 95</td>
+</tr>
+<tr>
+<td><strong>Information</strong></td>
+<td>Data that has been processed, organised, and given meaning</td>
+<td>Student ID 101 is Rahul from Mumbai</td>
+</tr>
+<tr>
+<td><strong>Data Item</strong></td>
+<td>A single, indivisible unit of data</td>
+<td>A single field like "Name" or "Age"</td>
+</tr>
+<tr>
+<td><strong>Field (Column)</strong></td>
+<td>A named attribute of an entity</td>
+<td>"Roll_No", "Name", "Branch"</td>
+</tr>
+<tr>
+<td><strong>Record (Tuple)</strong></td>
+<td>A collection of related fields forming a complete set of data</td>
+<td>"101, Rahul, Computer Science"</td>
+</tr>
+<tr>
+<td><strong>File (Relation/Table)</strong></td>
+<td>A collection of related records</td>
+<td>A table of all students</td>
+</tr>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>Data about data; describes the structure of the database</td>
+<td>Table name, column names, data types</td>
+</tr>
+<tr>
+<td><strong>System Catalogue</strong></td>
+<td>A collection of metadata stored by the DBMS</td>
+<td>Contains definitions of all tables, views, indexes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Data → Information Pipeline:</strong></p>
+<pre><code>Raw Data → Processing/Analysis → Information → Decision Making
+   ↓                                    ↓
+&quot;101, Rahul&quot;                &quot;Rahul scored 92% in Semester 1&quot;
+</code></pre>
+<h3>1.2 Database vs Data Warehouse vs Data Dictionary</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Database</th>
+<th>Data Warehouse</th>
+<th>Data Dictionary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Operational data storage</td>
+<td>Analytical data storage</td>
+<td>Metadata storage</td>
+</tr>
+<tr>
+<td><strong>Users</strong></td>
+<td>Application users, analysts</td>
+<td>Data analysts, managers</td>
+<td>Developers, DBAs</td>
+</tr>
+<tr>
+<td><strong>Data Type</strong></td>
+<td>Current, detailed data</td>
+<td>Historical, aggregated data</td>
+<td>Structure definitions</td>
+</tr>
+<tr>
+<td><strong>Updates</strong></td>
+<td>Frequent (real-time)</td>
+<td>Periodic (batch loaded)</td>
+<td>Rarely (schema changes)</td>
+</tr>
+<tr>
+<td><strong>Query Type</strong></td>
+<td>OLTP (Online Transaction Processing)</td>
+<td>OLAP (Online Analytical Processing)</td>
+<td>Schema queries</td>
+</tr>
+<tr>
+<td><strong>Example</strong></td>
+<td>Student registration system</td>
+<td>5-year enrollment trends</td>
+<td>Table definitions, column types</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. File-Oriented System vs Database System</h2>
+<h3>2.1 File-Oriented System (File Processing System)</h3>
+<p>Traditional approach where each department or application maintains its own set of files.</p>
+<p><strong>Characteristics:</strong>
+- Data is stored in separate files for each application
+- Each file has its own structure
+- No sharing of data between applications
+- Each application must define its own data requirements</p>
+<p><strong>Advantages:</strong>
+- Simple to implement
+- Less expensive for small-scale applications
+- Easy to understand</p>
+<p><strong>Disadvantages:</strong>
+| Problem | Description |
+|---------|-------------|
+| <strong>Data Redundancy</strong> | Same data stored in multiple files (e.g., student address in multiple departments) |
+| <strong>Data Inconsistency</strong> | When data is updated in one file but not in another |
+| <strong>Data Isolation</strong> | Data spread across different files, making it hard to retrieve |
+| <strong>Integrity Problems</strong> | No standard way to enforce data integrity constraints |
+| <strong>Concurrency Issues</strong> | Multiple users accessing the same data simultaneously can cause conflicts |
+| <strong>Security Issues</strong> | Difficult to control access at the data level |
+| <strong>Program-Data Dependency</strong> | Changes in data structure require changes in all programs that use it |</p>
+<p><strong>Example:</strong> A university has separate files for:
+- Student records (in the Academic Office)
+- Fee records (in the Finance Office)
+- Hostel records (in the Hostel Office)</p>
+<p>If a student moves hostels, the change must be made in multiple files — and if missed, creates inconsistency.</p>
+<h3>2.2 Database System</h3>
+<p>A database system provides a systematic way to store, manage, and retrieve data.</p>
+<p><strong>Characteristics:</strong>
+- Data is stored in a centralised database
+- Multiple applications can share the same data
+- Data structure is independent of applications
+- Data integrity and security are enforced by the DBMS</p>
+<p><strong>Advantages over File Processing System:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Advantage</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minimised Data Redundancy</strong></td>
+<td>Data is stored only once</td>
+<td>Student address stored once in Student table</td>
+</tr>
+<tr>
+<td><strong>Data Consistency</strong></td>
+<td>Single source of truth</td>
+<td>Update happens once, reflected everywhere</td>
+</tr>
+<tr>
+<td><strong>Data Sharing</strong></td>
+<td>Multiple users/applications can access data simultaneously</td>
+<td>Students can check grades, fees, and hostel info</td>
+</tr>
+<tr>
+<td><strong>Data Integrity</strong></td>
+<td>Constraints ensure accuracy and consistency</td>
+<td>Roll number must be unique</td>
+</tr>
+<tr>
+<td><strong>Data Security</strong></td>
+<td>Access controls at database level</td>
+<td>Students can see only their own records</td>
+</tr>
+<tr>
+<td><strong>Reduced Program-Data Dependency</strong></td>
+<td>Changes in data structure don't affect applications</td>
+<td>Adding a new column doesn't require rewriting programs</td>
+</tr>
+<tr>
+<td><strong>Standards Compliance</strong></td>
+<td>Follows ANSI/ISO standards</td>
+<td>SQL is the standard query language</td>
+</tr>
+<tr>
+<td><strong>Concurrent Access</strong></td>
+<td>Multiple users can access data safely</td>
+<td>Students and staff can use the system simultaneously</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Database Administrator (DBA)</h2>
+<h3>3.1 Role and Responsibilities</h3>
+<p>The <strong>Database Administrator (DBA)</strong> is the person responsible for managing the entire database system. They ensure that data is available, secure, and performant.</p>
+<p><strong>Key Responsibilities:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Responsibility</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Database Design</strong></td>
+<td>Define database structure, tables, relationships</td>
+</tr>
+<tr>
+<td><strong>Installation &amp; Configuration</strong></td>
+<td>Install DBMS software and configure parameters</td>
+</tr>
+<tr>
+<td><strong>Security Management</strong></td>
+<td>Set up user accounts, permissions, and access controls</td>
+</tr>
+<tr>
+<td><strong>Backup and Recovery</strong></td>
+<td>Ensure data can be restored in case of failure</td>
+</tr>
+<tr>
+<td><strong>Performance Tuning</strong></td>
+<td>Optimise queries, indexing, and database structure</td>
+</tr>
+<tr>
+<td><strong>Monitoring</strong></td>
+<td>Track database performance and usage</td>
+</tr>
+<tr>
+<td><strong>Schema Management</strong></td>
+<td>Create, alter, and drop database objects</td>
+</tr>
+<tr>
+<td><strong>Data Integrity</strong></td>
+<td>Enforce constraints, referential integrity</td>
+</tr>
+<tr>
+<td><strong>Capacity Planning</strong></td>
+<td>Plan for future storage and performance needs</td>
+</tr>
+<tr>
+<td><strong>Disaster Recovery</strong></td>
+<td>Develop and test disaster recovery plans</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Types of DBAs</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>System DBA</strong></td>
+<td>Manages DBMS software, hardware, and configuration</td>
+</tr>
+<tr>
+<td><strong>Application DBA</strong></td>
+<td>Works with application developers on database design</td>
+</tr>
+<tr>
+<td><strong>Database Architect</strong></td>
+<td>Designs overall database structure and strategy</td>
+</tr>
+<tr>
+<td><strong>Data Administrator</strong></td>
+<td>Focuses on data governance, quality, and policies</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. DBMS Architecture</h2>
+<h3>4.1 Schemas, Sub-Schemas, and Instances</h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Schema</strong></td>
+<td>The overall structure of the database; the "blueprint"</td>
+<td>Student(Roll_No, Name, Branch, DOB)</td>
+</tr>
+<tr>
+<td><strong>Sub-Schema</strong></td>
+<td>The view of the database for a particular user or application</td>
+<td>A student can see only their own records</td>
+</tr>
+<tr>
+<td><strong>Instance</strong></td>
+<td>The actual data stored in the database at a particular point in time</td>
+<td>The records currently in the Student table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analogy:</strong>
+- <strong>Schema</strong> = The blueprint of a building
+- <strong>Sub-Schema</strong> = The floor plan for a specific floor
+- <strong>Instance</strong> = The building as it exists at a particular moment (with people moving in and out)</p>
+<h3>4.2 Three-Level ANSI-SPARC Architecture</h3>
+<p>The <strong>ANSI-SPARC (American National Standards Institute — Standards Planning and Requirements Committee)</strong> architecture provides a three-level abstraction for database systems. This architecture separates the user applications from the physical database.</p>
+<pre><code>┌─────────────────────────────────────────────────┐
+│                EXTERNAL LEVEL                    │
+│          (View Level / User Level)               │
+│  ┌──────────┐  ┌──────────┐  ┌──────────┐      │
+│  │ Student  │  │  Faculty  │  │ Admin    │      │
+│  │  View    │  │   View    │  │  View    │      │
+│  └────┬─────┘  └────┬─────┘  └────┬─────┘      │
+│       │              │              │             │
+├───────┼──────────────┼──────────────┼─────────────┤
+│           CONCEPTUAL LEVEL                            │
+│          (Logical Level)                              │
+│           Student Table                               │
+│           Faculty Table                               │
+│           Department Table                            │
+├──────────────────────┬───────────────────────────────┤
+│           INTERNAL LEVEL                              │
+│          (Physical Level)                             │
+│           Disk blocks, indexes, B+ trees             │
+│           Storage allocation, compression             │
+└──────────────────────┴───────────────────────────────┘
+</code></pre>
+<h4>4.2.1 External Level (View Level)</h4>
+<ul>
+<li>This is the <strong>topmost level</strong> of the architecture</li>
+<li>It represents the <strong>user's view</strong> of the database</li>
+<li>Different users can have different external views based on their needs</li>
+<li>It hides the complexity of the database from users</li>
+<li><strong>Sub-schema</strong> defines the external view for each user group</li>
+</ul>
+<p><strong>Example:</strong>
+- A <strong>Student</strong> sees: their courses, grades, and personal information
+- A <strong>Faculty</strong> sees: their courses, students enrolled, and marks
+- An <strong>Admin</strong> sees: all records, fee details, and system configuration</p>
+<h4>4.2.2 Conceptual Level (Logical Level)</h4>
+<ul>
+<li>This is the <strong>middle level</strong> of the architecture</li>
+<li>It represents the <strong>overall logical structure</strong> of the entire database</li>
+<li>It defines what data is stored and the relationships between them</li>
+<li>It is <strong>independent</strong> of both physical storage and user views</li>
+<li>The DBA defines the conceptual schema</li>
+</ul>
+<p><strong>Example:</strong>
+- Tables: Student, Faculty, Course, Department, Enrollment
+- Relationships: Student-enrolls-in-Course, Faculty-teaches-Course
+- Constraints: Roll_No is unique, foreign keys enforce relationships</p>
+<h4>4.2.3 Internal Level (Physical Level)</h4>
+<ul>
+<li>This is the <strong>lowest level</strong> of the architecture</li>
+<li>It describes <strong>how data is physically stored</strong> on the storage medium</li>
+<li>It defines storage structures, indexing methods, and data compression</li>
+<li>It is closest to the physical storage devices (hard disk, SSD)</li>
+</ul>
+<p><strong>Example:</strong>
+- Data stored in blocks on disk
+- B+ tree indexes for fast searching
+- Data compression to save space
+- Clustered indexes for frequently accessed data</p>
+<h3>4.3 Data Independence</h3>
+<p>Data independence is the ability to modify the schema at one level without affecting the schema at a higher level.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Physical Data Independence</strong></td>
+<td>Changes in internal level do not affect the conceptual level</td>
+<td>Changing from HDD to SSD, or modifying indexes</td>
+</tr>
+<tr>
+<td><strong>Logical Data Independence</strong></td>
+<td>Changes in conceptual level do not affect the external level</td>
+<td>Adding a new column or table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why Data Independence is Important:</strong>
+- Applications don't break when the database is modified
+- Physical changes (hardware, storage) don't affect users
+- Logical changes (adding tables) don't affect existing applications
+- Easier to maintain and upgrade the system</p>
+<h3>4.4 Advantages of Three-Tier Architecture</h3>
+<ol>
+<li><strong>Abstraction:</strong> Users only see what they need to see</li>
+<li><strong>Security:</strong> Physical details are hidden from users</li>
+<li><strong>Data Independence:</strong> Changes at one level don't affect other levels</li>
+<li><strong>Multi-view:</strong> Different users can see different views of the same data</li>
+<li><strong>Scalability:</strong> Easy to add new views or modify storage without affecting others</li>
+<li><strong>Maintainability:</strong> Easier to maintain and upgrade individual levels</li>
+</ol>
+<hr>
+<h2>5. Functions of DBMS</h2>
+<p>A <strong>DBMS (Database Management System)</strong> is software that allows users to create, manage, and manipulate databases.</p>
+<p><strong>Key Functions:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Definition</strong></td>
+<td>Creating, modifying, and deleting database structures (schemas)</td>
+</tr>
+<tr>
+<td><strong>Data Storage</strong></td>
+<td>Managing how data is physically stored on disk</td>
+</tr>
+<tr>
+<td><strong>Data Retrieval</strong></td>
+<td>Efficiently retrieving data based on user queries</td>
+</tr>
+<tr>
+<td><strong>Data Manipulation</strong></td>
+<td>Inserting, updating, and deleting data</td>
+</tr>
+<tr>
+<td><strong>Data Security</strong></td>
+<td>Controlling access to data through authentication and authorisation</td>
+</tr>
+<tr>
+<td><strong>Data Integrity</strong></td>
+<td>Enforcing rules to ensure data accuracy and consistency</td>
+</tr>
+<tr>
+<td><strong>Concurrency Control</strong></td>
+<td>Managing simultaneous access by multiple users</td>
+</tr>
+<tr>
+<td><strong>Backup and Recovery</strong></td>
+<td>Saving data periodically and restoring it in case of failure</td>
+</tr>
+<tr>
+<td><strong>Query Processing</strong></td>
+<td>Optimising and executing user queries efficiently</td>
+</tr>
+<tr>
+<td><strong>Transaction Management</strong></td>
+<td>Ensuring transactions follow ACID properties</td>
+</tr>
+<tr>
+<td><strong>Metadata Management</strong></td>
+<td>Storing and managing system catalogue information</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. Types of Data Models</h2>
+<h3>6.1 Overview of Data Models</h3>
+<p>A <strong>data model</strong> is a collection of concepts that describe the structure of a database and the rules for manipulating data.</p>
+<pre><code>Physical Data Model → Hierarchical Data Model → Network Data Model
+                                                       ↓
+Relational Data Model → Entity-Relationship Data Model → Object-Oriented Data Model
+</code></pre>
+<h3>6.2 Physical Data Model</h3>
+<p>The <strong>physical data model</strong> describes how data is actually stored on the physical storage medium (hard disk, SSD).</p>
+<p><strong>Characteristics:</strong>
+- Defines storage structures, file organisation, indexing methods
+- Specifies record lengths, field lengths, data types at physical level
+- Deals with performance optimisation (clustering, partitioning)
+- Changes are transparent to users and applications</p>
+<p><strong>Example:</strong> A table stored in 4KB disk blocks with a B+ tree index on the primary key.</p>
+<h3>6.3 Hierarchical Data Model</h3>
+<p>The <strong>hierarchical data model</strong> organises data in a tree-like structure with parent-child relationships.</p>
+<p><strong>Characteristics:</strong>
+- Data is organised as a tree of records
+- Each record has one parent (except the root)
+- Each record can have multiple children
+- Relationships are represented by parent-child links</p>
+<p><strong>Structure:</strong></p>
+<pre><code>        Root (Company)
+       /    |    \
+   Dept1  Dept2  Dept3
+    /  \     |
+  Emp1  Emp2  Emp3
+</code></pre>
+<p><strong>Advantages:</strong>
+- Simple and easy to understand
+- Fast for hierarchical data retrieval
+- Good for well-defined parent-child relationships</p>
+<p><strong>Disadvantages:</strong>
+- Rigid structure — cannot easily represent many-to-many relationships
+- Complex queries require traversal from root
+- Not suitable for complex relationships</p>
+<p><strong>Example:</strong> Organizational chart, file system hierarchy.</p>
+<h3>6.4 Network Data Model</h3>
+<p>The <strong>network data model</strong> is an extension of the hierarchical model that allows each record to have multiple parents (many-to-many relationships).</p>
+<p><strong>Characteristics:</strong>
+- Organised as a graph structure
+- A child record can have multiple parent records
+- Relationships are represented by sets (owner-member relationships)
+- More flexible than the hierarchical model</p>
+<p><strong>Structure:</strong></p>
+<pre><code>      Dept1 ───┐
+               ├── Employee
+      Dept2 ───┘
+</code></pre>
+<p><strong>Advantages:</strong>
+- More flexible than hierarchical model
+- Can represent many-to-many relationships
+- Better query performance for complex relationships</p>
+<p><strong>Disadvantages:</strong>
+- Complex to design and maintain
+- Difficult to learn and use
+- Database structure is dependent on the application</p>
+<p><strong>Example:</strong> Library systems (a book can have multiple authors, an author can write multiple books).</p>
+<h3>6.5 Relational Data Model (Most Important)</h3>
+<p>The <strong>relational data model</strong> represents data as tables (relations) with rows and columns. It was proposed by <strong>E.F. Codd in 1970</strong> and is the most widely used data model today.</p>
+<p><strong>Key Concepts:</strong>
+- <strong>Relation:</strong> A table with rows and columns
+- <strong>Tuple:</strong> A row in a table (represents a single record)
+- <strong>Attribute:</strong> A column in a table (represents a field)
+- <strong>Domain:</strong> The set of permissible values for an attribute
+- <strong>Cardinality:</strong> The number of rows in a table
+- <strong>Degree:</strong> The number of columns in a table
+- <strong>Primary Key:</strong> A column (or set of columns) that uniquely identifies each row
+- <strong>Foreign Key:</strong> A column that creates a link between two tables</p>
+<p><strong>Example Table — Student:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Roll_No (PK)</th>
+<th>Name</th>
+<th>Branch</th>
+<th>Age</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>CS</td>
+<td>20</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>IT</td>
+<td>21</td>
+</tr>
+<tr>
+<td>103</td>
+<td>Amit</td>
+<td>EC</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Advantages:</strong>
+- Simple and easy to understand (tables are familiar)
+- Strong mathematical foundation (relational algebra and calculus)
+- Data independence (physical and logical)
+- Supports data integrity constraints (primary key, foreign key)
+- Declarative query language (SQL)
+- Flexible schema (can add columns easily)
+- Widely supported by DBMS products</p>
+<p><strong>Disadvantages:</strong>
+- Can be slower for complex hierarchical relationships
+- May require many joins for complex queries
+- Not as efficient as hierarchical/network models for some operations</p>
+<p><strong>Examples of Relational DBMS (RDBMS):</strong>
+- Oracle, MySQL, PostgreSQL, SQL Server, SQLite</p>
+<h3>6.6 Entity-Relationship (E-R) Data Model</h3>
+<p>The <strong>Entity-Relationship model</strong> was proposed by <strong>Peter Chen in 1976</strong>. It provides a high-level, conceptual view of data using entities, attributes, and relationships.</p>
+<p><strong>Key Concepts:</strong>
+- <strong>Entity:</strong> A real-world object or concept (e.g., Student, Course)
+- <strong>Attribute:</strong> Properties of an entity (e.g., Name, Age)
+- <strong>Relationship:</strong> Association between entities (e.g., Student-enrolls-in-Course)
+- <strong>ER Diagram:</strong> A visual representation using symbols</p>
+<p><strong>ER Diagram Symbols:</strong>
+- <strong>Rectangle:</strong> Entity
+- <strong>Oval:</strong> Attribute
+- <strong>Diamond:</strong> Relationship
+- <strong>Lines:</strong> Connect entities to relationships</p>
+<p><strong>Example:</strong></p>
+<pre><code>  ┌─────────┐      ┌──────────┐      ┌─────────┐
+  │ Student  │─────▶│ Enrolls  │─────▶│  Course  │
+  └────┬────┘      └──────────┘      └────┬────┘
+       │                                  │
+  ┌────┴────┐                       ┌────┴────┐
+  │ Name    │                       │ Title   │
+  │ Roll_No │                       │ Credits │
+  └─────────┘                       └─────────┘
+</code></pre>
+<p><strong>Advantages:</strong>
+- Easy to understand and visualise
+- Close to how users think about data
+- Useful for database design
+- Helps communicate requirements to stakeholders</p>
+<p><strong>Disadvantages:</strong>
+- Not directly executable (must be converted to relational model)
+- No formal mathematical foundation like relational model
+- Does not specify how data is stored</p>
+<h3>6.7 Object-Oriented Data Model</h3>
+<p>The <strong>object-oriented data model</strong> combines the features of object-oriented programming with database concepts.</p>
+<p><strong>Key Concepts:</strong>
+- <strong>Object:</strong> An instance of a class with attributes and methods
+- <strong>Class:</strong> A blueprint for objects
+- <strong>Inheritance:</strong> Classes can inherit attributes and methods from other classes
+- <strong>Encapsulation:</strong> Data and methods are bundled together
+- <strong>Polymorphism:</strong> Objects can take multiple forms
+- <strong>Abstraction:</strong> Hiding internal details</p>
+<p><strong>Example:</strong></p>
+<pre><code>Class: Person
+  Attributes: Name, Age, Address
+  Methods: GetDetails(), UpdateAddress()
+
+Class: Student (inherits from Person)
+  Attributes: Roll_No, Branch, Grade
+  Methods: Enroll(), Withdraw()
+</code></pre>
+<p><strong>Advantages:</strong>
+- Suitable for complex data types (images, audio, video)
+- Supports inheritance and polymorphism
+- Good for object-oriented programming integration
+- Useful for multimedia and CAD/CAM applications</p>
+<p><strong>Disadvantages:</strong>
+- Complex and difficult to learn
+- Lack of standard query language (SQL doesn't fully support OO)
+- Performance can be lower than relational models for simple queries
+- Less widely adopted than relational model</p>
+<p><strong>Examples:</strong> PostgreSQL (partial OO support), ObjectStore, Versant.</p>
+<h3>6.8 Comparison of Data Models</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Hierarchical</th>
+<th>Network</th>
+<th>Relational</th>
+<th>ER Model</th>
+<th>Object-Oriented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structure</strong></td>
+<td>Tree</td>
+<td>Graph</td>
+<td>Tables</td>
+<td>Conceptual</td>
+<td>Objects/Classes</td>
+</tr>
+<tr>
+<td><strong>Relationships</strong></td>
+<td>One-to-many</td>
+<td>Many-to-many</td>
+<td>Through keys</td>
+<td>Through links</td>
+<td>Through references</td>
+</tr>
+<tr>
+<td><strong>Complexity</strong></td>
+<td>Low</td>
+<td>High</td>
+<td>Low</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Flexibility</strong></td>
+<td>Rigid</td>
+<td>Flexible</td>
+<td>Very flexible</td>
+<td>Conceptual</td>
+<td>Very flexible</td>
+</tr>
+<tr>
+<td><strong>Query Language</strong></td>
+<td>Proprietary</td>
+<td>DLI</td>
+<td>SQL (standard)</td>
+<td>ER Diagrams</td>
+<td>OOQL, OQL</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>File systems</td>
+<td>Library systems</td>
+<td>General purpose</td>
+<td>Database design</td>
+<td>Multimedia apps</td>
+</tr>
+<tr>
+<td><strong>Industry Adoption</strong></td>
+<td>Low (legacy)</td>
+<td>Low</td>
+<td><strong>Very High</strong></td>
+<td>High (design)</td>
+<td>Niche</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. Types of Database Systems</h2>
+<h3>7.1 Centralized Database System</h3>
+<ul>
+<li>Data is stored and managed in a <strong>single central location</strong></li>
+<li>All users access the database through the same server</li>
+<li>Simple architecture, easy to maintain</li>
+</ul>
+<p><strong>Advantages:</strong>
+- Simple to manage and maintain
+- Data is centrally controlled
+- Easier to implement security</p>
+<p><strong>Disadvantages:</strong>
+- Single point of failure
+- Performance degrades with increased users
+- Limited scalability</p>
+<h3>7.2 Parallel Database System</h3>
+<ul>
+<li>Uses <strong>multiple processors and disks</strong> to improve performance</li>
+<li>Queries are processed in parallel across multiple processors</li>
+</ul>
+<p><strong>Advantages:</strong>
+- High performance and throughput
+- Scalable — add more processors for more capacity</p>
+<p><strong>Disadvantages:</strong>
+- Expensive hardware required
+- Complex to configure and maintain</p>
+<h3>7.3 Client-Server Database System</h3>
+<ul>
+<li><strong>Client</strong> (front-end) sends requests</li>
+<li><strong>Server</strong> (back-end) processes requests and returns results</li>
+<li>Two-tier or three-tier architecture</li>
+</ul>
+<p><strong>Advantages:</strong>
+- Good balance of performance and manageability
+- Scalable
+- Industry standard architecture</p>
+<p><strong>Disadvantages:</strong>
+- Requires network infrastructure
+- Client and server must be compatible</p>
+<h3>7.4 Distributed Database System</h3>
+<ul>
+<li>Data is stored across <strong>multiple physical locations</strong> (sites)</li>
+<li>Each site has its own DBMS</li>
+<li>Sites communicate over a network</li>
+<li>Appears as a single logical database to users</li>
+</ul>
+<p><strong>Types of Distribution:</strong>
+| Type | Description |
+|------|-------------|
+| <strong>Fragmentation</strong> | Data is divided into fragments stored at different sites |
+| <strong>Replication</strong> | Copies of data stored at multiple sites |
+| <strong>Partitioning</strong> | Different subsets of data at different sites |</p>
+<p><strong>Advantages:</strong>
+- Local access is faster (data stored near users)
+- High availability (if one site fails, others continue)
+- Scalable — can add new sites</p>
+<p><strong>Disadvantages:</strong>
+- Complex design and management
+- Data consistency is challenging
+- Higher cost (network, replication)</p>
+<h3>7.5 NoSQL Database</h3>
+<p><strong>NoSQL (Not Only SQL)</strong> databases are non-relational databases designed for large-scale, distributed data storage.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Document</strong></td>
+<td>Store data as documents (JSON, XML)</td>
+<td>MongoDB, CouchDB</td>
+</tr>
+<tr>
+<td><strong>Key-Value</strong></td>
+<td>Simple key-value pairs</td>
+<td>Redis, DynamoDB</td>
+</tr>
+<tr>
+<td><strong>Column-Family</strong></td>
+<td>Store data in columns rather than rows</td>
+<td>Cassandra, HBase</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td>Store data as nodes and edges</td>
+<td>Neo4j, JanusGraph</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Advantages:</strong>
+- Highly scalable (horizontal scaling)
+- Flexible schema
+- High performance for specific use cases
+- Good for big data and real-time web apps</p>
+<p><strong>Disadvantages:</strong>
+- Lack of standard query language
+- Weaker data consistency (eventual consistency)
+- Limited support for complex joins</p>
+<h3>7.6 Vector Database</h3>
+<p>Vector databases store and query <strong>vector embeddings</strong> (numerical representations of data). They are used for <strong>AI, machine learning, and similarity search</strong>.</p>
+<p><strong>Use Cases:</strong>
+- Image recognition (find similar images)
+- Natural language processing (find similar text)
+- Recommendation systems (find similar products)
+- Anomaly detection (find outliers)</p>
+<p><strong>Examples:</strong> Pinecone, Weaviate, Milvus, FAISS</p>
+<hr>
+<h2>8. Solved Examples</h2>
+<p><strong>Example 1:</strong> Differentiate between data and information with examples.</p>
+<p><strong>Solution:</strong>
+- <strong>Data</strong> refers to raw, unorganised facts and figures without context. Example: "101, Rahul, 20, CS"
+- <strong>Information</strong> is data that has been processed, organised, and given meaning. Example: "Student Rahul (Roll No. 101) is 20 years old and studying Computer Science."</p>
+<p><strong>Example 2:</strong> Explain the disadvantages of file-oriented systems.</p>
+<p><strong>Solution:</strong>
+1. <strong>Data Redundancy:</strong> Same data stored in multiple files, wasting storage
+2. <strong>Data Inconsistency:</strong> Updates in one file may not be reflected in another
+3. <strong>Data Isolation:</strong> Data spread across different files, difficult to retrieve
+4. <strong>Integrity Problems:</strong> No standard way to enforce data integrity
+5. <strong>Concurrency Issues:</strong> Multiple users accessing data can cause conflicts
+6. <strong>Security Issues:</strong> Difficult to control access at data level
+7. <strong>Program-Data Dependency:</strong> Changes in data structure require program changes</p>
+<p><strong>Example 3:</strong> Explain the three levels of ANSI-SPARC architecture with a diagram.</p>
+<p><strong>Solution:</strong>
+The ANSI-SPARC architecture has three levels:</p>
+<ol>
+<li>
+<p><strong>External Level (View Level):</strong> Represents individual user views. Each user sees only the data they need. Example: A student sees only their own records.</p>
+</li>
+<li>
+<p><strong>Conceptual Level (Logical Level):</strong> Represents the overall logical structure of the entire database. Defines what data is stored and relationships. Example: Tables for Student, Course, Department and their relationships.</p>
+</li>
+<li>
+<p><strong>Internal Level (Physical Level):</strong> Describes how data is physically stored on disk. Defines storage structures, indexing, and compression.</p>
+</li>
+</ol>
+<p>The architecture provides two types of data independence: Physical data independence (changes in internal level don't affect conceptual level) and Logical data independence (changes in conceptual level don't affect external level).</p>
+<p><strong>Example 4:</strong> Compare the relational data model with the object-oriented data model.</p>
+<p><strong>Solution:</strong>
+- <strong>Structure:</strong> Relational model uses tables with rows and columns; Object-oriented model uses classes with objects, attributes, and methods.
+- <strong>Relationships:</strong> Relational model uses foreign keys; Object-oriented model uses references and inheritance.
+- <strong>Complexity:</strong> Relational model is simple; Object-oriented model is more complex but supports advanced features.
+- <strong>Query Language:</strong> Relational model uses SQL; Object-oriented model uses OQL/OOQL.
+- <strong>Use Cases:</strong> Relational model is best for general-purpose databases; Object-oriented model is best for complex data types (images, multimedia).
+- <strong>Adoption:</strong> Relational model is most widely used; Object-oriented model is niche.</p>
+<p><strong>Example 5:</strong> Explain the advantages of a database system over a file-oriented system.</p>
+<p><strong>Solution:</strong>
+1. <strong>Minimised Data Redundancy:</strong> Data is stored only once
+2. <strong>Data Consistency:</strong> Single source of truth ensures consistency
+3. <strong>Data Sharing:</strong> Multiple users can access data simultaneously
+4. <strong>Data Integrity:</strong> Constraints ensure accuracy
+5. <strong>Data Security:</strong> Access controls at database level
+6. <strong>Reduced Program-Data Dependency:</strong> Changes in schema don't affect applications
+7. <strong>Standards Compliance:</strong> Follows ANSI/ISO standards (SQL)
+8. <strong>Concurrent Access:</strong> Multiple users can safely access data at the same time</p>
+<hr>
+<h2>9. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Three-Level ANSI-SPARC Architecture</strong> — Diagram-based question, almost guaranteed
+2. <strong>File-Oriented System vs Database System</strong> — Comparison table, classic question
+3. <strong>Data Models</strong> — Especially Relational vs others
+4. <strong>Data, Information, Metadata</strong> — Basic definitions, 2-5 marks
+5. <strong>DBMS Functions</strong> — Theory-based, straightforward
+6. <strong>Types of Database Systems</strong> — Brief descriptions with advantages/disadvantages</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define metadata; What is an instance?; Name any two data models
+- <strong>5 marks:</strong> Differentiate between data and information; Explain the three levels of ANSI-SPARC architecture; List the functions of DBMS
+- <strong>10 marks:</strong> Compare file-oriented system with database system; Explain different types of data models; Describe the three-tier database architecture with advantages</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting to draw the ANSI-SPARC architecture diagram (it's a guaranteed marks question)
+- ❌ Confusing instance with schema
+- ❌ Not listing all disadvantages of file-oriented systems
+- ❌ Forgetting that Relational model was proposed by E.F. Codd
+- ❌ Not mentioning data independence in ANSI-SPARC context</p>
+<hr>
+<h2>10. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I define data, information, data item, field, record, metadata?</li>
+<li>[ ] Can I explain the difference between database, data warehouse, and data dictionary?</li>
+<li>[ ] Can I list all disadvantages of file-oriented systems?</li>
+<li>[ ] Can I explain the advantages of a database system?</li>
+<li>[ ] Can I describe the role and responsibilities of a DBA?</li>
+<li>[ ] Can I define schema, sub-schema, and instance?</li>
+<li>[ ] Can I explain the three-level ANSI-SPARC architecture with a diagram?</li>
+<li>[ ] Can I explain physical and logical data independence?</li>
+<li>[ ] Can I list all functions of a DBMS?</li>
+<li>[ ] Can I compare all five data models (hierarchical, network, relational, ER, OO)?</li>
+<li>[ ] Can I explain all types of database systems (centralized, parallel, client-server, distributed, NoSQL, vector)?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

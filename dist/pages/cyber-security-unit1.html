@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: Introduction to Cyber Security, Essentials of Cyber Security</title>
+<meta name="description" content="Introduction to Cyber Security notes for Essentials of Cyber Security">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../cyber-security.html">Back to Essentials of Cyber Security</a></p><div class="prose"><h1>Unit 1: Introduction to Cyber Security</h1>
+<p><strong>Course:</strong> Essentials of Cyber Security (CTBL-ESC-301)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 07 Hours (21.9% of total)</p>
+<hr>
+<h2>1. Understanding Cyberspace</h2>
+<h3>1.1 What is Cyberspace?</h3>
+<p>Cyberspace is the invisible, global network environment that encompasses all electronic communications and digital interactions. It's not a physical place you can visit — it's the interconnected world of computers, networks, data, and the people who use them.</p>
+<p>Think of it like the atmosphere — you can't see it, but everything digital happens within it. Every time you send an email, make an online payment, browse social media, or use a mobile app, you're operating in cyberspace.</p>
+<p><strong>The key components of cyberspace are:</strong>
+- <strong>Hardware:</strong> Computers, servers, routers, mobile devices
+- <strong>Software:</strong> Operating systems, applications, protocols
+- <strong>Data:</strong> Information stored, processed, and transmitted electronically
+- <strong>Networks:</strong> The infrastructure connecting all devices (internet, intranets, mobile networks)
+- <strong>People:</strong> The users, administrators, attackers, and defenders who interact within this space</p>
+<h3>1.2 Scope of Cyberspace</h3>
+<p>Cyberspace extends far beyond just the internet. It includes:</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Internet</td>
+<td>Web browsing, email, social media</td>
+</tr>
+<tr>
+<td>Intranet</td>
+<td>Corporate internal networks</td>
+</tr>
+<tr>
+<td>Mobile Networks</td>
+<td>Cellular data, Bluetooth, NFC</td>
+</tr>
+<tr>
+<td>IoT Devices</td>
+<td>Smart homes, connected cars, wearables</td>
+</tr>
+<tr>
+<td>Cloud Computing</td>
+<td>AWS, Azure, Google Cloud</td>
+</tr>
+<tr>
+<td>Embedded Systems</td>
+<td>ATMs, traffic lights, medical devices</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. What is Cyber Security?</h2>
+<h3>2.1 Definition</h3>
+<p>Cyber security is the practice of protecting systems, networks, programmes, data, and devices from digital attacks, unauthorised access, damage, or theft.</p>
+<p>In simpler terms, cyber security is about keeping our digital lives safe. Just as you lock your front door to protect your home, cyber security measures protect your digital information and devices.</p>
+<p><strong>Official Definition (NIST):</strong> "The ability to protect or defend the use of cyberspace through informatics."</p>
+<h3>2.2 Cyber Security vs Information Security</h3>
+<p>While these terms are often used interchangeably, there is an important distinction:</p>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Information Security</th>
+<th>Cyber Security</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scope</strong></td>
+<td>Broader — covers all forms of information</td>
+<td>Narrower — focused on digital/electronic information</td>
+</tr>
+<tr>
+<td><strong>Protection</strong></td>
+<td>Physical documents, digital data, verbal information</td>
+<td>Only digital/electronic data</td>
+</tr>
+<tr>
+<td><strong>Threats</strong></td>
+<td>Physical theft, fire, natural disasters, hacking</td>
+<td>Hacking, malware, phishing, network attacks</td>
+</tr>
+<tr>
+<td><strong>Methods</strong></td>
+<td>Physical locks, access control, encryption</td>
+<td>Firewalls, antivirus, encryption, intrusion detection</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Analogy:</strong> If information security is the umbrella term for protecting any information, then cyber security is specifically about protecting digital information from electronic threats.</p>
+<h3>2.3 Core Principles — The CIA Triad</h3>
+<p>The foundation of cyber security rests on three core principles, known collectively as the <strong>CIA Triad</strong>:</p>
+<p><strong>1. Confidentiality:</strong> Ensuring that information is accessible only to those who are authorised to see it. Think of it as "need-to-know" basis.</p>
+<p><strong>Examples:</strong> Password protection, encryption, access control lists, biometric authentication.</p>
+<p><strong>2. Integrity:</strong> Ensuring that information is accurate, complete, and has not been altered in an unauthorised manner. The data you receive is exactly what was sent.</p>
+<p><strong>Examples:</strong> Digital signatures, hash functions, checksums, version control, audit trails.</p>
+<p><strong>3. Availability:</strong> Ensuring that information and systems are accessible and usable when needed by authorised users. Even a perfectly secure system is useless if it's down.</p>
+<p><strong>Examples:</strong> Redundant systems, backup servers, disaster recovery plans, DDoS protection.</p>
+<p><strong>The CIA Triad in Practice:</strong>
+- <strong>Banking System:</strong> Confidentiality (your PIN is secret), Integrity (your balance isn't changed illegally), Availability (ATM works 24/7)
+- <strong>Email:</strong> Confidentiality (only the recipient reads it), Integrity (content isn't altered in transit), Availability (email service is always running)
+- <strong>Hospital Records:</strong> Confidentiality (patient data is private), Integrity (medical history isn't tampered with), Availability (doctors need access during emergencies)</p>
+<p><strong>Note:</strong> A fourth principle, <strong>Non-repudiation</strong>, is sometimes added to the triad. It ensures that someone cannot deny having performed an action (like sending a message or making a transaction). Digital signatures provide non-repudiation.</p>
+<hr>
+<h2>3. Evolution of Cyber Security</h2>
+<h3>3.1 Timeline of Key Cyber Security Milestones</h3>
+<p>Understanding how cyber security evolved helps us appreciate why today's threats are so sophisticated.</p>
+<p><strong>1980s — The Early Days:</strong>
+- First computer virus (Brain virus, 1986)
+- Creation of computer crime laws
+- Early antivirus software emerged</p>
+<p><strong>1990s — The Internet Boom:</strong>
+- World Wide Web becomes mainstream
+- First major viruses (Melissa, 1999; ILOVEYOU, 2000)
+- Development of firewalls
+- First denial-of-service attacks</p>
+<p><strong>2000s — The Age of organised Cyber Crime:</strong>
+- Ransomware emerges (Icarus, 1989, but gained prominence in 2000s)
+- Identity theft becomes a major crime
+- Creation of CERT teams worldwide
+- 9/11 leads to increased cyber security focus</p>
+<p><strong>2010s — Modern Threats:</strong>
+- Advanced Persistent Threats (APTs)
+- State-sponsored cyber attacks (Stuxnet, 2010)
+- Mobile security concerns
+- Cloud computing security
+- Internet of Things (IoT) vulnerabilities</p>
+<p><strong>2020s — Current Landscape:</strong>
+- Ransomware as a Service (RaaS)
+- AI-powered attacks
+- Supply chain attacks (SolarWinds, 2020)
+- Zero-day exploits
+- Quantum computing threats to encryption</p>
+<h3>3.2 Notable Cyber Incidents</h3>
+<p><strong>Morris Worm (1988):</strong> The first major internet worm, created by Robert Morris. It infected about 6,000 computers (roughly 10% of internet-connected systems at the time). It led to the creation of CERT.</p>
+<p><strong>ILOVEYOU Virus (2000):</strong> Spread through email with the subject line "ILOVEYOU". It infected an estimated 50 million computers worldwide, causing an estimated $10–15 billion in damage.</p>
+<p><strong>Stuxnet (2010):</strong> A highly sophisticated computer worm discovered in 2010. It targeted Iran's nuclear programme by sabotaging uranium enrichment centrifuges. It was the first weaponised use of a computer worm.</p>
+<p><strong>Sony Pictures Hack (2014):</strong> North Korean state-sponsored attack that leaked thousands of unreleased films and private employee data, causing estimated $35 million in damage.</p>
+<p><strong>WannaCry Ransomware (2017):</strong> Spread to over 200,000 computers across 150 countries in just days. It encrypted files and demanded Bitcoin payments. Affected the UK's National Health Service (NHS) badly.</p>
+<p><strong>SolarWinds Hack (2020):</strong> One of the most significant supply chain attacks in history. Hackers compromised the software update process of SolarWinds' Orion software, affecting thousands of organisations, including multiple US government agencies.</p>
+<hr>
+<h2>4. Why is Cyber Security Necessary?</h2>
+<h3>4.1 In Industry</h3>
+<p>Modern businesses are entirely digital. A single security breach can cost millions of dollars, destroy customer trust, and even lead to company collapse.</p>
+<p><strong>Reasons cyber security is critical for industry:</strong>
+- <strong>Protection of Intellectual Property:</strong> Trade secrets, research data, proprietary algorithms
+- <strong>Customer Data Protection:</strong> Personal information, payment details, health records
+- <strong>Business Continuity:</strong> Downtime from cyber attacks costs an average of $5,000 per minute
+- <strong>Regulatory Compliance:</strong> Laws like GDPR, HIPAA, and the IT Act require data protection
+- <strong>Reputation Management:</strong> A breach can permanently damage brand reputation
+- <strong>Financial Protection:</strong> Average cost of a data breach in 2023 was $4.45 million</p>
+<h3>4.2 In Government</h3>
+<p>Government systems are the prime targets of cyber attacks because they hold sensitive national data, control critical infrastructure, and have the most to gain from successful attacks.</p>
+<p><strong>Government cyber security concerns:</strong>
+- <strong>National Security:</strong> Military plans, intelligence data, diplomatic communications
+- <strong>Critical Infrastructure:</strong> Power grids, water supply, transportation systems, financial markets
+- <strong>Election Security:</strong> Protecting voting systems from foreign interference
+- <strong>Public Services:</strong> Healthcare records, tax information, citizen databases
+- <strong>Cyber Warfare:</strong> Nation-state attacks on other countries' systems</p>
+<p><strong>Example:</strong> The 2015 cyber attack on Ukraine's power grid left 230,000 people without electricity for hours. This was one of the first successful cyber attacks on a power grid.</p>
+<hr>
+<h2>5. Advantages of Cyber Security</h2>
+<p>Good cyber security isn't just about preventing attacks — it brings many positive benefits:</p>
+<ol>
+<li><strong>Protection of Sensitive Data:</strong> Prevents theft of personal information, financial data, and trade secrets</li>
+<li><strong>Business Continuity:</strong> Ensures systems and services remain available</li>
+<li><strong>Customer Trust:</strong> Customers are more likely to do business with companies that protect their data</li>
+<li><strong>Regulatory Compliance:</strong> Helps organisations comply with laws and regulations</li>
+<li><strong>Brand Protection:</strong> Prevents reputation damage from security breaches</li>
+<li><strong>Financial Savings:</strong> The cost of prevention is far less than the cost of a breach</li>
+<li><strong>Competitive Advantage:</strong> Strong security practices attract more customers and partners</li>
+<li><strong>Personal Safety:</strong> Protects individuals from identity theft, financial fraud, and privacy violations</li>
+</ol>
+<hr>
+<h2>6. National and International Cyber Security Bodies</h2>
+<h3>6.1 CERT-In (Indian Computer Emergency Response Team)</h3>
+<p><strong>CERT-In</strong> is India's national agency for protecting and strengthening India's critical information infrastructure. It is part of the Ministry of Electronics and Information Technology (MeitY).</p>
+<p><strong>Role and Functions:</strong>
+- Acts as the national nodal agency for responding to computer security incidents
+- Issues guidelines, alerts, and advisories on cyber security threats
+- Collects and analyses cyber threat intelligence
+- Coordinates incident response activities
+- Maintains a database of cyber security incidents in India
+- Provides early warning of security breaches
+- Publishes reports on cyber security trends</p>
+<p><strong>Contact Information:</strong>
+- Website: www.cert-in.org.in
+- Email: certin@meitby.gov.in
+- Toll-Free Number: 1800-11-7007 (1800-11-CERT)</p>
+<p><strong>CERT-In Guidelines:</strong> CERT-In has issued several important guidelines, including:
+- Holding companies must retain server logs for 180 days
+- Mandatory reporting of cyber incidents within 6 hours
+- Guidelines for incident response teams in critical infrastructure organisations</p>
+<h3>6.2 Interpol — International Cyber Crime</h3>
+<p><strong>Interpol</strong> (International Criminal Police Organisation) is an international organisation that facilitates cross-border police cooperation.</p>
+<p><strong>Cyber Crime Role:</strong>
+- Operates a global 24/7 secure communication network
+- Runs cybercrime investigations and operations
+- Provides training and capacity building to member countries
+- Maintains databases of cyber criminals and attack patterns
+- Coordinates multinational operations against cyber crime syndicates
+- Hosts the International Centre for Digital Crime Investigation</p>
+<p><strong>Notable Operations:</strong>
+- <strong>Operation Trojan Shield (2021):</strong> Disrupted a criminal communications network used by over 800 suspects worldwide
+- <strong>Operation Pangea:</strong> Targets online illicit trade in pharmaceuticals and medical devices</p>
+<h3>6.3 NATO CCDCOE (Cooperative Cyber Defence Centre of Excellence)</h3>
+<p>The <strong>NATO CCDCOE</strong> is an international military organisation based in Tallinn, Estonia.</p>
+<p><strong>Role and Functions:</strong>
+- Research and analysis of cyber defence issues
+- Cyber defence exercises and simulations
+- Policy development and strategic analysis
+- Education and training for NATO member states
+- Development of international cyber law frameworks
+- Analysis of cyber threats and vulnerabilities</p>
+<p><strong>Notable Work:</strong>
+- Developed the <strong>Tallinn Manual</strong> (2013, updated 2017), which is a non-binding academic study on how existing international law applies to cyber warfare</p>
+<h3>6.4 ISO/IEC 27001</h3>
+<p><strong>ISO/IEC 27001</strong> is the international standard for information security management systems (ISMS).</p>
+<p><strong>What it provides:</strong>
+- A systematic approach to managing sensitive company information
+- A framework of policies, procedures, and controls
+- Certification that an organisation has implemented proper security measures
+- Helps build trust with customers, partners, and regulators</p>
+<p><strong>Key Components:</strong>
+- Information Security Policy
+- Risk Assessment and Treatment
+- Statement of Applicability
+- Incident Management
+- Continual Improvement</p>
+<hr>
+<h2>7. Cyber-crime Handling and Reporting</h2>
+<h3>7.1 Reporting Cyber Crime in India</h3>
+<p>India has a dedicated framework for reporting and handling cyber crimes:</p>
+<p><strong>National Cyber Crime Reporting Portal:</strong>
+- Website: www.cybercrime.gov.in
+- Toll-Free Number: 1930
+- Available for reporting: Online banking frauds, financial frauds, child abuse, cyber terrorism, etc.</p>
+<p><strong>Women-focused Cyber Crime Helpline:</strong>
+- Women can report cyber crimes against women via:
+  - Website: www.cybercrime.gov.in
+  - Phone: 1090 or 112</p>
+<h3>7.2 Types of Cyber Crimes Reportable</h3>
+<table>
+<thead>
+<tr>
+<th>Type of Crime</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Financial Frauds</td>
+<td>Online banking frauds, credit card frauds, UPI frauds</td>
+</tr>
+<tr>
+<td>Child Sexual Abuse Material</td>
+<td>Possession, distribution of child pornography</td>
+</tr>
+<tr>
+<td>Cyber Terrorism</td>
+<td>Attacks on critical infrastructure, threats to national security</td>
+</tr>
+<tr>
+<td>Identity Theft</td>
+<td>Using someone's personal information fraudulently</td>
+</tr>
+<tr>
+<td>Cyber Stalking</td>
+<td>Harassment, threats, or surveillance through electronic means</td>
+</tr>
+<tr>
+<td>Online Scams</td>
+<td>Investment scams, fake job offers, phishing</td>
+</tr>
+<tr>
+<td>Defamation</td>
+<td>Publishing false information to damage reputation</td>
+</tr>
+</tbody>
+</table>
+<h3>7.3 International Reporting</h3>
+<table>
+<thead>
+<tr>
+<th>Organisation</th>
+<th>Website</th>
+<th>Focus</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FBI Internet Crime Complaint Center (IC3)</td>
+<td>www.ic3.gov</td>
+<td>Internet crime complaints (US)</td>
+</tr>
+<tr>
+<td>Interpol</td>
+<td>www.interpol.int</td>
+<td>International cyber crime</td>
+</tr>
+<tr>
+<td>ENISA (European Union Agency for Cybersecurity)</td>
+<td>www.enisa.europa.eu</td>
+<td>EU cyber security</td>
+</tr>
+<tr>
+<td>CERT-EU</td>
+<td>www.cert.europa.eu</td>
+<td>European Union institutions</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>8. Common Cyber Threat Landscape</h2>
+<h3>8.1 Categories of Cyber Threats</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Examples</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Malware</strong></td>
+<td>Viruses, worms, Trojans, ransomware</td>
+<td>Data theft, system damage</td>
+</tr>
+<tr>
+<td><strong>Phishing</strong></td>
+<td>Email scams, spear phishing, whaling</td>
+<td>Identity theft, financial loss</td>
+</tr>
+<tr>
+<td><strong>Social Engineering</strong></td>
+<td>Pretexting, baiting, tailgating</td>
+<td>Information manipulation</td>
+</tr>
+<tr>
+<td><strong>Network Attacks</strong></td>
+<td>DDoS, man-in-the-middle, DNS spoofing</td>
+<td>Service disruption, data interception</td>
+</tr>
+<tr>
+<td><strong>Application Attacks</strong></td>
+<td>SQL injection, XSS, buffer overflow</td>
+<td>Data breach, system compromise</td>
+</tr>
+<tr>
+<td><strong>Insider Threats</strong></td>
+<td>Disgruntled employees, negligent users</td>
+<td>Data leaks, sabotage</td>
+</tr>
+<tr>
+<td><strong>Supply Chain Attacks</strong></td>
+<td>Compromising third-party vendors</td>
+<td>Wide-scale compromise</td>
+</tr>
+</tbody>
+</table>
+<h3>8.2 Why Cyber Security is a Growing Concern</h3>
+<ol>
+<li><strong>Digital Transformation:</strong> More businesses and services are moving online</li>
+<li><strong>IoT Proliferation:</strong> Billions of connected devices create more attack surfaces</li>
+<li><strong>Remote Work:</strong> Pandemic accelerated remote work, expanding the attack perimeter</li>
+<li><strong>Advanced Threat Actors:</strong> Nation-states and organised crime groups invest heavily in cyber weapons</li>
+<li><strong>Data Value:</strong> Personal and financial data is extremely valuable on the dark web</li>
+<li><strong>Regulatory Scrutiny:</strong> Companies face heavy penalties for data breaches</li>
+<li><strong>Skills Gap:</strong> There are 3.5 million unfilled cyber security positions worldwide</li>
+</ol>
+<hr>
+<h2>9. Solved Examples</h2>
+<p><strong>Example 1:</strong> Explain how the CIA triad applies to an online banking system.</p>
+<p><strong>Solution:</strong>
+- <strong>Confidentiality:</strong> The bank uses encryption (SSL/TLS) to protect your login credentials and personal data. Only authorised bank staff can access your account information.
+- <strong>Integrity:</strong> The bank uses digital signatures and hash functions to ensure that transaction amounts and details cannot be altered after you confirm them.
+- <strong>Availability:</strong> The bank uses redundant servers and load balancing to ensure your account is accessible 24/7, even during high-traffic periods or server failures.</p>
+<p><strong>Example 2:</strong> What is the difference between a virus and a worm?</p>
+<p><strong>Solution:</strong>
+- A <strong>virus</strong> requires a host program or file to spread. It attaches itself to an executable file and spreads when the user runs the infected file.
+- A <strong>worm</strong> is a standalone malware program that self-replicates and spreads across networks without requiring user interaction or a host program.
+- Example: The WannaCry ransomware was a worm because it spread automatically across networks.</p>
+<p><strong>Example 3:</strong> Name two key features of CERT-In and the toll-free number to report cyber crimes.</p>
+<p><strong>Solution:</strong>
+- Feature 1: CERT-In acts as the national nodal agency for responding to computer security incidents.
+- Feature 2: CERT-In collects, analyses, and disseminates cyber threat intelligence and issues alerts, guidelines, and advisories.
+- Toll-Free Number: 1800-11-7007 (1800-11-CERT) or 1930.</p>
+<p><strong>Example 4:</strong> Why is cyber security necessary for government organisations? Give two examples.</p>
+<p><strong>Solution:</strong>
+- Cyber security is essential for government to protect national security, critical infrastructure, and citizen data.
+- Example 1: Protection of military and intelligence data from nation-state cyber espionage.
+- Example 2: Securing critical infrastructure like power grids, water supply systems, and financial markets from disruptive cyber attacks (as seen in the Ukraine power grid attack of 2015).</p>
+<p><strong>Example 5:</strong> What is the Tallinn Manual and which organisation published it?</p>
+<p><strong>Solution:</strong>
+- The Tallinn Manual is a non-binding academic study on how existing international law applies to cyber warfare and cyber conflict.
+- It was published by the NATO Cooperative Cyber Defence Centre of Excellence (NATO CCDCOE).
+- The manual provides guidance on issues like state responsibility, use of force in cyberspace, and the laws of war as applied to cyber operations.</p>
+<hr>
+<h2>10. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>CIA Triad</strong> — Almost every exam has a question on this
+2. <strong>Cyber Security vs Information Security</strong> — Common comparison question
+3. <strong>CERT-In</strong> — Functions, role, and contact details
+4. <strong>History of cyber attacks</strong> — Timeline-based questions
+5. <strong>National and international bodies</strong> — CERT-In, Interpol, NATO CCDCOE, ISO 27001</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define cyber security; Name the toll-free number for cyber crime reporting; What is the CIA triad?
+- <strong>5 marks:</strong> Explain confidentiality, integrity, and availability with examples; Differentiate between cyber security and information security; Role of CERT-In in India
+- <strong>10 marks:</strong> Discuss the evolution of cyber security with notable incidents; Explain the role of national and international cyber security bodies; Discuss the advantages of cyber security for industry and government</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing cyber security with information security (they are related but not the same)
+- ❌ Forgetting to mention all three components of the CIA triad
+- ❌ Mixing up the roles of different organisations (e.g., ISO 27001 is a standard, not an enforcement body)
+- ❌ Not giving real-world examples when discussing cyber attacks
+- ❌ Forgetting that non-repudiation is sometimes considered a fourth principle</p>
+<hr>
+<h2>11. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I define cyberspace and list its components?</li>
+<li>[ ] Can I explain the CIA triad with real-world examples?</li>
+<li>[ ] Can I differentiate between cyber security and information security?</li>
+<li>[ ] Can I explain the evolution of cyber security with examples of notable incidents?</li>
+<li>[ ] Can I list the roles of CERT-In, Interpol, NATO CCDCOE, and ISO/IEC 27001?</li>
+<li>[ ] Can I explain why cyber security is necessary for industry and government?</li>
+<li>[ ] Can I list the advantages of cyber security?</li>
+<li>[ ] Do I know the reporting mechanisms for cyber crimes in India?</li>
+<li>[ ] Can I categorise different types of cyber threats?</li>
+<li>[ ] Can I explain the Tallinn Manual and its significance?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

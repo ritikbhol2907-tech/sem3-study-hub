@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Various Domains of Cyber Security, Essentials of Cyber Security</title>
+<meta name="description" content="Various Domains of Cyber Security notes for Essentials of Cyber Security">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../cyber-security.html">Back to Essentials of Cyber Security</a></p><div class="prose"><h1>Unit 4: Various Domains of Cyber Security</h1>
+<p><strong>Course:</strong> Essentials of Cyber Security (CTBL-ESC-301)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 08 Hours (25.0% of total)</p>
+<hr>
+<h2>1. Blockchain and Security Applications</h2>
+<h3>1.1 What is Blockchain?</h3>
+<p>Blockchain is a decentralised, distributed digital ledger that records transactions across many computers in such a way that the registered transactions cannot be altered retroactively.</p>
+<p><strong>Key Characteristics:</strong>
+- <strong>Decentralised:</strong> No single authority controls the blockchain — it's maintained by a network of participants (nodes)
+- <strong>Immutable:</strong> Once a transaction is recorded, it cannot be changed or deleted
+- <strong>Transparent:</strong> All transactions are visible to participants in the network
+- <strong>Secure:</strong> Uses cryptographic techniques to secure transactions</p>
+<p><strong>How Blockchain Works:</strong>
+1. A transaction is initiated (e.g., sending cryptocurrency)
+2. The transaction is broadcast to the network
+3. Nodes validate the transaction using consensus mechanisms
+4. Once validated, the transaction is grouped with others into a "block"
+5. The block is added to the existing chain of blocks (hence "blockchain")
+6. All participants update their copy of the ledger</p>
+<p><strong>Types of Blockchains:</strong>
+| Type | Description | Example |
+|------|-------------|---------|
+| Public | Open to anyone, fully decentralised | Bitcoin, Ethereum |
+| Private | Restricted to authorised participants | Enterprise blockchains |
+| Consortium | Controlled by a group of organisations | R3 Corda |</p>
+<h3>1.2 Security Applications of Blockchain</h3>
+<p><strong>1. Data Integrity and Immutability:</strong>
+Blockchain can ensure that data has not been tampered with. Once records are written to the blockchain, they cannot be altered without changing all subsequent blocks and gaining consensus from the network.</p>
+<p><strong>2. Secure Identity Management:</strong>
+Blockchain-based identity systems allow individuals to control their own digital identity without relying on a central authority. This reduces identity theft and fraud.</p>
+<p><strong>3. Secure Supply Chain Management:</strong>
+Blockchain can track products from origin to consumer, ensuring authenticity and preventing counterfeiting. Each step in the supply chain is recorded on the blockchain.</p>
+<p><strong>4. Secure Voting Systems:</strong>
+Blockchain-based voting systems can provide transparent, tamper-proof elections. Each vote is recorded as a transaction on the blockchain, making it verifiable and immutable.</p>
+<p><strong>5. Secure Healthcare Records:</strong>
+Patient records can be stored on a blockchain, ensuring that they are accurate, tamper-proof, and accessible only to authorised personnel.</p>
+<p><strong>6. Smart Contracts:</strong>
+Smart contracts are self-executing contracts with the terms directly written into code. They automatically execute when predetermined conditions are met, reducing the need for intermediaries.</p>
+<p><strong>Example:</strong> When a delivery is confirmed, the smart contract automatically releases payment to the seller.</p>
+<p><strong>7. Cryptocurrency and Digital Payments:</strong>
+Blockchain is the underlying technology for cryptocurrencies like Bitcoin and Ethereum. It enables secure, peer-to-peer transactions without the need for a central authority.</p>
+<p><strong>8. IoT Security:</strong>
+Blockchain can secure Internet of Things (IoT) devices by providing a decentralised authentication mechanism. Each device has a unique identity on the blockchain, making it harder for attackers to impersonate devices.</p>
+<h3>1.3 Blockchain Vulnerabilities</h3>
+<p>Despite its security benefits, blockchain is not immune to attacks:</p>
+<table>
+<thead>
+<tr>
+<th>Vulnerability</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>51% Attack</strong></td>
+<td>When a single entity controls more than 50% of the network's mining power, they can alter transactions</td>
+</tr>
+<tr>
+<td><strong>Smart Contract Bugs</strong></td>
+<td>Flaws in smart contract code can be exploited (e.g., The DAO hack, $50 million loss)</td>
+</tr>
+<tr>
+<td><strong>Private Key Loss</strong></td>
+<td>If you lose your private key, you lose access to your cryptocurrency</td>
+</tr>
+<tr>
+<td><strong>Sybil Attack</strong></td>
+<td>An attacker creates multiple fake identities to gain control of the network</td>
+</tr>
+<tr>
+<td><strong>Eclipse Attack</strong></td>
+<td>An attacker isolates a node from the rest of the network by connecting all its incoming connections</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Malware Analysis</h2>
+<h3>2.1 Introduction to Malware Analysis</h3>
+<p>Malware analysis is the process of studying malicious software to understand its behaviour, capabilities, and impact. It's a critical skill in cyber security for detecting, preventing, and responding to malware infections.</p>
+<p><strong>Why Malware Analysis is Important:</strong>
+- <strong>Threat Intelligence:</strong> Understands the capabilities and intent of malware
+- <strong>Defensive Development:</strong> Helps create signatures and rules for antivirus software
+- <strong>Incident Response:</strong> Determines the scope and impact of a malware infection
+- <strong>Legal Prosecution:</strong> Provides evidence for prosecuting cyber criminals
+- <strong>Research:</strong> Contributes to understanding of new attack techniques</p>
+<h3>2.2 Types of Malware Analysis</h3>
+<h4>2.2.1 Static Analysis</h4>
+<p><strong>Static analysis</strong> involves examining the malware without executing it. The analyst studies the code, structure, and properties of the malware file to understand what it does.</p>
+<p><strong>Methods and Tools:</strong>
+- <strong>File inspection:</strong> Checking file type, size, hash (MD5, SHA-256)
+- <strong>String extraction:</strong> Looking for readable strings in the binary that might reveal URLs, IP addresses, file paths, or commands
+- <strong>Disassembly:</strong> Using disassemblers (IDA Pro, Ghidra, radare2) to convert machine code back to assembly language
+- <strong>Header analysis:</strong> Examining the file header for information about the compiler, packer, or other details
+- <strong>Entropy analysis:</strong> Measuring how random the data looks to detect packing or encryption</p>
+<p><strong>Advantages:</strong>
+- Safe — the malware is never executed
+- Quick — doesn't require a complex environment
+- Good for initial triage</p>
+<p><strong>Disadvantages:</strong>
+- Obfuscated malware can be hard to analyse
+- Cannot observe runtime behaviour
+- Advanced malware can detect static analysis tools and behave differently</p>
+<h4>2.2.2 Dynamic Analysis</h4>
+<p><strong>Dynamic analysis</strong> involves executing the malware in a controlled, isolated environment (sandbox) and observing its behaviour.</p>
+<p><strong>Methods and Tools:</strong>
+- <strong>Sandbox environments:</strong> Isolated virtual machines that can be monitored
+- <strong>Process monitoring:</strong> Tools like Process Monitor (Windows), sysmon
+- <strong>Network traffic analysis:</strong> Wireshark, tcpdump to monitor network communications
+- <strong>Registry monitoring:</strong> Checking for changes in system registry
+- <strong>File system monitoring:</strong> Tracking file creation, modification, and deletion
+- <strong>Memory analysis:</strong> Examining memory dumps for injected code</p>
+<p><strong>Common Tools:</strong>
+- <strong>Cuckoo Sandbox:</strong> Open-source automated malware analysis system
+- <strong>Joe Sandbox:</strong> Commercial and open-source malware analysis platform
+- <strong>ANY.RUN:</strong> Interactive online malware sandbox
+- <strong>Frida:</strong> Dynamic instrumentation toolkit</p>
+<p><strong>Advantages:</strong>
+- Observes actual runtime behaviour
+- Can bypass some obfuscation techniques
+- Reveals network communications and external interactions</p>
+<p><strong>Disadvantages:</strong>
+- Risky — requires isolation to prevent spread
+- Time-consuming — malware may take time to execute
+- Anti-analysis techniques — some malware detects sandbox environments and behaves differently</p>
+<h3>2.3 Comparison: Static vs Dynamic Analysis</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Static Analysis</th>
+<th>Dynamic Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Execution</td>
+<td>No</td>
+<td>Yes (in sandbox)</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Safe (no risk of infection)</td>
+<td>Risky (requires isolation)</td>
+</tr>
+<tr>
+<td>Time</td>
+<td>Faster</td>
+<td>Slower (malware must execute)</td>
+</tr>
+<tr>
+<td>Obfuscation</td>
+<td>May be bypassed</td>
+<td>Can reveal true behaviour</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>IDA Pro, Ghidra, strings</td>
+<td>Cuckoo Sandbox, Wireshark</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Initial triage, signatures</td>
+<td>Detailed behaviour analysis</td>
+</tr>
+<tr>
+<td>Limitations</td>
+<td>Cannot observe runtime</td>
+<td>Anti-sandbox techniques</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Importance in Cyber Security</h3>
+<p>Malware analysis is essential for:
+- Creating detection signatures for antivirus software
+- Understanding new attack vectors and techniques
+- Developing patches and mitigations
+- Sharing threat intelligence with other organisations
+- Supporting incident response efforts
+- Feeding into threat intelligence platforms (MISP, AlienVault OTX)</p>
+<hr>
+<h2>3. Security Operations Centre (SOC)</h2>
+<h3>3.1 What is a SOC?</h3>
+<p>A <strong>Security Operations Centre (SOC)</strong> is a physical or virtual facility that houses a team of security professionals who monitor, detect, analyse, and respond to cybersecurity incidents 24/7.</p>
+<p>Think of a SOC as the "nerve centre" of an organisation's cyber defence — it's where security alerts are triaged, investigated, and acted upon.</p>
+<h3>3.2 SOC Components</h3>
+<h4>3.2.1 Network Security</h4>
+<p><strong>Network security</strong> in a SOC involves monitoring and protecting the organisation's network infrastructure.</p>
+<p><strong>Key Tools and Practices:</strong>
+- <strong>Firewalls:</strong> Filter network traffic
+- <strong>Intrusion Detection/Prevention Systems (IDS/IPS):</strong> Detect and block suspicious activity
+- <strong>Network Traffic Analysis:</strong> Monitor for anomalies
+- <strong>SIEM (Security Information and Event Management):</strong> Aggregate and analyse security logs
+- <strong>Network Monitoring:</strong> Real-time monitoring of network traffic</p>
+<h4>3.2.2 Incident Response</h4>
+<p><strong>Incident Response (IR)</strong> is the process of handling and managing the consequences of a security breach or cyber attack.</p>
+<p><strong>Incident Response Steps (NIST Framework):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preparation</strong></td>
+<td>Having the right tools, policies, and trained personnel in place</td>
+</tr>
+<tr>
+<td><strong>Detection and Analysis</strong></td>
+<td>Identifying and investigating security alerts</td>
+</tr>
+<tr>
+<td><strong>Containment</strong></td>
+<td>Preventing the threat from spreading (isolate affected systems)</td>
+</tr>
+<tr>
+<td><strong>Eradication</strong></td>
+<td>Removing the threat (delete malware, close vulnerabilities)</td>
+</tr>
+<tr>
+<td><strong>Recovery</strong></td>
+<td>Restoring systems to normal operation</td>
+</tr>
+<tr>
+<td><strong>Lessons Learned</strong></td>
+<td>Reviewing the incident to improve future response</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incident Response Team:</strong>
+- <strong>Incident Manager:</strong> Coordinates the response
+- <strong>Security Analysts:</strong> Investigate and triage alerts
+- <strong>Forensic Analysts:</strong> Collect and analyse evidence
+- <strong>IT Operations:</strong> Restore systems and apply fixes
+- <strong>Legal/Compliance:</strong> Handle regulatory and legal requirements
+- <strong>Communications:</strong> Manage internal and external communications</p>
+<h4>3.2.3 Threat Intelligence</h4>
+<p><strong>Threat Intelligence</strong> is information about existing or emerging cyber threats that can be used to inform security decisions.</p>
+<p><strong>Types of Threat Intelligence:</strong>
+- <strong>Strategic:</strong> High-level information about threat trends, targeting, and motivations (for executives)
+- <strong>Tactical:</strong> Information about adversary tactics, techniques, and procedures (TTPs) (for security analysts)
+- <strong>Operational:</strong> Details about specific, imminent attacks (for incident response teams)
+- <strong>Technical:</strong> Indicators of Compromise (IoCs) like malicious IP addresses, file hashes, domain names (for automated systems)</p>
+<p><strong>Threat Intelligence Lifecycle:</strong>
+1. <strong>Direction:</strong> Define what intelligence is needed
+2. <strong>Collection:</strong> Gather data from various sources
+3. <strong>Processing:</strong> Convert raw data into a usable format
+4. <strong>Analysis:</strong> Analyse the data to produce actionable intelligence
+5. <strong>Dissemination:</strong> Share intelligence with relevant stakeholders
+6. <strong>Feedback:</strong> Improve the process based on feedback</p>
+<p><strong>Sources of Threat Intelligence:</strong>
+- Open Source Intelligence (OSINT)
+- Commercial threat feeds
+- Information sharing with other organisations (ISACs)
+- Government agencies (CERT-In, FBI IC3)
+- Internal logs and monitoring systems</p>
+<h4>3.2.4 Endpoint Detection and Response (EDR)</h4>
+<p><strong>EDR</strong> solutions monitor and collect data from endpoints (computers, servers, mobile devices) to detect and respond to security threats.</p>
+<p><strong>How EDR Works:</strong>
+1. <strong>Install an agent</strong> on each endpoint
+2. <strong>Collect telemetry data</strong> (process creation, file changes, network connections, registry changes)
+3. <strong>Analyse data</strong> using behavioural analysis and threat intelligence
+4. <strong>Generate alerts</strong> for suspicious activity
+5. <strong>Enable response</strong> (isolate endpoint, kill process, quarantine file)</p>
+<p><strong>Popular EDR Solutions:</strong>
+- CrowdStrike Falcon
+- SentinelOne
+- Microsoft Defender for Endpoint
+- Carbon Black
+- Trellix (formerly McAfee Enterprise)</p>
+<p><strong>EDR vs Antivirus:</strong>
+| Feature | Antivirus | EDR |
+|---------|-----------|-----|
+| Detection | Signature-based | Behavioural + signature-based |
+| Scope | Single endpoint | All endpoints centrally |
+| Response | Quarantine files | Isolate endpoint, kill processes |
+| Forensics | Limited | Detailed telemetry and timeline |
+| Coverage | Known threats | Known + unknown threats |</p>
+<h3>3.3 SOC Tiers</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Role</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tier 1</strong></td>
+<td>Security Analyst</td>
+<td>Monitor alerts, triage, initial investigation</td>
+</tr>
+<tr>
+<td><strong>Tier 2</strong></td>
+<td>Senior Analyst</td>
+<td>Deep investigation, malware analysis, incident response</td>
+</tr>
+<tr>
+<td><strong>Tier 3</strong></td>
+<td>Threat Hunter</td>
+<td>Proactively search for hidden threats</td>
+</tr>
+<tr>
+<td><strong>SOC Manager</strong></td>
+<td>Management</td>
+<td>Oversee SOC operations, reporting, strategy</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Vulnerability Assessment and Penetration Testing (VAPT)</h2>
+<h3>4.1 Vulnerability Assessment</h3>
+<p><strong>Vulnerability Assessment</strong> is the process of identifying, quantifying, and prioritising security vulnerabilities in systems, networks, and applications.</p>
+<p><strong>Types of Vulnerability Assessment:</strong>
+| Type | Description |
+|------|-------------|
+| <strong>Network Assessment</strong> | Scanning for vulnerabilities in network devices and services |
+| <strong>Web Application Assessment</strong> | Finding vulnerabilities in web applications |
+| <strong>Database Assessment</strong> | Checking for weak database configurations |
+| <strong>Host Assessment</strong> | Scanning individual hosts (servers, workstations) |
+| <strong>Wireless Assessment</strong> | Checking for vulnerabilities in wireless networks |
+| <strong>API Assessment</strong> | Identifying vulnerabilities in APIs |</p>
+<p><strong>Vulnerability Assessment Tools:</strong>
+- <strong>Nessus:</strong> Comprehensive vulnerability scanner
+- <strong>OpenVAS:</strong> Open-source vulnerability scanner
+- <strong>Qualys:</strong> Cloud-based vulnerability management
+- <strong>Nmap:</strong> Network discovery and vulnerability scanning
+- <strong>Burp Suite:</strong> Web application vulnerability scanner
+- <strong>Nuclei:</strong> Fast, customisable vulnerability scanner</p>
+<p><strong>Vulnerability Assessment Process:</strong>
+1. <strong>Scoping:</strong> Define the scope of the assessment
+2. <strong>Discovery:</strong> Identify all assets within scope
+3. <strong>Scanning:</strong> Use automated tools to scan for vulnerabilities
+4. <strong>Analysis:</strong> Analyse scan results, remove false positives
+5. <strong>Reporting:</strong> Document findings with risk ratings
+6. <strong>Remediation:</strong> Recommend fixes for identified vulnerabilities
+7. <strong>Re-testing:</strong> Verify that vulnerabilities have been fixed</p>
+<h3>4.2 Penetration Testing</h3>
+<p><strong>Penetration Testing (Pen Testing)</strong> is a simulated cyber attack against a system or network to identify exploitable vulnerabilities. Unlike vulnerability assessment (which identifies all possible vulnerabilities), penetration testing attempts to actually exploit vulnerabilities to determine the real impact.</p>
+<p><strong>Types of Penetration Testing:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Knowledge Level</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Black Box</strong></td>
+<td>None</td>
+<td>Tester has no prior knowledge of the system</td>
+</tr>
+<tr>
+<td><strong>White Box</strong></td>
+<td>Full</td>
+<td>Tester has complete knowledge (source code, architecture)</td>
+</tr>
+<tr>
+<td><strong>Grey Box</strong></td>
+<td>Partial</td>
+<td>Tester has some knowledge (user credentials, limited access)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Penetration Testing Methodologies:</strong></p>
+<p><strong>PTES (Penetration Testing Execution Standard):</strong>
+1. <strong>Pre-engagement:</strong> Define scope, rules of engagement
+2. <strong>Intelligence Gathering:</strong> Information collection (OSINT, network scanning)
+3. <strong>Threat Modelling:</strong> Identify potential attack vectors
+4. <strong>Vulnerability Analysis:</strong> Identify and prioritise vulnerabilities
+5. <strong>Exploitation:</strong> Attempt to exploit vulnerabilities
+6. <strong>Post-Exploitation:</strong> Determine the impact of successful exploitation
+7. <strong>Reporting:</strong> Document findings, impact, and recommendations</p>
+<p><strong>OWASP Testing Methodology (for web applications):</strong>
+1. Information Gathering
+2. Configuration and Deployment Management Testing
+3. Identity Management Testing
+4. Authorization Testing
+5. Session Management Testing
+6. Input Validation Testing
+7. Error Handling Testing
+8. Business Logic Testing
+9. Client-side Testing
+10. Code Testing</p>
+<h3>4.3 OWASP Top 10</h3>
+<p>The <strong>OWASP Top 10</strong> is a regularly updated list of the most critical web application security risks, maintained by the Open Web Application Security Project.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Vulnerability</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Broken Access Control</strong></td>
+<td>Users can act outside their intended permissions</td>
+<td>A regular user can access admin functions</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Cryptographic Failures</strong></td>
+<td>Sensitive data is inadequately protected</td>
+<td>Passwords stored in plaintext</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Injection</strong></td>
+<td>Untrusted data is sent to an interpreter</td>
+<td>SQL injection, command injection</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Insecure Design</strong></td>
+<td>Missing effective access controls</td>
+<td>No authentication required</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Security Misconfiguration</strong></td>
+<td>Default configurations, missing security headers</td>
+<td>Default passwords, verbose error messages</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Vulnerable and Outdated Components</strong></td>
+<td>Using components with known vulnerabilities</td>
+<td>Old version of a library with CVE</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Identification and Authentication Failures</strong></td>
+<td>Weak authentication mechanisms</td>
+<td>Passwords not hashed, no 2FA</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>Software and Data Integrity Failures</strong></td>
+<td>Code or updates are not protected against unauthorized manipulation</td>
+<td>Unsigned updates, CI/CD without integrity checks</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>Security Logging and Monitoring Failures</strong></td>
+<td>Insufficient monitoring and logging</td>
+<td>No alerts for suspicious activity</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Server-Side Request Forgery (SSRF)</strong></td>
+<td>Attacker forces the server to make requests on their behalf</td>
+<td>Server fetches internal resources</td>
+</tr>
+</tbody>
+</table>
+<h3>4.4 VAPT vs Penetration Testing</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Vulnerability Assessment</th>
+<th>Penetration Testing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goal</strong></td>
+<td>Identify all vulnerabilities</td>
+<td>Exploit vulnerabilities to measure impact</td>
+</tr>
+<tr>
+<td><strong>Scope</strong></td>
+<td>Broader, covers more systems</td>
+<td>Deeper, focuses on critical systems</td>
+</tr>
+<tr>
+<td><strong>Approach</strong></td>
+<td>Automated scanning</td>
+<td>Manual + automated techniques</td>
+</tr>
+<tr>
+<td><strong>Frequency</strong></td>
+<td>Regular (weekly/monthly)</td>
+<td>Periodic (quarterly/annually)</td>
+</tr>
+<tr>
+<td><strong>Result</strong></td>
+<td>List of vulnerabilities</td>
+<td>Proof of exploit and impact</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td><strong>Time</strong></td>
+<td>Faster</td>
+<td>Slower</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. Security Compliance and Critical Infrastructure</h2>
+<h3>5.1 Security Compliance</h3>
+<p><strong>Security Compliance</strong> refers to following laws, regulations, guidelines, and best practices relevant to an organisation's information security.</p>
+<p><strong>Important Compliance Frameworks:</strong>
+| Framework | Description | Applicable To |
+|-----------|-------------|---------------|
+| <strong>ISO/IEC 27001</strong> | International standard for Information Security Management Systems (ISMS) | All organisations |
+| <strong>NIST CSF</strong> | Cybersecurity Framework developed by US National Institute of Standards | US organisations, widely adopted |
+| <strong>PCI-DSS</strong> | Payment Card Industry Data Security Standard | Organisations handling credit cards |
+| <strong>HIPAA</strong> | Health Insurance Portability and Accountability Act | Healthcare organisations |
+| <strong>GDPR</strong> | General Data Protection Regulation | Organisations handling EU citizen data |
+| <strong>SOX</strong> | Sarbanes-Oxley Act | Publicly traded companies |
+| <strong>DPDPA 2023</strong> | Digital Personal Data Protection Act | Organisations processing Indian citizens' data |
+| <strong>IT Act 2000</strong> | Information Technology Act of India | All IT companies in India |</p>
+<h3>5.2 Critical Infrastructure Security</h3>
+<p><strong>Critical infrastructure</strong> refers to the physical and virtual systems that are so vital that their incapacitation would have a debilitating effect on national security, economic security, or public health.</p>
+<p><strong>Categories of Critical Infrastructure (US-CISA):</strong>
+1. Chemical
+2. Commercial Facilities
+3. Dams
+4. Defence Industrial Base
+5. Emergency Services
+6. Energy (power, oil, gas)
+7. Financial Services
+8. Food and Agriculture
+9. Government Facilities
+10. Healthcare and Public Health
+11. Information Technology
+12. Nuclear Reactors and Materials
+13. Transportation Systems
+14. Water and Wastewater Systems</p>
+<p><strong>Security Measures for Critical Infrastructure:</strong>
+- Implement physical and cybersecurity controls
+- Conduct regular risk assessments and vulnerability assessments
+- Develop and test incident response plans
+- Use air-gapped systems where possible (systems not connected to the internet)
+- Implement multi-factor authentication
+- Regular employee training and awareness
+- Continuous monitoring and threat detection</p>
+<hr>
+<h2>6. DevSecOps</h2>
+<h3>6.1 What is DevSecOps?</h3>
+<p><strong>DevSecOps</strong> is the practice of integrating security throughout the DevOps lifecycle. It's the combination of Development, Security, and Operations working together to build security into the software development process from the very beginning.</p>
+<p><strong>Traditional approach:</strong> Develop → Test → Deploy → (then) Secure<br>
+<strong>DevSecOps approach:</strong> Develop → Test → Deploy → Secure (all at once, throughout)</p>
+<h3>6.2 DevSecOps Lifecycle</h3>
+<pre><code>Plan → Code → Build → Test → Release → Deploy → Operate → Monitor
+         ↓       ↓       ↓       ↓        ↓        ↓         ↓
+      Security gates at every stage
+</code></pre>
+<p><strong>Key Practices:</strong>
+1. <strong>Shift Left Security:</strong> Move security testing earlier in the development cycle
+2. <strong>Automated Security Testing:</strong> Use SAST (Static Application Security Testing) and DAST (Dynamic Application Security Testing)
+3. <strong>Infrastructure as Code (IaC) Security:</strong> Scan infrastructure configurations for vulnerabilities
+4. <strong>Container Security:</strong> Secure Docker containers and Kubernetes clusters
+5. <strong>Continuous Monitoring:</strong> Monitor for vulnerabilities in production</p>
+<h3>6.3 Benefits of DevSecOps</h3>
+<ul>
+<li>Faster identification and fixing of vulnerabilities</li>
+<li>Reduced cost of fixing security issues (cheaper to fix early)</li>
+<li>Improved security culture across the team</li>
+<li>Compliance with security standards</li>
+<li>Reduced risk of security breaches</li>
+</ul>
+<hr>
+<h2>7. Role of AI in Cyber Security</h2>
+<h3>7.1 Machine Learning for Threat Detection</h3>
+<p><strong>Artificial Intelligence (AI)</strong> and <strong>Machine Learning (ML)</strong> are increasingly used to detect and respond to cyber threats in real-time.</p>
+<p><strong>How AI Helps:</strong>
+- <strong>Anomaly Detection:</strong> ML algorithms learn normal behaviour and flag deviations
+- <strong>Pattern Recognition:</strong> AI can identify patterns in vast amounts of data that humans cannot
+- <strong>Automated Response:</strong> AI can automatically block threats without human intervention
+- <strong>Threat Intelligence:</strong> AI analyses threat feeds to identify emerging threats</p>
+<p><strong>Use Cases:</strong>
+| Use Case | How AI Helps |
+|----------|-------------|
+| Malware Detection | ML models detect malware by analysing behaviour patterns |
+| Phishing Detection | AI analyses email content, sender reputation, and links |
+| Intrusion Detection | AI identifies unusual network traffic patterns |
+| User Behaviour Analytics (UBA) | Detects insider threats by analysing user behaviour |
+| Vulnerability Prioritisation | AI ranks vulnerabilities by their actual exploitability |
+| Automated Incident Response | AI triages alerts and initiates response procedures |</p>
+<h3>7.2 AI-Powered Attacks</h3>
+<p>Just as AI can defend, it can also be used offensively:</p>
+<table>
+<thead>
+<tr>
+<th>Attack Type</th>
+<th>How AI is Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Automated Phishing</strong></td>
+<td>AI generates personalised phishing emails at scale</td>
+</tr>
+<tr>
+<td><strong>Deepfakes</strong></td>
+<td>AI creates fake audio/video to impersonate executives</td>
+</tr>
+<tr>
+<td><strong>Adaptive Malware</strong></td>
+<td>Malware that changes its behaviour to evade detection</td>
+</tr>
+<tr>
+<td><strong>Automated Vulnerability Discovery</strong></td>
+<td>AI scans for and exploits vulnerabilities automatically</td>
+</tr>
+<tr>
+<td><strong>Social Engineering</strong></td>
+<td>AI generates convincing fake personas for attacks</td>
+</tr>
+<tr>
+<td><strong>Password Cracking</strong></td>
+<td>AI accelerates password guessing using ML</td>
+</tr>
+</tbody>
+</table>
+<h3>7.3 Recent Advancements</h3>
+<ul>
+<li><strong>Generative AI in Security:</strong> Using large language models to analyse threats, generate security reports, and assist analysts</li>
+<li><strong>Zero Trust Architecture:</strong> AI-driven identity verification and continuous authentication</li>
+<li><strong>Quantum Computing:</strong> Both a threat (breaking current encryption) and a solution (quantum key distribution)</li>
+<li><strong>Extended Detection and Response (XDR):</strong> AI-powered platform that integrates data from multiple security tools</li>
+</ul>
+<hr>
+<h2>8. Solved Examples</h2>
+<p><strong>Example 1:</strong> Explain the difference between static and dynamic malware analysis with examples.</p>
+<p><strong>Solution:</strong>
+- <strong>Static analysis</strong> examines the malware without running it. For example, extracting strings from a suspicious file using the <code>strings</code> command or disassembling it with IDA Pro to understand its structure.
+- <strong>Dynamic analysis</strong> executes the malware in a sandbox and observes its behaviour. For example, running a suspicious executable in Cuckoo Sandbox and monitoring its network connections, file changes, and process creation.</p>
+<p><strong>Example 2:</strong> What is a SOC and what are its key components?</p>
+<p><strong>Solution:</strong>
+A Security Operations Centre (SOC) is a facility where security professionals monitor, detect, analyse, and respond to cyber security incidents 24/7.</p>
+<p>Key components:
+1. <strong>Network Security:</strong> Firewalls, IDS/IPS, network traffic monitoring
+2. <strong>Incident Response:</strong> Processes and procedures for handling security incidents
+3. <strong>Threat Intelligence:</strong> Information about current and emerging threats
+4. <strong>Endpoint Detection and Response (EDR):</strong> Monitoring and responding to threats on endpoints</p>
+<p><strong>Example 3:</strong> List the OWASP Top 10 vulnerabilities.</p>
+<p><strong>Solution:</strong>
+1. Broken Access Control
+2. Cryptographic Failures
+3. Injection
+4. Insecure Design
+5. Security Misconfiguration
+6. Vulnerable and Outdated Components
+7. Identification and Authentication Failures
+8. Software and Data Integrity Failures
+9. Security Logging and Monitoring Failures
+10. Server-Side Request Forgery (SSRF)</p>
+<p><strong>Example 4:</strong> Explain DevSecOps and its importance.</p>
+<p><strong>Solution:</strong>
+DevSecOps is the practice of integrating security into every stage of the software development lifecycle, combining Development, Security, and Operations. Instead of adding security at the end, security testing and controls are automated and integrated into the DevOps pipeline. This is important because it identifies vulnerabilities early (when they are cheaper to fix), improves the overall security posture, and creates a culture of security awareness across the organisation.</p>
+<p><strong>Example 5:</strong> How can AI be used both for defence and in attacks in cyber security?</p>
+<p><strong>Solution:</strong>
+<strong>Defence:</strong> AI can detect anomalies in network traffic, identify malware by behaviour analysis, detect phishing emails, prioritise vulnerabilities, and automate incident response.</p>
+<p><strong>Attacks:</strong> AI can generate personalised phishing emails at scale, create deepfakes for impersonation, develop adaptive malware that evades detection, accelerate password cracking, and automate vulnerability scanning and exploitation.</p>
+<hr>
+<h2>9. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Blockchain security applications</strong> — Data integrity, smart contracts, identity management
+2. <strong>Malware analysis</strong> — Static vs dynamic, tools, importance
+3. <strong>SOC</strong> — Components, tiers, incident response steps
+4. <strong>VAPT and OWASP Top 10</strong> — Difference between VA and PT, list OWASP Top 10
+5. <strong>DevSecOps</strong> — What it is, why it matters, lifecycle
+6. <strong>AI in cyber security</strong> — Defence uses and attack uses</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> What is blockchain?; Define SOC; Name OWASP Top 10
+- <strong>5 marks:</strong> Explain static and dynamic malware analysis; What is DevSecOps?; List AI applications in cyber security
+- <strong>10 marks:</strong> Explain the components of a SOC; Describe VAPT with OWASP Top 10; Discuss the role of AI in cyber security (both defence and attacks)</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting all 10 OWASP Top 10 items (at least name 5-6)
+- ❌ Confusing vulnerability assessment with penetration testing
+- ❌ Not explaining both the defensive and offensive uses of AI
+- ❌ Forgetting the SOC incident response steps
+- ❌ Not mentioning the SOC's four key components</p>
+<hr>
+<h2>10. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain blockchain and its security applications?</li>
+<li>[ ] Can I describe static vs dynamic malware analysis with examples?</li>
+<li>[ ] Can I list malware analysis tools?</li>
+<li>[ ] Can I explain what a SOC is and its four key components?</li>
+<li>[ ] Can I list the six steps of incident response?</li>
+<li>[ ] Can I explain the threat intelligence lifecycle?</li>
+<li>[ ] Can I differentiate between EDR and antivirus?</li>
+<li>[ ] Can I explain VAPT and its difference from penetration testing?</li>
+<li>[ ] Can I list all 10 OWASP Top 10 vulnerabilities?</li>
+<li>[ ] Can I explain DevSecOps and its importance?</li>
+<li>[ ] Can I discuss how AI is used for defence in cyber security?</li>
+<li>[ ] Can I discuss how AI is used for attacks?</li>
+<li>[ ] Can I explain critical infrastructure security?</li>
+<li>[ ] Can I list major security compliance frameworks?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

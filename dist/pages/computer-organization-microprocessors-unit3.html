@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: 8051 Advanced Features Timers Serial and Interrupts, Computer Organization & Microprocessors</title>
+<meta name="description" content="8051 Advanced Features Timers Serial and Interrupts notes for Computer Organization & Microprocessors">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../computer-organization-microprocessors.html">Back to Computer Organization & Microprocessors</a></p><div class="prose"><h1>Unit 3: 8051 Microcontroller Advanced Features</h1>
+<p><strong>Course:</strong> Computer Organization &amp; Microprocessors (CTBL-PCC-304)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 08 Hours (20.0% of total)</p>
+<hr>
+<h2>1. Timers in 8051 Microcontroller</h2>
+<h3>1.1 Introduction</h3>
+<p>The 8051 has <strong>two 16-bit timers/counters</strong>: Timer 0 (T0) and Timer 1 (T1). Each timer can operate as either a <strong>timer</strong> (internal clock) or a <strong>counter</strong> (external events).</p>
+<h3>1.2 Timer vs Counter</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Timer Mode</th>
+<th>Counter Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Clock Source</strong></td>
+<td>Internal (CPU clock / 12)</td>
+<td>External (pin T0 = P3.4 or T1 = P3.5)</td>
+</tr>
+<tr>
+<td><strong>Purpose</strong></td>
+<td>Generate time delays</td>
+<td>Count external events</td>
+</tr>
+<tr>
+<td><strong>Overflow</strong></td>
+<td>Every 2^16 counts</td>
+<td>Every 2^16 external pulses</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>Delay generation, baud rate</td>
+<td>Event counting</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 TMOD Register (Timer Mode)</h3>
+<p>The <strong>TMOD</strong> register (address 89H) configures Timer 0 and Timer 1.</p>
+<pre><code>TMOD Register (89H):
+┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ GATE│C/T  │ M1  │ M0  │ GATE│ C/T │ M1  │ M0  │
+│     │     │     │     │     │     │     │     │
+│  T1 │ T1  │ T1  │ T1  │  T0 │ T0  │ T0  │ T0  │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+ Bit 7    6    5    4         3    2    1    0
+
+GATE  : Gate control (1 = timer runs only when interrupt is active)
+C/T   : Counter/Timer (1 = counter, 0 = timer)
+M1,M0 : Mode selection
+</code></pre>
+<h3>1.4 Timer Modes</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>M1</th>
+<th>M0</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode 0</strong></td>
+<td>0</td>
+<td>0</td>
+<td>13-bit timer (THx upper 5 bits + TLx lower 8 bits = 13 bits)</td>
+</tr>
+<tr>
+<td><strong>Mode 1</strong></td>
+<td>0</td>
+<td>1</td>
+<td>16-bit timer (THx + TLx = 16 bits, reload needed)</td>
+</tr>
+<tr>
+<td><strong>Mode 2</strong></td>
+<td>1</td>
+<td>0</td>
+<td>8-bit auto-reload (TLx counts, THx holds reload value)</td>
+</tr>
+<tr>
+<td><strong>Mode 3</strong></td>
+<td>1</td>
+<td>1</td>
+<td>Split mode (T0 split into two 8-bit timers; T1 stops)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.5 Detailed Mode Description</h3>
+<p><strong>Mode 0 (13-bit Timer):</strong></p>
+<pre><code>┌─────────────────────────────────┐
+│    THx (5 bits)  │  TLx (8 bits)│
+│    Bits 12-8    │  Bits 7-0    │
+└─────────────────────────────────┘
+Total: 13 bits → Max count = 2^13 = 8192
+</code></pre>
+<p><strong>Mode 1 (16-bit Timer):</strong></p>
+<pre><code>┌─────────────────────────────────┐
+│    THx (8 bits)  │  TLx (8 bits)│
+│    Bits 15-8    │  Bits 7-0    │
+└─────────────────────────────────┘
+Total: 16 bits → Max count = 2^16 = 65536
+Reload needed after overflow
+</code></pre>
+<p><strong>Mode 2 (8-bit Auto-Reload):</strong></p>
+<pre><code>┌─────────────────────────────────┐
+│    THx (8 bits)  │  TLx (8 bits)│
+│  Reload value   │  Counter      │
+└─────────────────────────────────┘
+TLx counts from value to FFH
+On overflow: TLx ← THx (automatic reload)
+Max count = 2^8 = 256
+</code></pre>
+<p><strong>Mode 3 (Split Mode):</strong>
+- T0 split into two 8-bit timers: TL0 and TH0
+- TL0 uses T0 control bits (TR0, TF0, T0)
+- TH0 uses T1 control bits (TR1, TF1)
+- T1 is controlled by TR1 only (no TF1)
+- Used when two separate timers are needed but T1 is used as baud rate generator</p>
+<h3>1.6 TCON Register (Timer Control)</h3>
+<p><strong>TCON Register (88H):</strong></p>
+<pre><code>┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ TF1 │ TR1 │ TF0 │ TR0 │ IE1 │ IT1 │ IE0 │ IT0 │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+ Bit 7    6    5    4    3    2    1    0
+
+TF1 : Timer 1 overflow flag (set by hardware on overflow, cleared by software)
+TR1 : Timer 1 run control (1 = start, 0 = stop)
+TF0 : Timer 0 overflow flag
+TR0 : Timer 0 run control
+IE1 : External interrupt 1 edge flag
+IT1 : External interrupt 1 type (0 = low-level, 1 = falling edge)
+IE0 : External interrupt 0 edge flag
+IT0 : External interrupt 0 type (0 = low-level, 1 = falling edge)
+</code></pre>
+<h3>1.7 Timer Calculations</h3>
+<p><strong>Timer Tick Period:</strong></p>
+<pre><code>Crystal frequency = 12 MHz
+Timer tick = 12 / Crystal = 12 / 12MHz = 1 μs
+
+For a 16-bit timer:
+Max delay = 65536 × 1 μs = 65.536 ms
+</code></pre>
+<p><strong>Calculating Timer Values:</strong></p>
+<pre><code>Desired delay = T ms
+Timer tick = 1 μs (for 12 MHz crystal)
+
+Count = T ms / 1 μs = T × 1000
+
+For 16-bit timer:
+Initial value = 65536 - Count
+
+Example: 50 ms delay
+Count = 50 × 1000 = 50000
+Initial value = 65536 - 50000 = 15536 = 3CB0H
+TH1 = 3CH, TL1 = B0H
+</code></pre>
+<hr>
+<h2>2. Counter Programming</h2>
+<h3>2.1 Counter Configuration</h3>
+<p>To use a timer as a counter:
+1. Set C/T bit = 1 in TMOD
+2. The counter counts external pulses on T0 (P3.4) or T1 (P3.5)
+3. Each falling edge increments the counter</p>
+<pre><code class="language-assembly">; Configure Timer 1 as counter in Mode 1
+MOV TMOD, #60H     ; Timer 1: Mode 1 (16-bit), Counter mode
+MOV TH1, #00H      ; Initialize high byte
+MOV TL1, #00H      ; Initialize low byte
+SETB TR1           ; Start Timer 1
+
+; Check for overflow
+JBC TF1, OVERFLOW  ; Jump if overflow
+SJMP $             ; Otherwise, loop
+
+OVERFLOW:
+; Counter overflowed (65536 pulses counted)
+CLR TF1            ; Clear overflow flag
+; Handle overflow
+</code></pre>
+<h3>2.2 Counter Applications</h3>
+<ul>
+<li>Counting objects on a conveyor belt</li>
+<li>Frequency measurement</li>
+<li>Event counting in automation</li>
+<li>Speed measurement (count pulses per second)</li>
+</ul>
+<hr>
+<h2>3. Serial Communication in 8051</h2>
+<h3>3.1 Introduction</h3>
+<p>The 8051 has a built-in <strong>full-duplex UART</strong> (Universal Asynchronous Receiver/Transmitter) for serial communication.</p>
+<p><strong>Key Pins:</strong>
+- <strong>RXD (P3.0)</strong> — Serial data input
+- <strong>TXD (P3.1)</strong> — Serial data output</p>
+<h3>3.2 SCON Register (Serial Control)</h3>
+<p><strong>SCON Register (98H):</strong></p>
+<pre><code>┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ SM0 │ SM1 │ SM2 │ REN │ TB8 │ RB8 │ TI  │ RI  │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+ Bit 7    6    5    4    3    2    1    0
+
+SM0,SM1 : Serial port mode selection (see table below)
+SM2    : Multi-processor control (Mode 2 and 3)
+REN    : Receive enable (1 = enable reception)
+TB8    : 9th bit to transmit (Mode 2 and 3)
+RB8    : 9th bit received (Mode 2 and 3)
+TI     : Transmit interrupt flag (set when byte transmitted)
+RI     : Receive interrupt flag (set when byte received)
+</code></pre>
+<h3>3.3 Serial Modes</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>SM0</th>
+<th>SM1</th>
+<th>Description</th>
+<th>Baud Rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mode 0</strong></td>
+<td>0</td>
+<td>0</td>
+<td>8-bit shift register</td>
+<td>f/12</td>
+</tr>
+<tr>
+<td><strong>Mode 1</strong></td>
+<td>0</td>
+<td>1</td>
+<td>8-bit UART, variable baud</td>
+<td>Variable</td>
+</tr>
+<tr>
+<td><strong>Mode 2</strong></td>
+<td>1</td>
+<td>0</td>
+<td>9-bit UART, fixed baud</td>
+<td>f/64 or f/32</td>
+</tr>
+<tr>
+<td><strong>Mode 3</strong></td>
+<td>1</td>
+<td>1</td>
+<td>9-bit UART, variable baud</td>
+<td>Variable</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Mode 0 (Shift Register):</strong>
+- 8-bit data transmitted/received
+- Used for expanding I/O ports using shift registers
+- Fixed baud rate = f/12</p>
+<p><strong>Mode 1 (8-bit UART):</strong>
+- 10 bits: Start bit (1) + 8 data bits + Stop bit (1)
+- Most commonly used mode
+- Baud rate depends on Timer 1 overflow rate</p>
+<p><strong>Mode 2 (9-bit UART):</strong>
+- 11 bits: Start + 8 data + TB8 (9th) + Stop
+- Fixed baud rate = f/64 (SMOD=0) or f/32 (SMOD=1)
+- Used for multi-device communication</p>
+<p><strong>Mode 3 (9-bit UART):</strong>
+- 11 bits: Start + 8 data + TB8 (9th) + Stop
+- Variable baud rate (same as Mode 1)
+- Used for multi-device communication</p>
+<h3>3.4 Baud Rate Generation</h3>
+<p>Baud rate is generated using <strong>Timer 1 in Mode 2</strong> (8-bit auto-reload).</p>
+<pre><code>Baud Rate = (2^SMOD / 32) × (Timer 1 overflow rate)
+
+Timer 1 overflow rate = f / (12 × (256 - TH1))
+
+Combining:
+Baud Rate = (2^SMOD / 32) × [f / (12 × (256 - TH1))]
+
+For 12 MHz crystal, SMOD = 0 (PCON.7 = 0):
+Baud Rate = f / (384 × (256 - TH1))
+
+For 9600 baud:
+9600 = 12000000 / (384 × (256 - TH1))
+256 - TH1 = 12000000 / (384 × 9600) = 3.255... ≈ 3.255
+TH1 = 256 - 3.255 ≈ 252.745 ≈ 253 = FDH
+</code></pre>
+<p><strong>Common Baud Rates with 12 MHz crystal (SMOD=0):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Baud Rate</th>
+<th>TH1 Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2400</td>
+<td>F4H</td>
+</tr>
+<tr>
+<td>4800</td>
+<td>FAH</td>
+</tr>
+<tr>
+<td>9600</td>
+<td>FDH</td>
+</tr>
+<tr>
+<td>19200</td>
+<td>FDH (with SMOD=1)</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Serial Data Transmission</h3>
+<p><strong>Mode 0 - Transmit:</strong></p>
+<pre><code class="language-assembly">; Mode 0: 8-bit shift register
+MOV SCON, #00H       ; Mode 0
+MOV SBUF, data       ; Load data (transmission starts)
+WAIT_TX:
+    JNB TI, WAIT_TX  ; Wait until TI = 1
+    CLR TI           ; Clear TI flag
+</code></pre>
+<p><strong>Mode 1 - Transmit:</strong></p>
+<pre><code class="language-assembly">; Mode 1: 8-bit UART
+MOV SCON, #50H       ; Mode 1, enable receive
+MOV TMOD, #20H       ; Timer 1, Mode 2
+MOV TH1, #FDH        ; 9600 baud (12 MHz crystal)
+MOV PCON, #00H       ; SMOD = 0
+SETB TR1             ; Start Timer 1
+
+; Transmit a byte
+MOV SBUF, #65H       ; Load 'A' into SBUF (transmission starts)
+WAIT_TX:
+    JNB TI, WAIT_TX  ; Wait for transmission complete
+    CLR TI           ; Clear TI flag
+</code></pre>
+<h3>3.6 Serial Data Reception</h3>
+<p><strong>Mode 1 - Receive:</strong></p>
+<pre><code class="language-assembly">; Mode 1: 8-bit UART
+MOV SCON, #50H       ; Mode 1, enable receive
+MOV TMOD, #20H       ; Timer 1, Mode 2
+MOV TH1, #FDH        ; 9600 baud
+MOV PCON, #00H
+SETB TR1             ; Start Timer 1
+
+; Receive a byte
+WAIT_RX:
+    JNB RI, WAIT_RX  ; Wait for reception complete
+    CLR RI           ; Clear RI flag
+    MOV data, SBUF   ; Read received data from SBUF
+</code></pre>
+<h3>3.7 Serial Communication Program (Echo)</h3>
+<pre><code class="language-assembly">; 8051 Serial Echo Program
+; Receives a character and sends it back
+
+ORG 0000H
+START:
+    MOV SCON, #50H    ; Mode 1, enable reception
+    MOV TMOD, #20H    ; Timer 1, Mode 2
+    MOV TH1, #FDH     ; 9600 baud (12 MHz crystal)
+    SETB TR1          ; Start Timer 1
+
+LOOP:
+    JNB RI, $         ; Wait for byte received
+    CLR RI            ; Clear RI flag
+    MOV A, SBUF       ; Read received data
+    MOV SBUF, A       ; Send it back (echo)
+    JNB TI, $         ; Wait for transmission
+    CLR TI            ; Clear TI flag
+    SJMP LOOP         ; Repeat
+END
+</code></pre>
+<hr>
+<h2>4. Interrupts in 8051</h2>
+<h3>4.1 Introduction</h3>
+<p>The 8051 has <strong>5 interrupt sources</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Interrupt Source</th>
+<th>Vector Address</th>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INT0</strong> (External 0)</td>
+<td>0003H</td>
+<td>IE0/IT0</td>
+<td>Active on pin P3.2</td>
+</tr>
+<tr>
+<td><strong>Timer 0 Overflow</strong></td>
+<td>000BH</td>
+<td>TF0</td>
+<td>Timer 0 overflow</td>
+</tr>
+<tr>
+<td><strong>INT1</strong> (External 1)</td>
+<td>0013H</td>
+<td>IE1/IT1</td>
+<td>Active on pin P3.3</td>
+</tr>
+<tr>
+<td><strong>Timer 1 Overflow</strong></td>
+<td>001BH</td>
+<td>TF1</td>
+<td>Timer 1 overflow</td>
+</tr>
+<tr>
+<td><strong>Serial</strong></td>
+<td>0023H</td>
+<td>TI/RI</td>
+<td>Serial transmission/reception</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 IE Register (Interrupt Enable)</h3>
+<p><strong>IE Register (A8H):</strong></p>
+<pre><code>┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ EA  │ -   │ ET2 │ ES  │ ET1 │ EX1 │ ET0 │ EX0 │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+ Bit 7    6    5    4    3    2    1    0
+
+EA   : Global interrupt enable (1 = enable all, 0 = disable all)
+ET2  : Timer 2 interrupt enable (8052 only)
+ES   : Serial interrupt enable
+ET1  : Timer 1 interrupt enable
+EX1  : External interrupt 1 enable
+ET0  : Timer 0 interrupt enable
+EX0  : External interrupt 0 enable
+</code></pre>
+<p><strong>IE Register Values:</strong></p>
+<pre><code class="language-assembly">; Enable all interrupts
+MOV IE, #0FEH     ; EA = 1, all others disabled
+
+; Enable only external interrupt 0 and 1
+MOV IE, #0A0H     ; EA=1, EX1=1, EX0=1
+
+; Enable timer 0 and serial interrupts
+MOV IE, #8CH      ; EA=1, ET0=1, ES=1
+</code></pre>
+<h3>4.3 IP Register (Interrupt Priority)</h3>
+<p><strong>IP Register (B8H):</strong></p>
+<pre><code>┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐
+│ -   │ -   │ PH2 │ PS  │ PT1 │ PX1 │ PT0 │ PX0 │
+└─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘
+ Bit 7    6    5    4    3    2    1    0
+
+PS   : Serial interrupt priority (0 = low, 1 = high)
+PT1  : Timer 1 interrupt priority
+PX1  : External interrupt 1 priority
+PT0  : Timer 0 interrupt priority
+PX0  : External interrupt 0 priority
+</code></pre>
+<p><strong>Priority Levels:</strong>
+| Priority | Description |
+|----------|-------------|
+| <strong>Low (default)</strong> | IP bit = 0 |
+| <strong>High</strong> | IP bit = 1 |</p>
+<p><strong>Interrupt Preemption:</strong>
+- A high-priority interrupt can preempt a low-priority interrupt
+- Same-priority interrupts cannot preempt each other
+- Interrupts are serviced in hardware priority order if none are enabled as high</p>
+<h3>4.4 Interrupt Handling Process</h3>
+<pre><code>1. Interrupt request received
+2. Current instruction completes
+3. PC pushed onto stack (2 bytes)
+4. Interrupt vector loaded into PC
+5. ISR executes
+6. RETI instruction:
+   - Stack pop restores PC
+   - CPU resumes interrupted program
+</code></pre>
+<h3>4.5 Interrupt Service Routine (ISR)</h3>
+<p><strong>Example: External Interrupt 0 ISR</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+    SJMP MAIN           ; Jump to main program
+
+ORG 0003H               ; INT0 vector
+    SJMP INT0_ISR       ; Jump to ISR
+
+ORG 0030H               ; Main program start
+MAIN:
+    MOV IE, #81H        ; EA=1, EX0=1
+    MOV IP, #01H        ; EX0 = high priority
+    MOV TCON, #01H      ; IT0 = 1 (edge triggered)
+    CLR P1.0            ; Clear LED pin
+    SETB P1.1           ; Set status LED
+
+LOOP:
+    SJMP LOOP           ; Main loop
+
+INT0_ISR:                ; ISR for INT0
+    CPL P1.0            ; Toggle LED
+    RETI                ; Return from interrupt
+</code></pre>
+<h3>4.6 Timer Interrupt Program</h3>
+<pre><code class="language-assembly">; Timer 0 interrupt generating 1-second LED blink (12 MHz)
+
+ORG 0000H
+    SJMP MAIN
+
+ORG 000BH               ; Timer 0 interrupt vector
+    SJMP TIMER0_ISR
+
+ORG 0030H
+MAIN:
+    MOV IE, #82H        ; EA=1, ET0=1
+    MOV TMOD, #01H      ; Timer 0, Mode 1 (16-bit)
+    MOV TH0, #4CH       ; Initial value for ~50ms
+    MOV TL0, #00H
+    SETB TR0            ; Start Timer 0
+    CLR P1.0            ; Clear LED
+    MOV R7, #20         ; 20 × 50ms = 1s
+
+LOOP:
+    SJMP LOOP
+
+TIMER0_ISR:              ; Timer 0 ISR
+    MOV TH0, #4CH       ; Reload
+    MOV TL0, #00H
+    DJNZ R7, EXIT_ISR   ; Decrement counter, exit if not zero
+    CLR R7              ; Reset counter
+    CPL P1.0            ; Toggle LED
+
+EXIT_ISR:
+    RETI
+</code></pre>
+<hr>
+<h2>5. Solved Examples</h2>
+<p><strong>Example 1:</strong> Calculate the timer value for a 100 ms delay using Timer 0 in Mode 1 with 12 MHz crystal.</p>
+<p><strong>Solution:</strong></p>
+<pre><code>Timer tick = 1 μs (for 12 MHz crystal)
+Desired delay = 100 ms = 100,000 μs
+
+Count = 100 ms / 1 μs = 100,000
+
+But 16-bit timer max count = 65,536
+
+Since 100,000 &gt; 65,536, we need to use a loop:
+Use 50 ms delay in a loop of 2 iterations
+
+50 ms delay:
+Count = 50,000
+Initial value = 65536 - 50000 = 15536 = 3CB0H
+TH0 = 3CH, TL0 = B0H
+</code></pre>
+<p><strong>Example 2:</strong> Configure Timer 1 in Mode 2 for baud rate generation at 9600 baud (12 MHz, SMOD=0).</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-assembly">MOV TMOD, #20H      ; Timer 1, Mode 2
+MOV TH1, #FDH       ; 9600 baud (calculated earlier)
+MOV SCON, #50H      ; Mode 1, enable reception
+SETB TR1            ; Start Timer 1
+</code></pre>
+<p><strong>Example 3:</strong> Write a program to toggle P1.0 every 500 ms using Timer 0 interrupt.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+    SJMP MAIN
+
+ORG 000BH               ; Timer 0 interrupt vector
+    SJMP TIMER0_ISR
+
+ORG 0030H
+MAIN:
+    MOV IE, #82H        ; Enable Timer 0 interrupt
+    MOV TMOD, #01H      ; Timer 0, Mode 1
+    MOV TH0, #4CH       ; 50 ms initial value
+    MOV TL0, #00H
+    MOV R7, #10         ; 10 × 50ms = 500ms
+    SETB TR0            ; Start Timer 0
+
+LOOP:
+    SJMP LOOP
+
+TIMER0_ISR:
+    MOV TH0, #4CH       ; Reload
+    MOV TL0, #00H
+    DJNZ R7, EXIT_ISR
+    CLR R7
+    CPL P1.0            ; Toggle LED
+EXIT_ISR:
+    RETI
+</code></pre>
+<hr>
+<h2>6. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Timer modes</strong> — All 4 modes with descriptions (very important)
+2. <strong>TMOD and TCON registers</strong> — Bit fields and their functions
+3. <strong>Timer calculations</strong> — Delay and initial value calculations
+4. <strong>Serial modes</strong> — All 4 modes, baud rate calculation
+5. <strong>Interrupts</strong> — Sources, vector addresses, IE/IP registers
+6. <strong>Assembly programs</strong> — Timer delay, serial transmission/reception</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> What are timer modes?; Define baud rate; What is an interrupt vector?
+- <strong>5 marks:</strong> Explain all 4 timer modes; Explain serial communication modes; Explain interrupt structure
+- <strong>10 marks:</strong> Explain timer programming with examples; Explain serial communication with programs; Describe interrupt handling with interrupt service routines</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing Timer modes (Mode 0 = 13-bit, Mode 1 = 16-bit, Mode 2 = 8-bit auto-reload)
+- ❌ Forgetting to reload timer values in Mode 1
+- ❌ Not calculating baud rate correctly
+- ❌ Forgetting to set EA bit in IE register
+- ❌ Confusing TMOD bits (GATE, C/T, M1, M0)
+- ❌ Forgetting to clear interrupt flags (TF0, TF1, TI, RI)</p>
+<hr>
+<h2>7. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain the difference between timer and counter modes?</li>
+<li>[ ] Can I explain all 4 timer modes (0, 1, 2, 3)?</li>
+<li>[ ] Can I configure TMOD register for different timer modes?</li>
+<li>[ ] Can I calculate timer initial values for desired delays?</li>
+<li>[ ] Can I explain the TCON register and its fields?</li>
+<li>[ ] Can I explain all 4 serial communication modes?</li>
+<li>[ ] Can I explain baud rate generation using Timer 1?</li>
+<li>[ ] Can I calculate baud rate for a given TH1 value?</li>
+<li>[ ] Can I write serial data transmission programs?</li>
+<li>[ ] Can I write serial data reception programs?</li>
+<li>[ ] Can I explain all 5 interrupt sources with vector addresses?</li>
+<li>[ ] Can I explain the IE register and its bits?</li>
+<li>[ ] Can I explain the IP register and priority levels?</li>
+<li>[ ] Can I explain the interrupt handling process?</li>
+<li>[ ] Can I write interrupt service routines?</li>
+<li>[ ] Can I write programs using timer interrupts?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

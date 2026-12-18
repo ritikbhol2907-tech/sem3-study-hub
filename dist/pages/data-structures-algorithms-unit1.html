@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: Introduction to Data Structures, Data Structure & Algorithms</title>
+<meta name="description" content="Introduction to Data Structures notes for Data Structure & Algorithms">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../data-structures-algorithms.html">Back to Data Structure & Algorithms</a></p><div class="prose"><h1>Unit 1: Introduction to Data Structures</h1>
+<p><strong>Course:</strong> Data Structures &amp; Algorithms (CTBL-PCC-301)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 06 Hours</p>
+<hr>
+<h2>1. What is a Data Structure?</h2>
+<p>A <strong>data structure</strong> is a way of organising data so that it can be used efficiently. When we write a program, we deal with data — numbers, text, images, sensor readings, network packets. But raw data stored randomly in memory is useless. We need a systematic way to store, access, and manipulate it, and that is exactly what a data structure provides.</p>
+<p><strong>More formally:</strong> A data structure is a collection of data values along with the relationships among them, and the operations or functions that can be applied to the data.</p>
+<hr>
+<h2>2. Classification of Data Types</h2>
+<h3>2.1 Primitive vs Non-Primitive Data Types</h3>
+<p><strong>Primitive Data Types</strong> are the basic, built-in types that a programming language provides:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Python Equivalent</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int</code></td>
+<td>Integers</td>
+<td><code>int</code></td>
+<td><code>x = 42</code></td>
+</tr>
+<tr>
+<td><code>float</code> / <code>double</code></td>
+<td>Decimal numbers</td>
+<td><code>float</code></td>
+<td><code>pi = 3.14</code></td>
+</tr>
+<tr>
+<td><code>char</code></td>
+<td>Single character</td>
+<td><code>str</code> (1 char)</td>
+<td><code>c = 'A'</code></td>
+</tr>
+<tr>
+<td><code>bool</code></td>
+<td>True/false values</td>
+<td><code>bool</code></td>
+<td><code>flag = True</code></td>
+</tr>
+<tr>
+<td><code>complex</code></td>
+<td>Complex numbers</td>
+<td><code>complex</code></td>
+<td><code>z = 3+4j</code></td>
+</tr>
+</tbody>
+</table>
+<p>These are directly supported by the hardware and can be manipulated by simple machine instructions.</p>
+<p><strong>Non-Primitive Data Types</strong> are user-defined types constructed using primitive types. They are more complex and include:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Python Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arrays</strong></td>
+<td>Collection of similar items</td>
+<td><code>array('i', [1, 2, 3])</code></td>
+</tr>
+<tr>
+<td><strong>Stacks</strong></td>
+<td>LIFO collection</td>
+<td><code>stack = []</code></td>
+</tr>
+<tr>
+<td><strong>Queues</strong></td>
+<td>FIFO collection</td>
+<td><code>from collections import deque</code></td>
+</tr>
+<tr>
+<td><strong>Linked Lists</strong></td>
+<td>Nodes connected by pointers</td>
+<td>Custom class with <code>next</code> references</td>
+</tr>
+<tr>
+<td><strong>Trees</strong></td>
+<td>Hierarchical structure</td>
+<td>Custom class with left/right children</td>
+</tr>
+<tr>
+<td><strong>Graphs</strong></td>
+<td>Nodes with edges</td>
+<td>Adjacency list/dict</td>
+</tr>
+<tr>
+<td><strong>Hash Tables</strong></td>
+<td>Key-value pairs</td>
+<td><code>dict</code> or <code>defaultdict</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Difference:</strong> Primitive types store a single value, while non-primitive types can store collections of values and define relationships between them.</p>
+<hr>
+<h2>3. Classification of Data Structures</h2>
+<p>All data structures fall into two main categories:</p>
+<h3>3.1 Linear Data Structures</h3>
+<p>Elements are arranged sequentially, one after another. Each element is attached to its previous and next adjacent element.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Python Implementation</th>
+<th>Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Array</strong></td>
+<td>Fixed-size, indexed collection</td>
+<td><code>list</code> or <code>array</code></td>
+<td>Indexed access, matrices</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>LIFO (Last In, First Out)</td>
+<td><code>list</code> or <code>collections.deque</code></td>
+<td>Function calls, undo/redo</td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>FIFO (First In, First Out)</td>
+<td><code>collections.deque</code></td>
+<td>Task scheduling, BFS</td>
+</tr>
+<tr>
+<td><strong>Linked List</strong></td>
+<td>Nodes with pointers</td>
+<td>Custom class</td>
+<td>Dynamic size, frequent insertions</td>
+</tr>
+<tr>
+<td><strong>Double-ended Queue</strong></td>
+<td>Deque</td>
+<td><code>collections.deque</code></td>
+<td>Double-ended operations</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Non-Linear Data Structures</h3>
+<p>Elements are not arranged sequentially. Each element can be connected to multiple elements.</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Use Cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tree</strong></td>
+<td>Hierarchical, parent-child</td>
+<td>File systems, HTML DOM, BST</td>
+</tr>
+<tr>
+<td><strong>Graph</strong></td>
+<td>Nodes connected by edges</td>
+<td>Social networks, routing, maps</td>
+</tr>
+<tr>
+<td><strong>Heap</strong></td>
+<td>Complete binary tree</td>
+<td>Priority queues, heap sort</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Linear Structure (Array):     Non-Linear Structure (Tree):
+
+  [A] [B] [C] [D] [E]              A
+                                   / \
+                                  B   C
+                                 / \
+                                D   E
+
+Sequential                    Hierarchical
+</code></pre>
+<hr>
+<h2>4. Algorithms and Their Analysis</h2>
+<h3>4.1 What is an Algorithm?</h3>
+<p>An <strong>algorithm</strong> is a step-by-step procedure or set of rules for solving a problem. In computer science, it's a finite sequence of well-defined instructions to perform a computation or solve a specific problem.</p>
+<p><strong>Properties of a Good Algorithm:</strong>
+1. <strong>Input</strong> — Zero or more well-defined inputs
+2. <strong>Output</strong> — One or more well-defined outputs
+3. <strong>Definiteness</strong> — Each step is clear and unambiguous
+4. <strong>Finiteness</strong> — Must terminate after a finite number of steps
+5. <strong>Effectiveness</strong> — Each step must be basic enough to be carried out</p>
+<h3>4.2 Algorithm Analysis</h3>
+<p><strong>Algorithm analysis</strong> is the process of determining the computational complexity of an algorithm in terms of input size. We analyze:</p>
+<ul>
+<li><strong>Time Complexity</strong> — How much time does the algorithm take?</li>
+<li><strong>Space Complexity</strong> — How much memory does the algorithm need?</li>
+</ul>
+<h3>4.3 Asymptotic Notations</h3>
+<p>Asymptotic notations describe the <strong>growth rate</strong> of an algorithm as the input size increases.</p>
+<p><strong>1. Big-O (O) — Upper Bound (Worst Case)</strong></p>
+<pre><code>f(n) = O(g(n))  if there exist positive constants c and n₀ such that
+                  0 ≤ f(n) ≤ c · g(n) for all n ≥ n₀
+</code></pre>
+<pre><code class="language-python"># Example: O(n²) — Nested loops
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n):
+        for j in range(0, n-i-1):
+            if arr[j] &gt; arr[j+1]:
+                arr[j], arr[j+1] = arr[j+1], arr[j]
+    # Time Complexity: O(n²)
+
+# Example: O(n) — Single loop
+def find_max(arr):
+    max_val = arr[0]
+    for i in range(1, len(arr)):
+        if arr[i] &gt; max_val:
+            max_val = arr[i]
+    # Time Complexity: O(n)
+
+# Example: O(log n) — Binary search
+def binary_search(arr, target):
+    low, high = 0, len(arr) - 1
+    while low &lt;= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] &lt; target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    # Time Complexity: O(log n)
+
+# Example: O(1) — Constant time
+def get_first(arr):
+    return arr[0]
+    # Time Complexity: O(1)
+</code></pre>
+<p><strong>2. Omega (Ω) — Lower Bound (Best Case)</strong></p>
+<pre><code>f(n) = Ω(g(n))  if there exist positive constants c and n₀ such that
+                  0 ≤ c · g(n) ≤ f(n) for all n ≥ n₀
+</code></pre>
+<pre><code class="language-python"># Example: Ω(n) — Finding element in unsorted array (best case)
+def find_best_case(arr, target):
+    if arr[0] == target:  # Found at first position
+        return 0
+    for i in range(1, len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+    # Best case: Ω(1) — element at first position
+    # Worst case: O(n) — element at last position or not present
+</code></pre>
+<p><strong>3. Theta (θ) — Tight Bound (Average Case)</strong></p>
+<pre><code>f(n) = θ(g(n))  if there exist positive constants c1, c2 and n₀ such that
+                  0 ≤ c1 · g(n) ≤ f(n) ≤ c2 · g(n) for all n ≥ n₀
+</code></pre>
+<pre><code class="language-python"># Example: θ(n) — Linear search (average case)
+def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+    # Average case: θ(n/2) ≈ θ(n)
+</code></pre>
+<h3>4.4 Common Complexity Classes</h3>
+<table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Name</th>
+<th>Example</th>
+<th>Python Code Pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>O(1)</strong></td>
+<td>Constant</td>
+<td>Accessing array element</td>
+<td><code>arr[i]</code></td>
+</tr>
+<tr>
+<td><strong>O(log n)</strong></td>
+<td>Logarithmic</td>
+<td>Binary search</td>
+<td><code>while low &lt;= high: mid = (low+high)//2</code></td>
+</tr>
+<tr>
+<td><strong>O(n)</strong></td>
+<td>Linear</td>
+<td>Linear search, traversing array</td>
+<td><code>for item in arr:</code></td>
+</tr>
+<tr>
+<td><strong>O(n log n)</strong></td>
+<td>Linearithmic</td>
+<td>Merge sort, heap sort</td>
+<td><code>sort()</code></td>
+</tr>
+<tr>
+<td><strong>O(n²)</strong></td>
+<td>Quadratic</td>
+<td>Bubble sort, selection sort, insertion sort</td>
+<td>Nested loops</td>
+</tr>
+<tr>
+<td><strong>O(n³)</strong></td>
+<td>Cubic</td>
+<td>Matrix multiplication (naive)</td>
+<td>Triple nested loops</td>
+</tr>
+<tr>
+<td><strong>O(2ⁿ)</strong></td>
+<td>Exponential</td>
+<td>Recursive Fibonacci, subset generation</td>
+<td>Recursive branching</td>
+</tr>
+<tr>
+<td><strong>O(n!)</strong></td>
+<td>Factorial</td>
+<td>Traveling salesman (brute force)</td>
+<td>Permutations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Visual Representation:</strong></p>
+<pre><code>Time
+│
+│                                O(n!)
+│                            O(2ⁿ)
+│                        O(n²)
+│                    O(n log n)
+│                O(n)
+│            O(log n)
+│        O(1)
+│─────────────────────────────── Input size (n)
+</code></pre>
+<h3>4.5 Space Complexity Examples</h3>
+<pre><code class="language-python"># O(1) Space — No extra space
+def find_max(arr):
+    max_val = arr[0]
+    for i in range(1, len(arr)):
+        if arr[i] &gt; max_val:
+            max_val = arr[i]
+    return max_val  # Only uses fixed number of variables
+
+# O(n) Space — Creates a new list
+def reverse_list(arr):
+    return arr[::-1]  # Creates a new list
+
+# O(n) Space — Uses a set/dict
+def find_duplicates(arr):
+    seen = set()
+    duplicates = set()
+    for item in arr:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return duplicates  # Uses extra space proportional to n
+
+# O(log n) Space — Recursive function call stack
+def binary_search_recursive(arr, target, low=None, high=None):
+    if low is None:
+        low, high = 0, len(arr) - 1
+    if low &gt; high:
+        return -1
+    mid = (low + high) // 2
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] &lt; target:
+        return binary_search_recursive(arr, target, mid + 1, high)
+    else:
+        return binary_search_recursive(arr, target, low, mid - 1)
+    # Call stack depth: O(log n)
+</code></pre>
+<hr>
+<h2>5. Data Structures in Python</h2>
+<h3>5.1 Built-in Data Structures</h3>
+<p>Python provides several built-in data structures:</p>
+<pre><code class="language-python"># 1. Lists — Dynamic arrays
+my_list = [1, 2, 3, 4, 5]
+my_list.append(6)       # O(1) amortized
+my_list.insert(0, 0)    # O(n) — shifts elements
+my_list.pop()           # O(1) — removes from end
+my_list[2]              # O(1) — access by index
+
+# 2. Tuples — Immutable lists
+my_tuple = (1, 2, 3)
+# my_tuple[0] = 10    # Error — tuples are immutable
+
+# 3. Dictionaries — Hash tables
+my_dict = {'name': 'John', 'age': 25}
+my_dict['city'] = 'NYC'     # O(1) average
+my_dict.get('name')         # O(1) average
+'name' in my_dict           # O(1) average
+
+# 4. Sets — Unordered collections of unique elements
+my_set = {1, 2, 3, 4, 5}
+my_set.add(6)               # O(1) average
+my_set.discard(3)           # O(1) average
+</code></pre>
+<h3>5.2 collections Module</h3>
+<pre><code class="language-python">from collections import deque, defaultdict, Counter, OrderedDict
+
+# deque — Double-ended queue (O(1) append/pop from both ends)
+dq = deque([1, 2, 3, 4, 5])
+dq.appendleft(0)           # O(1)
+dq.pop()                   # O(1)
+dq.popleft()               # O(1)
+dq.append(6)               # O(1)
+
+# defaultdict — Dictionary with default values
+dd = defaultdict(int)
+dd['key1'] += 1            # No KeyError!
+dd['key2'] += 1
+
+# Counter — Count occurrences of elements
+counter = Counter(['a', 'b', 'a', 'c', 'b', 'a'])
+print(counter)             # Counter({'a': 3, 'b': 2, 'c': 1})
+print(counter.most_common(2))  # [('a', 3), ('b', 2)]
+
+# OrderedDict — Maintains insertion order
+od = OrderedDict()
+od['first'] = 1
+od['second'] = 2
+od['third'] = 3
+</code></pre>
+<h3>5.3 Array Module (Fixed-Type Arrays)</h3>
+<pre><code class="language-python">import array
+
+# array — Fixed-type, compact array
+arr = array.array('i', [1, 2, 3, 4, 5])  # 'i' = signed int
+print(arr[0])              # 1
+arr.append(6)              # O(1) amortized
+# arr[0] = 1.5             # Error — type mismatch
+
+# Type codes: 'b' (signed char), 'i' (signed int), 'f' (float), 'd' (double)
+</code></pre>
+<hr>
+<h2>6. When to Use Which Data Structure?</h2>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recommended DS</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Need fast lookups by key</td>
+<td><strong>Dictionary (Hash Table)</strong></td>
+<td>O(1) average</td>
+</tr>
+<tr>
+<td>Need ordered traversal</td>
+<td><strong>List</strong> or <strong>OrderedDict</strong></td>
+<td>Preserves order</td>
+</tr>
+<tr>
+<td>Need LIFO behavior</td>
+<td><strong>Stack (list or deque)</strong></td>
+<td>O(1) push/pop</td>
+</tr>
+<tr>
+<td>Need FIFO behavior</td>
+<td><strong>Queue (deque)</strong></td>
+<td>O(1) enqueue/dequeue</td>
+</tr>
+<tr>
+<td>Need fast insertions/deletions in middle</td>
+<td><strong>Linked List</strong></td>
+<td>O(1) if position known</td>
+</tr>
+<tr>
+<td>Need fast access by index</td>
+<td><strong>List (array)</strong></td>
+<td>O(1) access</td>
+</tr>
+<tr>
+<td>Need to track duplicates/counts</td>
+<td><strong>Counter/Dictionary</strong></td>
+<td>O(1) updates</td>
+</tr>
+<tr>
+<td>Need min/max quickly</td>
+<td><strong>Heap/PriorityQueue</strong></td>
+<td>O(1) min/max, O(log n) insert</td>
+</tr>
+<tr>
+<td>Need to represent relationships</td>
+<td><strong>Graph (adjacency list)</strong></td>
+<td>Efficient for sparse graphs</td>
+</tr>
+<tr>
+<td>Need hierarchical data</td>
+<td><strong>Tree</strong></td>
+<td>Natural parent-child structure</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. Solved Examples</h2>
+<p><strong>Example 1:</strong> Analyze the time complexity of the following function:</p>
+<pre><code class="language-python">def find_pair_sum(arr, target):
+    for i in range(len(arr)):
+        for j in range(i+1, len(arr)):
+            if arr[i] + arr[j] == target:
+                return (arr[i], arr[j])
+    return None
+</code></pre>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python"># Time Complexity Analysis:
+# Outer loop runs n times
+# Inner loop runs (n-1), (n-2), ..., 1 times
+# Total iterations: n + (n-1) + (n-2) + ... + 1 = n(n+1)/2
+# Therefore: Time Complexity = O(n²)
+
+# Space Complexity: O(1) — only uses constant extra space
+</code></pre>
+<p><strong>Example 2:</strong> Write a function to reverse a string and analyze its complexity.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">def reverse_string(s):
+    # Method 1: Slicing — O(n) time, O(n) space
+    return s[::-1]
+
+    # Method 2: Two pointers — O(n) time, O(n) space (strings are immutable)
+    chars = list(s)
+    left, right = 0, len(chars) - 1
+    while left &lt; right:
+        chars[left], chars[right] = chars[right], chars[left]
+        left += 1
+        right -= 1
+    return ''.join(chars)
+
+# Time: O(n) — traverse the string once
+# Space: O(n) — strings are immutable in Python
+</code></pre>
+<p><strong>Example 3:</strong> Compare the space complexity of these approaches:</p>
+<pre><code class="language-python"># Approach 1: In-place reversal using two pointers
+def reverse_in_place(arr):
+    left, right = 0, len(arr) - 1
+    while left &lt; right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+    return arr
+# Space: O(1) — modifies the list in-place
+
+# Approach 2: Creating a new reversed list
+def reverse_with_new_list(arr):
+    return arr[::-1]
+# Space: O(n) — creates a new list
+
+# Approach 1 is better for space efficiency
+</code></pre>
+<hr>
+<h2>8. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Classification of data structures</strong> — Linear vs Non-linear with examples
+2. <strong>Asymptotic notations</strong> — Big-O, Omega, Theta with definitions and examples
+3. <strong>Time and space complexity analysis</strong> — Analyze given code snippets
+4. <strong>Python built-in data structures</strong> — List, dict, set, tuple with operations
+5. <strong>collections module</strong> — deque, defaultdict, Counter
+6. <strong>When to use which data structure</strong> — Practical scenarios</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define data structure; What is Big-O notation?; Differentiate linear and non-linear DS
+- <strong>5 marks:</strong> Explain asymptotic notations; Compare time and space complexity; Explain Python's deque vs list
+- <strong>10 marks:</strong> Explain classification of data structures with examples; Analyze time complexity of given algorithms; Write programs and find complexity</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing Big-O (worst case) with Omega (best case)
+- ❌ Not considering auxiliary space when calculating space complexity
+- ❌ Saying O(2n) = O(n) without explaining (it IS O(n) — constants don't matter)
+- ❌ Not mentioning that Python lists are dynamic arrays
+- ❌ Forgetting that dictionary lookups are O(1) average but O(n) worst case
+- ❌ Using list.pop(0) instead of deque.popleft() — O(n) vs O(1)</p>
+<hr>
+<h2>9. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I define what a data structure is?</li>
+<li>[ ] Can I differentiate between primitive and non-primitive data types?</li>
+<li>[ ] Can I classify data structures into linear and non-linear?</li>
+<li>[ ] Can I list examples of linear data structures?</li>
+<li>[ ] Can I list examples of non-linear data structures?</li>
+<li>[ ] Can I explain what an algorithm is and its properties?</li>
+<li>[ ] Can I define and give examples of Big-O, Omega, and Theta?</li>
+<li>[ ] Can I analyze the time complexity of a given function?</li>
+<li>[ ] Can I analyze the space complexity of a given function?</li>
+<li>[ ] Can I list common complexity classes with examples?</li>
+<li>[ ] Can I explain Python's built-in data structures (list, dict, set, tuple)?</li>
+<li>[ ] Can I use collections module (deque, defaultdict, Counter)?</li>
+<li>[ ] Can I explain when to use which data structure?</li>
+<li>[ ] Can I calculate the complexity of nested loops?</li>
+<li>[ ] Can I calculate the complexity of recursive functions?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>
