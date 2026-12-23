@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: SQL Statements, Database Management Systems</title>
+<meta name="description" content="SQL Statements notes for Database Management Systems">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../database-management-system.html">Back to Database Management Systems</a></p><div class="prose"><h1>Unit 3: SQL Statements</h1>
+<p><strong>Course:</strong> Database Management Systems (CTBL-PCC-302)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 12 Hours (30.0% of total)</p>
+<hr>
+<h2>1. Introduction to SQL</h2>
+<p><strong>SQL (Structured Query Language)</strong> is the standard language used to communicate with relational database management systems (RDBMS). It was developed by IBM in the 1970s and is now the industry standard.</p>
+<p><strong>SQL Categories:</strong>
+| Category | Full Name | Purpose | Keywords |
+|----------|-----------|---------|----------|
+| <strong>DDL</strong> | Data Definition Language | Define database structure | CREATE, ALTER, DROP, TRUNCATE, RENAME |
+| <strong>DML</strong> | Data Manipulation Language | Manipulate data | INSERT, UPDATE, DELETE, SELECT |
+| <strong>DQL</strong> | Data Query Language | Query data | SELECT |
+| <strong>TCL</strong> | Transaction Control Language | Manage transactions | COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION |
+| <strong>DCL</strong> | Data Control Language | Control access | GRANT, REVOKE |</p>
+<hr>
+<h2>2. Data Definition Language (DDL)</h2>
+<p>DDL commands define the database schema and structure. They operate on the database structure, not the data.</p>
+<h3>2.1 CREATE Statement</h3>
+<p>Used to create database objects (tables, views, indexes).</p>
+<p><strong>Creating a Table:</strong></p>
+<pre><code class="language-sql">CREATE TABLE Student (
+    Roll_No    INT          PRIMARY KEY,
+    Name       VARCHAR(50)  NOT NULL,
+    Branch     VARCHAR(10),
+    Age        INT          CHECK (Age &gt;= 17),
+    Email      VARCHAR(100) UNIQUE,
+    Phone      VARCHAR(15),
+    Dept_Code  VARCHAR(10),
+    Admission_Date DATE DEFAULT SYSDATE
+);
+</code></pre>
+<p><strong>Creating a Table with All Constraints:</strong></p>
+<pre><code class="language-sql">CREATE TABLE Enroll (
+    Enroll_No    INT          PRIMARY KEY,
+    Roll_No      INT          NOT NULL,
+    Course_Code  VARCHAR(10)  NOT NULL,
+    Grade        CHAR(2),
+    Semester     CHAR(3),
+    FOREIGN KEY (Roll_No) REFERENCES Student(Roll_No) ON DELETE CASCADE,
+    FOREIGN KEY (Course_Code) REFERENCES Course(Course_Code),
+    CHECK (Grade IN ('A', 'B', 'C', 'D', 'F', 'AB', 'AP'))
+);
+</code></pre>
+<h3>2.2 ALTER Statement</h3>
+<p>Used to modify the structure of an existing table.</p>
+<pre><code class="language-sql">-- Add a new column
+ALTER TABLE Student ADD (Gender CHAR(1));
+
+-- Modify a column
+ALTER TABLE Student MODIFY (Name VARCHAR(75));
+
+-- Drop a column
+ALTER TABLE Student DROP COLUMN Phone;
+
+-- Add a constraint
+ALTER TABLE Student ADD CONSTRAINT chk_age CHECK (Age &gt;= 17 AND Age &lt;= 60);
+
+-- Drop a constraint
+ALTER TABLE Student DROP CONSTRAINT chk_age;
+
+-- Rename a column
+ALTER TABLE Student RENAME COLUMN Phone TO Mobile_No;
+
+-- Rename a table
+ALTER TABLE Student RENAME TO Student_Master;
+</code></pre>
+<h3>2.3 DROP Statement</h3>
+<p>Used to permanently delete database objects.</p>
+<pre><code class="language-sql">DROP TABLE Student;          -- Deletes table structure AND data
+DROP TABLE Course;           -- Deletes the table
+DROP DATABASE UniversityDB;  -- Deletes the entire database
+</code></pre>
+<p><strong>Note:</strong> DROP is irreversible. Once a table is dropped, both the structure and all data are permanently lost.</p>
+<h3>2.4 TRUNCATE Statement</h3>
+<p>Used to remove all rows from a table. The table structure remains intact.</p>
+<pre><code class="language-sql">TRUNCATE TABLE Student;  -- Removes all data, table structure remains
+</code></pre>
+<p><strong>TRUNCATE vs DELETE:</strong>
+| Feature | TRUNCATE | DELETE |
+|---------|----------|--------|
+| <strong>Type</strong> | DDL | DML |
+| <strong>Speed</strong> | Faster | Slower |
+| <strong>WHERE clause</strong> | Not allowed | Allowed |
+| <strong>Rollback</strong> | Not possible (in most DBMS) | Possible |
+| <strong>Triggers</strong> | Not fired | Fired |
+| <strong>Reset counters</strong> | Resets AUTO_INCREMENT | Does not reset |</p>
+<h3>2.5 RENAME Statement</h3>
+<p>Used to rename database objects.</p>
+<pre><code class="language-sql">RENAME TABLE Student TO Student_Records;
+RENAME COLUMN Student.Phone TO Student.Mobile_No;
+</code></pre>
+<h3>2.6 Constraints</h3>
+<p>Constraints are rules enforced on data columns.</p>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PRIMARY KEY</strong></td>
+<td>Uniquely identifies each row</td>
+<td>Roll_No INT PRIMARY KEY</td>
+</tr>
+<tr>
+<td><strong>FOREIGN KEY</strong></td>
+<td>Creates a link between tables</td>
+<td>Dept_Code INT REFERENCES Dept(Dept_Code)</td>
+</tr>
+<tr>
+<td><strong>UNIQUE</strong></td>
+<td>All values in a column are different</td>
+<td>Email VARCHAR(100) UNIQUE</td>
+</tr>
+<tr>
+<td><strong>NOT NULL</strong></td>
+<td>Column cannot have NULL values</td>
+<td>Name VARCHAR(50) NOT NULL</td>
+</tr>
+<tr>
+<td><strong>CHECK</strong></td>
+<td>Values must satisfy a condition</td>
+<td>Age INT CHECK (Age &gt;= 18)</td>
+</tr>
+<tr>
+<td><strong>DEFAULT</strong></td>
+<td>Provides a default value if none given</td>
+<td>Admission_Date DATE DEFAULT SYSDATE</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Entity Integrity:</strong> Primary Key cannot be NULL or duplicate.<br>
+<strong>Referential Integrity:</strong> Foreign Key must match a Primary Key in the referenced table or be NULL.</p>
+<hr>
+<h2>3. Data Manipulation Language (DML)</h2>
+<p>DML commands manipulate data within the database objects.</p>
+<h3>3.1 INSERT Statement</h3>
+<p>Used to add new rows to a table.</p>
+<pre><code class="language-sql">-- Insert single row
+INSERT INTO Student (Roll_No, Name, Branch, Age, Email, Dept_Code)
+VALUES (101, 'Rahul', 'CS', 20, 'rahul@nfsu.ac.in', 'CS');
+
+-- Insert multiple rows
+INSERT INTO Student (Roll_No, Name, Branch, Age, Email)
+VALUES (102, 'Priya', 'IT', 21, 'priya@nfsu.ac.in'),
+       (103, 'Amit', 'EC', 20, 'amit@nfsu.ac.in');
+
+-- Insert with default values
+INSERT INTO Student (Roll_No, Name, Branch)
+VALUES (104, 'Neha', 'ME');
+-- Other columns will use their DEFAULT values or NULL
+</code></pre>
+<h3>3.2 UPDATE Statement</h3>
+<p>Used to modify existing rows in a table.</p>
+<pre><code class="language-sql">-- Update single column
+UPDATE Student SET Age = 21 WHERE Roll_No = 101;
+
+-- Update multiple columns
+UPDATE Student SET Branch = 'CSE', Age = 22
+WHERE Roll_No = 102;
+
+-- Update based on another table
+UPDATE Student SET Dept_Code = (SELECT Dept_Code FROM Course 
+                                WHERE Course_Code = 'CS101')
+WHERE Branch = 'CS';
+</code></pre>
+<p><strong>⚠️ Never use UPDATE without a WHERE clause</strong> — it will update ALL rows in the table!</p>
+<h3>3.3 DELETE Statement</h3>
+<p>Used to remove rows from a table.</p>
+<pre><code class="language-sql">-- Delete specific rows
+DELETE FROM Student WHERE Roll_No = 103;
+
+-- Delete all rows (table structure remains)
+DELETE FROM Student;
+
+-- Delete based on another table
+DELETE FROM Enroll
+WHERE Roll_No IN (SELECT Roll_No FROM Student WHERE Branch = 'ME');
+</code></pre>
+<p><strong>⚠️ Never use DELETE without a WHERE clause</strong> — it will delete ALL rows in the table!</p>
+<h3>3.4 COMMIT and ROLLBACK (TCL)</h3>
+<p>These commands manage transaction control.</p>
+<pre><code class="language-sql">-- Start a transaction (implicit in most DBMS)
+INSERT INTO Student (Roll_No, Name) VALUES (105, 'Rohan');
+
+-- Commit: Save changes permanently
+COMMIT;
+
+-- Insert more data
+INSERT INTO Student (Roll_No, Name) VALUES (106, 'Sneha');
+
+-- Rollback: Undo changes made since last COMMIT
+ROLLBACK;
+-- Insert of Roll_No 106 is undone
+
+-- Savepoint: Create a checkpoint within a transaction
+SAVEPOINT sp1;
+INSERT INTO Student (Roll_No, Name) VALUES (107, 'Karan');
+ROLLBACK TO sp1;
+-- Insert of Roll_No 107 is undone, but earlier changes remain
+</code></pre>
+<hr>
+<h2>4. Data Query Language (DQL)</h2>
+<p>DQL is used to retrieve data from the database. The <strong>SELECT</strong> statement is the most commonly used SQL statement.</p>
+<h3>4.1 Basic SELECT Syntax</h3>
+<pre><code class="language-sql">SELECT column1, column2 FROM table_name;
+SELECT * FROM table_name;  -- Select all columns
+SELECT DISTINCT column_name FROM table_name;  -- Remove duplicates
+</code></pre>
+<h3>4.2 WHERE Clause — Restricting Data</h3>
+<p>The WHERE clause filters rows based on a condition.</p>
+<p><strong>Comparison Operators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>=</td>
+<td>Equal</td>
+<td>WHERE Age = 20</td>
+</tr>
+<tr>
+<td>&gt;</td>
+<td>Greater than</td>
+<td>WHERE Age &gt; 20</td>
+</tr>
+<tr>
+<td>&lt;</td>
+<td>Less than</td>
+<td>WHERE Age &lt; 21</td>
+</tr>
+<tr>
+<td>&gt;=</td>
+<td>Greater than or equal</td>
+<td>WHERE Salary &gt;= 50000</td>
+</tr>
+<tr>
+<td>&lt;=</td>
+<td>Less than or equal</td>
+<td>WHERE Age &lt;= 25</td>
+</tr>
+<tr>
+<td>&lt;&gt; or !=</td>
+<td>Not equal</td>
+<td>WHERE Branch &lt;&gt; 'CS'</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Logical Operators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AND</td>
+<td>Both conditions must be true</td>
+<td>WHERE Age &gt; 20 AND Branch = 'CS'</td>
+</tr>
+<tr>
+<td>OR</td>
+<td>At least one condition must be true</td>
+<td>WHERE Branch = 'CS' OR Branch = 'IT'</td>
+</tr>
+<tr>
+<td>NOT</td>
+<td>Reverses the condition</td>
+<td>WHERE NOT Branch = 'CS'</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Other Operators:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BETWEEN</td>
+<td>Value within a range</td>
+<td>WHERE Age BETWEEN 18 AND 25</td>
+</tr>
+<tr>
+<td>IN</td>
+<td>Value in a list</td>
+<td>WHERE Branch IN ('CS', 'IT', 'EC')</td>
+</tr>
+<tr>
+<td>LIKE</td>
+<td>Pattern matching</td>
+<td>WHERE Name LIKE 'R%'</td>
+</tr>
+<tr>
+<td>IS NULL</td>
+<td>Value is NULL</td>
+<td>WHERE Phone IS NULL</td>
+</tr>
+<tr>
+<td>IS NOT NULL</td>
+<td>Value is not NULL</td>
+<td>WHERE Email IS NOT NULL</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pattern Matching with LIKE:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%</code></td>
+<td>Zero or more characters</td>
+<td><code>WHERE Name LIKE 'R%'</code> — starts with R</td>
+</tr>
+<tr>
+<td><code>_</code></td>
+<td>Exactly one character</td>
+<td><code>WHERE Name LIKE 'R_'</code> — R followed by one char</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">WHERE Name LIKE 'R%'        -- Names starting with R
+WHERE Name LIKE '%a'        -- Names ending with a
+WHERE Name LIKE '%a%'       -- Names containing 'a'
+WHERE Name LIKE 'R___'      -- Names with exactly 4 characters, starting with R
+WHERE Name LIKE '_a%'       -- Second character is 'a'
+</code></pre>
+<h3>4.3 ORDER BY — Sorting Data</h3>
+<pre><code class="language-sql">-- Sort in ascending order (default)
+SELECT * FROM Student ORDER BY Name;
+
+-- Sort in descending order
+SELECT * FROM Student ORDER BY Age DESC;
+
+-- Sort by multiple columns
+SELECT * FROM Student ORDER BY Branch ASC, Age DESC;
+</code></pre>
+<h3>4.4 Aggregate Functions</h3>
+<p>Aggregate functions perform calculations on a set of values and return a single value.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>COUNT()</strong></td>
+<td>Returns the number of rows</td>
+<td><code>SELECT COUNT(*) FROM Student;</code></td>
+</tr>
+<tr>
+<td><strong>SUM()</strong></td>
+<td>Returns the sum of values</td>
+<td><code>SELECT SUM(Age) FROM Student;</code></td>
+</tr>
+<tr>
+<td><strong>AVG()</strong></td>
+<td>Returns the average value</td>
+<td><code>SELECT AVG(Age) FROM Student;</code></td>
+</tr>
+<tr>
+<td><strong>MAX()</strong></td>
+<td>Returns the maximum value</td>
+<td><code>SELECT MAX(Age) FROM Student;</code></td>
+</tr>
+<tr>
+<td><strong>MIN()</strong></td>
+<td>Returns the minimum value</td>
+<td><code>SELECT MIN(Age) FROM Student;</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">-- Count students in CS branch
+SELECT COUNT(*) FROM Student WHERE Branch = 'CS';
+
+-- Average age of all students
+SELECT AVG(Age) AS Average_Age FROM Student;
+
+-- Maximum and minimum salary in each department
+SELECT Dept_Code, MAX(Salary), MIN(Salary) FROM Employee GROUP BY Dept_Code;
+</code></pre>
+<hr>
+<h2>5. Single Row Functions</h2>
+<p>Single row functions operate on each row and return one result per row.</p>
+<h3>5.1 Character Functions</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LOWER()</strong></td>
+<td>Converts to lowercase</td>
+<td><code>LOWER('Hello')</code></td>
+<td>'hello'</td>
+</tr>
+<tr>
+<td><strong>UPPER()</strong></td>
+<td>Converts to uppercase</td>
+<td><code>UPPER('hello')</code></td>
+<td>'HELLO'</td>
+</tr>
+<tr>
+<td><strong>INITCAP()</strong></td>
+<td>First letter of each word uppercase</td>
+<td><code>INITCAP('hello world')</code></td>
+<td>'Hello World'</td>
+</tr>
+<tr>
+<td><strong>CONCAT()</strong></td>
+<td>Concatenates two strings</td>
+<td><code>CONCAT('Hello', ' World')</code></td>
+<td>'Hello World'</td>
+</tr>
+<tr>
+<td><strong>SUBSTR()</strong></td>
+<td>Extracts a substring</td>
+<td><code>SUBSTR('Hello', 2, 3)</code></td>
+<td>'ell'</td>
+</tr>
+<tr>
+<td><strong>LENGTH()</strong></td>
+<td>Returns string length</td>
+<td><code>LENGTH('Hello')</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>INSTR()</strong></td>
+<td>Returns position of substring</td>
+<td><code>INSTR('Hello', 'e')</code></td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>LPAD()</strong></td>
+<td>Left-pads string</td>
+<td><code>LPAD('Hello', 10, '*')</code></td>
+<td>'*****Hello'</td>
+</tr>
+<tr>
+<td><strong>RPAD()</strong></td>
+<td>Right-pads string</td>
+<td><code>RPAD('Hello', 10, '*')</code></td>
+<td>'Hello*****'</td>
+</tr>
+<tr>
+<td><strong>TRIM()</strong></td>
+<td>Removes spaces from both ends</td>
+<td><code>TRIM('  Hello  ')</code></td>
+<td>'Hello'</td>
+</tr>
+<tr>
+<td><strong>REPLACE()</strong></td>
+<td>Replaces substring</td>
+<td><code>REPLACE('Hello', 'll', 'pp')</code></td>
+<td>'Heppo'</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Numeric Functions (Oracle)</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ROUND()</strong></td>
+<td>Rounds to specified decimal places</td>
+<td><code>ROUND(45.678, 1)</code></td>
+<td>45.7</td>
+</tr>
+<tr>
+<td><strong>TRUNC()</strong></td>
+<td>Truncates to specified decimal places</td>
+<td><code>TRUNC(45.678, 1)</code></td>
+<td>45.6</td>
+</tr>
+<tr>
+<td><strong>MOD()</strong></td>
+<td>Returns remainder</td>
+<td><code>MOD(10, 3)</code></td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>CEIL()</strong></td>
+<td>Rounds up to nearest integer</td>
+<td><code>CEIL(4.2)</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>FLOOR()</strong></td>
+<td>Rounds down to nearest integer</td>
+<td><code>FLOOR(4.8)</code></td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Date Functions</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SYSDATE</strong></td>
+<td>Current system date and time</td>
+<td><code>SYSDATE</code></td>
+<td>'2025-11-30 12:00:00'</td>
+</tr>
+<tr>
+<td><strong>ROUND()</strong></td>
+<td>Rounds date to specified unit</td>
+<td><code>ROUND(SYSDATE, 'MONTH')</code></td>
+<td>First day of current month</td>
+</tr>
+<tr>
+<td><strong>TRUNC()</strong></td>
+<td>Truncates date to specified unit</td>
+<td><code>TRUNC(SYSDATE)</code></td>
+<td>Today's date at midnight</td>
+</tr>
+<tr>
+<td><strong>MONTHS_BETWEEN()</strong></td>
+<td>Months between two dates</td>
+<td><code>MONTHS_BETWEEN('2025-06-01', '2025-01-01')</code></td>
+<td>5</td>
+</tr>
+<tr>
+<td><strong>ADD_MONTHS()</strong></td>
+<td>Adds months to a date</td>
+<td><code>ADD_MONTHS('2025-01-15', 3)</code></td>
+<td>'2025-04-15'</td>
+</tr>
+<tr>
+<td><strong>NEXT_DAY()</strong></td>
+<td>Next occurrence of a day</td>
+<td><code>NEXT_DAY('2025-11-30', 'MONDAY')</code></td>
+<td>2025-12-01</td>
+</tr>
+<tr>
+<td><strong>LAST_DAY()</strong></td>
+<td>Last day of the month</td>
+<td><code>LAST_DAY('2025-02-15')</code></td>
+<td>'2025-02-28'</td>
+</tr>
+</tbody>
+</table>
+<h3>5.4 Conversion Functions</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TO_CHAR()</strong></td>
+<td>Converts to character</td>
+<td><code>TO_CHAR(SYSDATE, 'DD-MON-YYYY')</code></td>
+<td>'30-NOV-2025'</td>
+</tr>
+<tr>
+<td><strong>TO_NUMBER()</strong></td>
+<td>Converts to number</td>
+<td><code>TO_NUMBER('123')</code></td>
+<td>123</td>
+</tr>
+<tr>
+<td><strong>TO_DATE()</strong></td>
+<td>Converts to date</td>
+<td><code>TO_DATE('01-01-2025', 'DD-MM-YYYY')</code></td>
+<td>01-JAN-2025</td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 General Functions</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NVL()</strong></td>
+<td>Replaces NULL with a specified value</td>
+<td><code>NVL(Phone, '000-000-0000')</code></td>
+<td>Returns Phone or default</td>
+</tr>
+<tr>
+<td><strong>NVL2()</strong></td>
+<td>Returns expr2 if expr1 is not NULL, else expr3</td>
+<td><code>NVL2(Age, 'Adult', 'Minor')</code></td>
+<td>Adult or Minor</td>
+</tr>
+<tr>
+<td><strong>COALESCE()</strong></td>
+<td>Returns first non-NULL value</td>
+<td><code>COALESCE(Phone, Home_Phone, 'N/A')</code></td>
+<td>First non-NULL</td>
+</tr>
+<tr>
+<td><strong>DECODE()</strong></td>
+<td>Oracle's IF-THEN-ELSE</td>
+<td><code>DECODE(Branch, 'CS', 'Computer Science', 'IT', 'Information Technology', 'Other')</code></td>
+<td>Branch name</td>
+</tr>
+<tr>
+<td><strong>CASE WHEN</strong></td>
+<td>Standard SQL IF-THEN-ELSE</td>
+<td><code>CASE WHEN Age &lt; 20 THEN 'Young' ELSE 'Adult' END</code></td>
+<td>Category</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">-- CASE WHEN example
+SELECT Name, Branch,
+    CASE
+        WHEN Grade = 'A' THEN 'Excellent'
+        WHEN Grade = 'B' THEN 'Good'
+        WHEN Grade = 'C' THEN 'Average'
+        ELSE 'Needs Improvement'
+    END AS Performance
+FROM Student_Grades;
+</code></pre>
+<hr>
+<h2>6. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write SQL queries for the following:</p>
+<pre><code class="language-sql">-- a) Display all student names in uppercase
+SELECT UPPER(Name) FROM Student;
+
+-- b) Display students whose name starts with 'R' and ends with 'a'
+SELECT * FROM Student WHERE Name LIKE 'R%a';
+
+-- c) Display students aged between 19 and 22, sorted by age descending
+SELECT * FROM Student WHERE Age BETWEEN 19 AND 22 ORDER BY Age DESC;
+
+-- d) Display the count of students in each branch
+SELECT Branch, COUNT(*) FROM Student GROUP BY Branch;
+
+-- e) Display students who have a phone number
+SELECT * FROM Student WHERE Phone IS NOT NULL;
+</code></pre>
+<p><strong>Example 2:</strong> Write SQL queries using aggregate functions.</p>
+<pre><code class="language-sql">-- a) Find the average age of all students
+SELECT AVG(Age) AS Avg_Age FROM Student;
+
+-- b) Find the total number of students in the CS branch
+SELECT COUNT(*) AS CS_Students FROM Student WHERE Branch = 'CS';
+
+-- c) Find the maximum and minimum marks obtained in the exam
+SELECT MAX(Marks) AS Highest, MIN(Marks) AS Lowest FROM Exam;
+
+-- d) Find the sum of salaries of all employees in the IT department
+SELECT SUM(Salary) AS Total_IT_Salary FROM Employee WHERE Dept = 'IT';
+</code></pre>
+<p><strong>Example 3:</strong> Write SQL queries using single row functions.</p>
+<pre><code class="language-sql">-- a) Extract the first 3 characters of each student's name
+SELECT SUBSTR(Name, 1, 3) FROM Student;
+
+-- b) Replace spaces in email addresses with underscores
+SELECT REPLACE(Email, '.', '_') FROM Student;
+
+-- c) Calculate months between current date and admission date
+SELECT Name, MONTHS_BETWEEN(SYSDATE, Admission_Date) AS Months_Studied
+FROM Student;
+
+-- d) Format the date of birth as '30-Nov-2025'
+SELECT TO_CHAR(DOB, 'DD-Mon-YYYY') FROM Student;
+
+-- e) Display department names using DECODE
+SELECT DECODE(Branch, 'CS', 'Computer Science', 'IT', 'Information Technology', 'EC', 'Electronics', 'EE', 'Electrical', 'Unknown') AS Full_Branch_Name FROM Student;
+</code></pre>
+<hr>
+<h2>7. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>CREATE TABLE with constraints</strong> — Practice writing CREATE statements with PK, FK, NOT NULL, CHECK, UNIQUE
+2. <strong>WHERE clause filtering</strong> — Comparison, logical, BETWEEN, IN, LIKE operators
+3. <strong>ORDER BY and DISTINCT</strong> — Basic sorting and deduplication
+4. <strong>Aggregate functions</strong> — COUNT, SUM, AVG, MAX, MIN
+5. <strong>Single row functions</strong> — Character, date, conversion, general functions
+6. <strong>COMMIT and ROLLBACK</strong> — Basic TCL commands</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define DDL; What is the difference between TRUNCATE and DELETE?; Name any two SQL aggregate functions
+- <strong>5 marks:</strong> Explain CREATE, ALTER, DROP statements; Write SQL queries using WHERE clause; Explain aggregate functions with examples
+- <strong>10 marks:</strong> Write SQL queries using constraints (PRIMARY KEY, FOREIGN KEY, CHECK, UNIQUE, NOT NULL); Explain all single row functions (character, date, conversion) with examples</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting to use WHERE clause with UPDATE and DELETE (updates/deletes all rows!)
+- ❌ Confusing COUNT(<em>) with COUNT(column) — COUNT(</em>) counts NULLs, COUNT(column) doesn't
+- ❌ Forgetting that LIKE uses % (zero or more) and _ (exactly one)
+- ❌ Not knowing the difference between TRUNCATE (DDL) and DELETE (DML)
+- ❌ Confusing aggregate functions with single row functions</p>
+<hr>
+<h2>8. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I write CREATE TABLE with all constraints (PK, FK, UNIQUE, NOT NULL, CHECK, DEFAULT)?</li>
+<li>[ ] Can I use ALTER TABLE to add, modify, and drop columns?</li>
+<li>[ ] Can I differentiate between DROP, TRUNCATE, and DELETE?</li>
+<li>[ ] Can I write INSERT, UPDATE, DELETE statements?</li>
+<li>[ ] Can I use WHERE clause with all operators (=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;, AND, OR, NOT, BETWEEN, IN, LIKE, IS NULL)?</li>
+<li>[ ] Can I use ORDER BY for ascending and descending sorting?</li>
+<li>[ ] Can I use all aggregate functions (COUNT, SUM, AVG, MAX, MIN)?</li>
+<li>[ ] Can I write queries using character functions (LOWER, UPPER, CONCAT, SUBSTR, LENGTH, INSTR, TRIM, REPLACE)?</li>
+<li>[ ] Can I write queries using date functions (SYSDATE, ROUND, TRUNC, MONTHS_BETWEEN, ADD_MONTHS, NEXT_DAY, LAST_DAY)?</li>
+<li>[ ] Can I write queries using conversion functions (TO_CHAR, TO_NUMBER, TO_DATE)?</li>
+<li>[ ] Can I write queries using general functions (NVL, NVL2, COALESCE, DECODE, CASE WHEN)?</li>
+<li>[ ] Can I use COMMIT, ROLLBACK, and SAVEPOINT?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

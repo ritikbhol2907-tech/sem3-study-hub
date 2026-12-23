@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: Linear Data Structures, Data Structure & Algorithms</title>
+<meta name="description" content="Linear Data Structures notes for Data Structure & Algorithms">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../data-structures-algorithms.html">Back to Data Structure & Algorithms</a></p><div class="prose"><h1>Unit 3: Linear Data Structures</h1>
+<p><strong>Course:</strong> Data Structures &amp; Algorithms (CTBL-PCC-301)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 08 Hours (20% of total)</p>
+<hr>
+<h2>1. Introduction to Linear Data Structures</h2>
+<p><strong>Linear data structures</strong> arrange data elements sequentially, where each element is connected to its previous and next adjacent element. In Python, these are implemented using:</p>
+<ul>
+<li><strong>Arrays</strong> (<code>list</code>, <code>array</code>, <code>numpy.ndarray</code>)</li>
+<li><strong>Stacks</strong> (<code>list</code>, <code>collections.deque</code>)</li>
+<li><strong>Queues</strong> (<code>collections.deque</code>, <code>queue.Queue</code>)</li>
+<li><strong>Linked Lists</strong> (custom implementation)</li>
+</ul>
+<hr>
+<h2>2. Arrays in Python</h2>
+<h3>2.1 Python Lists — Dynamic Arrays</h3>
+<p>Python's <code>list</code> is implemented as a <strong>dynamic array</strong> — it automatically resizes when elements are added or removed.</p>
+<pre><code class="language-python"># Creating arrays
+arr = [10, 20, 30, 40, 50]
+print(arr[0])        # 10 — First element
+print(arr[-1])       # 50 — Last element (negative indexing)
+print(arr[1:4])      # [20, 30, 40] — Slicing
+
+# Common operations
+arr.append(60)       # O(1) amortized — add to end
+arr.insert(2, 15)    # O(n) — insert at index 2
+arr.pop()            # O(1) — remove from end
+arr.pop(2)           # O(n) — remove from index 2
+arr.remove(30)       # O(n) — first occurrence
+idx = arr.index(40)  # O(n) — find index of element
+count = arr.count(10) # O(n) — count occurrences
+arr.reverse()        # O(n) — reverse in-place
+arr.sort()           # O(n log n) — sort in-place
+</code></pre>
+<p><strong>Time Complexity of List Operations:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Average</th>
+<th>Worst</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Access by index</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Direct memory access</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>Linear scan</td>
+</tr>
+<tr>
+<td>Insert at end</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>Amortized O(1)</td>
+</tr>
+<tr>
+<td>Insert at index</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>Shifts elements</td>
+</tr>
+<tr>
+<td>Delete from end</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Direct removal</td>
+</tr>
+<tr>
+<td>Delete at index</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>Shifts elements</td>
+</tr>
+<tr>
+<td>Update by index</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Direct access</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 array Module — Fixed-Type Arrays</h3>
+<pre><code class="language-python">import array
+
+# Creating typed arrays
+int_arr = array.array('i', [1, 2, 3, 4, 5])     # Signed int
+float_arr = array.array('f', [1.1, 2.2, 3.3])    # Float
+double_arr = array.array('d', [1.1, 2.2, 3.3])   # Double precision
+
+# Operations
+int_arr.append(6)          # O(1) — add element
+int_arr.insert(2, 10)      # O(n) — insert (shifts)
+val = int_arr[2]           # O(1) — access element
+int_arr.pop()              # O(1) — remove last
+int_arr.count(3)           # O(n) — count occurrences
+list_val = int_arr.tolist() # Convert to Python list
+
+# Type codes
+# 'b' = signed char, 'B' = unsigned char
+# 'h' = signed short, 'H' = unsigned short
+# 'i' = signed int, 'I' = unsigned int
+# 'l' = signed long, 'L' = unsigned long
+# 'f' = float, 'd' = double
+</code></pre>
+<h3>2.3 numpy Arrays — Efficient Numerical Arrays</h3>
+<pre><code class="language-python">import numpy as np
+
+# Creating arrays
+arr = np.array([1, 2, 3, 4, 5])
+matrix = np.array([[1, 2, 3], [4, 5, 6]])
+zeros = np.zeros(5)       # [0, 0, 0, 0, 0]
+ones = np.ones((2, 3))    # 2×3 array of ones
+arange = np.arange(10)    # [0, 1, 2, ..., 9]
+linspace = np.linspace(0, 1, 5)  # [0.0, 0.25, 0.5, 0.75, 1.0]
+
+# Vectorized operations (faster than loops)
+arr = np.array([1, 2, 3, 4, 5])
+doubled = arr * 2         # [2, 4, 6, 8, 10]
+squared = arr ** 2        # [1, 4, 9, 16, 25]
+added = arr + 10          # [11, 12, 13, 14, 15]
+sum_val = np.sum(arr)     # 15
+mean_val = np.mean(arr)   # 3.0
+max_val = np.max(arr)     # 5
+
+# Indexing and slicing
+matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+print(matrix[0, :])       # [1, 2, 3] — first row
+print(matrix[:, 1])       # [2, 5, 8] — second column
+print(matrix[1:, 1:])     # [[5, 6], [8, 9]] — submatrix
+</code></pre>
+<hr>
+<h2>3. Stack — LIFO (Last In, First Out)</h2>
+<p>A <strong>stack</strong> is a linear data structure where elements are added and removed from the <strong>top only</strong>.</p>
+<p><strong>Operations:</strong>
+- <code>push(item)</code> — Add element to top — O(1)
+- <code>pop()</code> — Remove element from top — O(1)
+- <code>peek()</code> / <code>top()</code> — View top element — O(1)
+- <code>is_empty()</code> — Check if empty — O(1)
+- <code>size()</code> — Get number of elements — O(1)</p>
+<h3>3.1 Implementation Using List</h3>
+<pre><code class="language-python">class Stack:
+    def __init__(self):
+        self._items = []
+
+    def push(self, item):
+        &quot;&quot;&quot;Add element to top of stack.&quot;&quot;&quot;
+        self._items.append(item)
+
+    def pop(self):
+        &quot;&quot;&quot;Remove and return top element.&quot;&quot;&quot;
+        if self.is_empty():
+            raise IndexError(&quot;pop from empty stack&quot;)
+        return self._items.pop()
+
+    def peek(self):
+        &quot;&quot;&quot;Return top element without removing.&quot;&quot;&quot;
+        if self.is_empty():
+            raise IndexError(&quot;peek from empty stack&quot;)
+        return self._items[-1]
+
+    def is_empty(self):
+        &quot;&quot;&quot;Check if stack is empty.&quot;&quot;&quot;
+        return len(self._items) == 0
+
+    def size(self):
+        &quot;&quot;&quot;Return number of elements.&quot;&quot;&quot;
+        return len(self._items)
+
+    def __str__(self):
+        return f&quot;Stack({self._items})&quot;
+
+# Example
+stack = Stack()
+stack.push(10)
+stack.push(20)
+stack.push(30)
+print(stack)        # Stack([10, 20, 30])
+print(stack.pop())  # 30
+print(stack.peek()) # 20
+print(stack.size()) # 2
+</code></pre>
+<h3>3.2 Implementation Using collections.deque</h3>
+<pre><code class="language-python">from collections import deque
+
+class DequeStack:
+    def __init__(self):
+        self._deque = deque()
+
+    def push(self, item):
+        self._deque.append(item)        # O(1)
+
+    def pop(self):
+        return self._deque.pop()        # O(1)
+
+    def peek(self):
+        return self._deque[-1]          # O(1)
+
+    def is_empty(self):
+        return len(self._deque) == 0
+
+    def size(self):
+        return len(self._deque)
+
+# deque is faster than list for stack operations
+# list.append() and list.pop() are O(1), but deque is more efficient
+</code></pre>
+<h3>3.3 Stack Applications</h3>
+<p><strong>1. Function Call Management:</strong></p>
+<pre><code class="language-python">def factorial(n):
+    &quot;&quot;&quot;Recursive factorial — uses stack internally.&quot;&quot;&quot;
+    if n &lt;= 1:
+        return 1
+    return n * factorial(n - 1)
+
+# Call stack:
+# factorial(5) → 5 * factorial(4)
+# factorial(4) → 4 * factorial(3)
+# factorial(3) → 3 * factorial(2)
+# factorial(2) → 2 * factorial(1)
+# factorial(1) → returns 1
+# Unwinds: 2*1=2, 3*2=6, 4*6=24, 5*24=120
+</code></pre>
+<p><strong>2. Balanced Parentheses Checker:</strong></p>
+<pre><code class="language-python">def is_balanced(expression):
+    &quot;&quot;&quot;Check if parentheses, braces, and brackets are balanced.&quot;&quot;&quot;
+    stack = []
+    matching = {')': '(', '}': '{', ']': '['}
+
+    for char in expression:
+        if char in '({[':
+            stack.append(char)
+        elif char in ')}]':
+            if not stack or stack.pop() != matching[char]:
+                return False
+
+    return len(stack) == 0
+
+# Examples
+print(is_balanced(&quot;([{}])&quot;))    # True
+print(is_balanced(&quot;([)]&quot;))      # False
+print(is_balanced(&quot;((()))&quot;))    # True
+print(is_balanced(&quot;(()&quot;))       # False
+</code></pre>
+<p><strong>3. Reverse a String/Number:</strong></p>
+<pre><code class="language-python">def reverse_with_stack(items):
+    &quot;&quot;&quot;Reverse a string or list using a stack.&quot;&quot;&quot;
+    stack = Stack()
+    for item in items:
+        stack.push(item)
+
+    result = []
+    while not stack.is_empty():
+        result.append(stack.pop())
+
+    if isinstance(items, str):
+        return ''.join(result)
+    return result
+
+print(reverse_with_stack(&quot;hello&quot;))   # &quot;olleh&quot;
+print(reverse_with_stack([1, 2, 3])) # [3, 2, 1]
+</code></pre>
+<p><strong>4. Infix to Postfix Conversion:</strong></p>
+<pre><code class="language-python">def infix_to_postfix(expression):
+    &quot;&quot;&quot;Convert infix expression to postfix notation.&quot;&quot;&quot;
+    precedence = {'+': 1, '-': 1, '*': 2, '/': 2, '^': 3}
+    stack = []
+    output = []
+
+    for char in expression:
+        if char.isalnum():
+            output.append(char)
+        elif char == '(':
+            stack.append(char)
+        elif char == ')':
+            while stack and stack[-1] != '(':
+                output.append(stack.pop())
+            stack.pop()  # Remove '('
+        else:  # Operator
+            while (stack and stack[-1] != '(' and
+                   precedence.get(char, 0) &lt;= precedence.get(stack[-1], 0)):
+                output.append(stack.pop())
+            stack.append(char)
+
+    while stack:
+        output.append(stack.pop())
+
+    return ''.join(output)
+
+# Examples
+print(infix_to_postfix(&quot;a+b*c&quot;))   # &quot;abc*+&quot;
+print(infix_to_postfix(&quot;(a+b)*c&quot;)) # &quot;ab+c*&quot;
+print(infix_to_postfix(&quot;a+b*(c^d-e)^(f+g*h)-i&quot;))
+# &quot;abcd^ef+gh*^*+i-&quot;
+</code></pre>
+<p><strong>5. Evaluate Postfix Expression:</strong></p>
+<pre><code class="language-python">def evaluate_postfix(expression):
+    &quot;&quot;&quot;Evaluate a postfix expression.&quot;&quot;&quot;
+    stack = []
+
+    for char in expression:
+        if char.isdigit():
+            stack.append(int(char))
+        else:
+            val2 = stack.pop()
+            val1 = stack.pop()
+
+            if char == '+':
+                stack.append(val1 + val2)
+            elif char == '-':
+                stack.append(val1 - val2)
+            elif char == '*':
+                stack.append(val1 * val2)
+            elif char == '/':
+                stack.append(val1 / val2)
+
+    return stack.pop()
+
+print(evaluate_postfix(&quot;231*+9-&quot;))  # 2+3*1-9 = -4
+</code></pre>
+<p><strong>6. Next Greater Element:</strong></p>
+<pre><code class="language-python">def next_greater_element(arr):
+    &quot;&quot;&quot;Find the next greater element for each element.&quot;&quot;&quot;
+    n = len(arr)
+    result = [-1] * n
+    stack = []  # Stack stores indices
+
+    for i in range(n):
+        while stack and arr[i] &gt; arr[stack[-1]]:
+            idx = stack.pop()
+            result[idx] = arr[i]
+        stack.append(i)
+
+    return result
+
+# Example
+arr = [4, 5, 2, 10, 8]
+print(next_greater_element(arr))  # [5, 10, 10, -1, -1]
+</code></pre>
+<p><strong>7. Min Stack (O(1) minimum retrieval):</strong></p>
+<pre><code class="language-python">class MinStack:
+    &quot;&quot;&quot;Stack that supports push, pop, top, and getting minimum in O(1).&quot;&quot;&quot;
+    def __init__(self):
+        self._stack = []
+        self._min_stack = []  # Stack of minimums
+
+    def push(self, val):
+        self._stack.append(val)
+        if not self._min_stack or val &lt;= self._min_stack[-1]:
+            self._min_stack.append(val)
+
+    def pop(self):
+        if not self._stack:
+            raise IndexError(&quot;pop from empty stack&quot;)
+        val = self._stack.pop()
+        if val == self._min_stack[-1]:
+            self._min_stack.pop()
+        return val
+
+    def top(self):
+        return self._stack[-1]
+
+    def get_min(self):
+        return self._min_stack[-1]
+
+# Example
+ms = MinStack()
+ms.push(5)   # min: 5
+ms.push(3)   # min: 3
+ms.push(7)   # min: 3
+ms.push(1)   # min: 1
+print(ms.get_min())  # 1
+ms.pop()           # removes 1
+print(ms.get_min())  # 3
+</code></pre>
+<hr>
+<h2>4. Queue — FIFO (First In, First Out)</h2>
+<p>A <strong>queue</strong> is a linear data structure where elements are added at the <strong>rear</strong> and removed from the <strong>front</strong>.</p>
+<p><strong>Operations:</strong>
+- <code>enqueue(item)</code> — Add to rear — O(1)
+- <code>dequeue()</code> — Remove from front — O(1)
+- <code>front()</code> / <code>peek()</code> — View front element — O(1)
+- <code>is_empty()</code> — Check if empty — O(1)
+- <code>size()</code> — Get number of elements — O(1)</p>
+<h3>4.1 Implementation Using deque</h3>
+<pre><code class="language-python">from collections import deque
+
+class Queue:
+    def __init__(self):
+        self._deque = deque()
+
+    def enqueue(self, item):
+        &quot;&quot;&quot;Add element to rear.&quot;&quot;&quot;
+        self._deque.append(item)
+
+    def dequeue(self):
+        &quot;&quot;&quot;Remove and return front element.&quot;&quot;&quot;
+        if self.is_empty():
+            raise IndexError(&quot;dequeue from empty queue&quot;)
+        return self._deque.popleft()
+
+    def front(self):
+        &quot;&quot;&quot;Return front element.&quot;&quot;&quot;
+        if self.is_empty():
+            raise IndexError(&quot;front from empty queue&quot;)
+        return self._deque[0]
+
+    def is_empty(self):
+        return len(self._deque) == 0
+
+    def size(self):
+        return len(self._deque)
+
+    def __str__(self):
+        return f&quot;Queue({list(self._deque)})&quot;
+
+# Example
+q = Queue()
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+print(q)       # Queue([10, 20, 30])
+print(q.dequeue())  # 10 (FIFO order)
+print(q.front())    # 20
+</code></pre>
+<h3>4.2 Implementation Using List (NOT recommended)</h3>
+<pre><code class="language-python">class ListQueue:
+    &quot;&quot;&quot;Queue using list — NOT recommended for production.&quot;&quot;&quot;
+    def __init__(self):
+        self._items = []
+
+    def enqueue(self, item):
+        self._items.append(item)    # O(1)
+
+    def dequeue(self):
+        return self._items.pop(0)   # O(n) — SLOW! Shifts all elements
+
+    # Use deque instead — O(1) for both ends
+</code></pre>
+<h3>4.3 Variants of Queue</h3>
+<p><strong>1. Circular Queue:</strong></p>
+<pre><code class="language-python">class CircularQueue:
+    &quot;&quot;&quot;Queue with fixed capacity using circular array.&quot;&quot;&quot;
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.queue = [None] * capacity
+        self.head = 0
+        self.tail = 0
+        self.count = 0
+
+    def enqueue(self, item):
+        if self.count == self.capacity:
+            raise IndexError(&quot;Queue is full&quot;)
+        self.queue[self.tail] = item
+        self.tail = (self.tail + 1) % self.capacity
+        self.count += 1
+
+    def dequeue(self):
+        if self.count == 0:
+            raise IndexError(&quot;Queue is empty&quot;)
+        item = self.queue[self.head]
+        self.head = (self.head + 1) % self.capacity
+        self.count -= 1
+        return item
+
+    def is_empty(self):
+        return self.count == 0
+
+    def is_full(self):
+        return self.count == self.capacity
+
+    def size(self):
+        return self.count
+
+    def __str__(self):
+        return f&quot;CircularQueue({self.queue})&quot;
+
+# Example
+cq = CircularQueue(5)
+cq.enqueue(10)
+cq.enqueue(20)
+cq.enqueue(30)
+print(cq.dequeue())  # 10
+print(cq.dequeue())  # 20
+</code></pre>
+<p><strong>2. Deque (Double-ended Queue):</strong></p>
+<pre><code class="language-python">from collections import deque
+
+class Deque:
+    &quot;&quot;&quot;Double-ended queue — insert/delete from both ends.&quot;&quot;&quot;
+    def __init__(self):
+        self._deque = deque()
+
+    def push_front(self, item):
+        self._deque.appendleft(item)
+
+    def push_back(self, item):
+        self._deque.append(item)
+
+    def pop_front(self):
+        return self._deque.popleft()
+
+    def pop_back(self):
+        return self._deque.pop()
+
+    def front(self):
+        return self._deque[0]
+
+    def back(self):
+        return self._deque[-1]
+
+    def is_empty(self):
+        return len(self._deque) == 0
+
+    def size(self):
+        return len(self._deque)
+
+# Example
+dq = Deque()
+dq.push_back(10)     # [10]
+dq.push_back(20)     # [10, 20]
+dq.push_front(5)     # [5, 10, 20]
+dq.pop_back()        # Returns 20, deque = [5, 10]
+print(dq.pop_front())  # 5
+</code></pre>
+<p><strong>3. Priority Queue:</strong></p>
+<pre><code class="language-python">import heapq
+
+class PriorityQueue:
+    &quot;&quot;&quot;Priority queue using min-heap.&quot;&quot;&quot;
+    def __init__(self):
+        self._heap = []
+        self._counter = 0  # For tie-breaking
+
+    def push(self, item, priority):
+        &quot;&quot;&quot;Push item with given priority (lower = higher priority).&quot;&quot;&quot;
+        heapq.heappush(self._heap, (priority, self._counter, item))
+        self._counter += 1
+
+    def pop(self):
+        &quot;&quot;&quot;Pop item with highest priority (lowest value).&quot;&quot;&quot;
+        if not self._heap:
+            raise IndexError(&quot;Priority queue is empty&quot;)
+        return heapq.heappop(self._heap)[2]
+
+    def is_empty(self):
+        return len(self._heap) == 0
+
+    def __str__(self):
+        return f&quot;PriorityQueue({self._heap})&quot;
+
+# Example
+pq = PriorityQueue()
+pq.push(&quot;Task 1&quot;, 3)
+pq.push(&quot;Task 2&quot;, 1)
+pq.push(&quot;Task 3&quot;, 2)
+print(pq.pop())  # &quot;Task 2&quot; (priority 1 — highest)
+print(pq.pop())  # &quot;Task 3&quot; (priority 2)
+print(pq.pop())  # &quot;Task 1&quot; (priority 3)
+</code></pre>
+<h3>4.4 Queue Applications</h3>
+<p><strong>1. BFS (Breadth-First Search):</strong></p>
+<pre><code class="language-python">from collections import deque
+
+def bfs(graph, start):
+    &quot;&quot;&quot;Perform BFS traversal of a graph.&quot;&quot;&quot;
+    visited = set()
+    queue = deque([start])
+    visited.add(start)
+    result = []
+
+    while queue:
+        vertex = queue.popleft()
+        result.append(vertex)
+
+        for neighbor in graph[vertex]:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+    return result
+
+# Example
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+print(bfs(graph, 'A'))  # ['A', 'B', 'C', 'D', 'E', 'F']
+</code></pre>
+<p><strong>2. Round Robin Scheduling:</strong></p>
+<pre><code class="language-python">from collections import deque
+
+def round_robin(processes, time_quantum=2):
+    &quot;&quot;&quot;Simulate Round Robin CPU scheduling.&quot;&quot;&quot;
+    n = len(processes)
+    remaining_time = [p['burst'] for p in processes]
+    total_time = 0
+    queue = deque(range(n))
+    order = []
+
+    while queue:
+        current = queue.popleft()
+        # Execute process for time quantum or remaining time
+        execution = min(time_quantum, remaining_time[current])
+        remaining_time[current] -= execution
+        total_time += execution
+        order.append((processes[current]['name'], total_time))
+
+        if remaining_time[current] == 0:
+            processes[current]['completed'] = True
+        else:
+            queue.append(current)
+
+    return order
+
+# Example
+processes = [
+    {'name': 'P1', 'burst': 5},
+    {'name': 'P2', 'burst': 3},
+    {'name': 'P3', 'burst': 8},
+]
+print(round_robin(processes, time_quantum=2))
+</code></pre>
+<p><strong>3. Sliding Window Maximum:</strong></p>
+<pre><code class="language-python">from collections import deque
+
+def sliding_window_max(nums, k):
+    &quot;&quot;&quot;Find maximum in each sliding window of size k.&quot;&quot;&quot;
+    result = []
+    dq = deque()  # Stores indices
+
+    for i in range(len(nums)):
+        # Remove indices out of window
+        while dq and dq[0] &lt; i - k + 1:
+            dq.popleft()
+
+        # Remove smaller elements (they can't be maximum)
+        while dq and nums[dq[-1]] &lt;= nums[i]:
+            dq.pop()
+
+        dq.append(i)
+
+        # Add maximum to result
+        if i &gt;= k - 1:
+            result.append(nums[dq[0]])
+
+    return result
+
+# Example
+nums = [1, 3, -1, -3, 5, 3, 6, 7]
+print(sliding_window_max(nums, 3))  # [3, 3, 5, 5, 6, 7]
+</code></pre>
+<p><strong>4. First Non-Repeating Character:</strong></p>
+<pre><code class="language-python">from collections import deque, Counter
+
+def first_non_repeating(stream):
+    &quot;&quot;&quot;Find first non-repeating character in character stream.&quot;&quot;&quot;
+    freq = Counter()
+    queue = deque()
+    result = []
+
+    for char in stream:
+        freq[char] += 1
+        queue.append(char)
+
+        while queue and freq[queue[0]] &gt; 1:
+            queue.popleft()
+
+        result.append(queue[0] if queue else '#')
+
+    return ''.join(result)
+
+# Example
+print(first_non_repeating(&quot;aabccxb&quot;))  # &quot;a#b##xc&quot;
+</code></pre>
+<hr>
+<h2>5. Linked List</h2>
+<p>A <strong>linked list</strong> is a linear data structure where elements (nodes) are stored in non-contiguous memory locations, connected by pointers.</p>
+<h3>5.1 Singly Linked List</h3>
+<pre><code class="language-python">class Node:
+    &quot;&quot;&quot;Node for singly linked list.&quot;&quot;&quot;
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+    def __repr__(self):
+        return f&quot;Node({self.data})&quot;
+
+class SinglyLinkedList:
+    def __init__(self):
+        self.head = None
+        self._size = 0
+
+    def append(self, data):
+        &quot;&quot;&quot;Add node to end.&quot;&quot;&quot;
+        new_node = Node(data)
+        if not self.head:
+            self.head = new_node
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = new_node
+        self._size += 1
+
+    def prepend(self, data):
+        &quot;&quot;&quot;Add node to beginning.&quot;&quot;&quot;
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
+        self._size += 1
+
+    def insert(self, data, position):
+        &quot;&quot;&quot;Insert node at given position.&quot;&quot;&quot;
+        if position == 0:
+            self.prepend(data)
+            return
+
+        new_node = Node(data)
+        current = self.head
+        for _ in range(position - 1):
+            if current is None:
+                raise IndexError(&quot;Position out of range&quot;)
+            current = current.next
+
+        if current is None:
+            raise IndexError(&quot;Position out of range&quot;)
+
+        new_node.next = current.next
+        current.next = new_node
+        self._size += 1
+
+    def delete(self, data):
+        &quot;&quot;&quot;Delete first occurrence of data.&quot;&quot;&quot;
+        if not self.head:
+            return
+
+        if self.head.data == data:
+            self.head = self.head.next
+            self._size -= 1
+            return
+
+        current = self.head
+        while current.next:
+            if current.next.data == data:
+                current.next = current.next.next
+                self._size -= 1
+                return
+            current = current.next
+
+    def search(self, data):
+        &quot;&quot;&quot;Search for data and return index.&quot;&quot;&quot;
+        current = self.head
+        index = 0
+        while current:
+            if current.data == data:
+                return index
+            current = current.next
+            index += 1
+        return -1
+
+    def reverse(self):
+        &quot;&quot;&quot;Reverse the linked list.&quot;&quot;&quot;
+        prev = None
+        current = self.head
+        while current:
+            next_node = current.next
+            current.next = prev
+            prev = current
+            current = next_node
+        self.head = prev
+
+    def __len__(self):
+        return self._size
+
+    def __iter__(self):
+        current = self.head
+        while current:
+            yield current.data
+            current = current.next
+
+    def __str__(self):
+        return &quot; -&gt; &quot;.join(str(data) for data in self) + &quot; -&gt; None&quot;
+
+    def __repr__(self):
+        return f&quot;SinglyLinkedList({list(self)})&quot;
+
+# Example
+ll = SinglyLinkedList()
+ll.append(10)
+ll.append(20)
+ll.append(30)
+ll.prepend(5)
+ll.insert(15, 2)
+print(ll)  # 5 -&gt; 10 -&gt; 15 -&gt; 20 -&gt; 30 -&gt; None
+ll.reverse()
+print(ll)  # 30 -&gt; 20 -&gt; 15 -&gt; 10 -&gt; 5 -&gt; None
+</code></pre>
+<h3>5.2 Doubly Linked List</h3>
+<pre><code class="language-python">class DoublyNode:
+    &quot;&quot;&quot;Node for doubly linked list.&quot;&quot;&quot;
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+        self.prev = None
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head = None
+        self.tail = None
+        self._size = 0
+
+    def append(self, data):
+        &quot;&quot;&quot;Add node to end.&quot;&quot;&quot;
+        new_node = DoublyNode(data)
+        if not self.head:
+            self.head = self.tail = new_node
+        else:
+            self.tail.next = new_node
+            new_node.prev = self.tail
+            self.tail = new_node
+        self._size += 1
+
+    def prepend(self, data):
+        &quot;&quot;&quot;Add node to beginning.&quot;&quot;&quot;
+        new_node = DoublyNode(data)
+        if not self.head:
+            self.head = self.tail = new_node
+        else:
+            new_node.next = self.head
+            self.head.prev = new_node
+            self.head = new_node
+        self._size += 1
+
+    def delete(self, data):
+        &quot;&quot;&quot;Delete first occurrence of data.&quot;&quot;&quot;
+        current = self.head
+        while current:
+            if current.data == data:
+                if current.prev:
+                    current.prev.next = current.next
+                else:
+                    self.head = current.next
+
+                if current.next:
+                    current.next.prev = current.prev
+                else:
+                    self.tail = current.prev
+                self._size -= 1
+                return
+            current = current.next
+
+    def __len__(self):
+        return self._size
+
+    def __iter__(self):
+        current = self.head
+        while current:
+            yield current.data
+            current = current.next
+
+    def reverse_iter(self):
+        &quot;&quot;&quot;Iterate in reverse order.&quot;&quot;&quot;
+        current = self.tail
+        while current:
+            yield current.data
+            current = current.prev
+
+    def __str__(self):
+        return &quot; &lt;-&gt; &quot;.join(str(data) for data in self) + &quot; &lt;-&gt; None&quot;
+</code></pre>
+<h3>5.3 Linked List Applications</h3>
+<p><strong>1. Detect Cycle (Floyd's Cycle Detection):</strong></p>
+<pre><code class="language-python">def detect_cycle(head):
+    &quot;&quot;&quot;Detect if linked list has a cycle using Floyd's algorithm.&quot;&quot;&quot;
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            return True  # Cycle detected
+    return False
+
+def find_start_of_cycle(head):
+    &quot;&quot;&quot;Find the starting node of a cycle.&quot;&quot;&quot;
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow == fast:
+            # Find start of cycle
+            ptr1 = head
+            ptr2 = slow
+            while ptr1 != ptr2:
+                ptr1 = ptr1.next
+                ptr2 = ptr2.next
+            return ptr1
+    return None
+</code></pre>
+<p><strong>2. Merge Two Sorted Lists:</strong></p>
+<pre><code class="language-python">def merge_sorted_lists(l1, l2):
+    &quot;&quot;&quot;Merge two sorted linked lists.&quot;&quot;&quot;
+    dummy = Node(0)
+    current = dummy
+
+    while l1 and l2:
+        if l1.data &lt;= l2.data:
+            current.next = l1
+            l1 = l1.next
+        else:
+            current.next = l2
+            l2 = l2.next
+        current = current.next
+
+    current.next = l1 or l2
+    return dummy.next
+</code></pre>
+<p><strong>3. Reverse in Groups of K:</strong></p>
+<pre><code class="language-python">def reverse_k_group(head, k):
+    &quot;&quot;&quot;Reverse nodes in groups of k.&quot;&quot;&quot;
+    dummy = Node(0)
+    dummy.next = head
+    group_prev = dummy
+
+    while True:
+        # Check if there are k nodes left
+        kth = group_prev
+        for _ in range(k):
+            kth = kth.next
+            if not kth:
+                return dummy.next
+
+        # Reverse k nodes
+        prev, current = kth.next, group_prev.next
+        while current != kth.next:
+            temp = current.next
+            current.next = prev
+            prev = current
+            current = temp
+
+        # Connect groups
+        temp = group_prev.next
+        group_prev.next = kth
+        group_prev = temp
+
+# Example usage with linked list nodes
+</code></pre>
+<hr>
+<h2>6. Time Complexity Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Data Structure</th>
+<th>Access</th>
+<th>Search</th>
+<th>Insert (begin)</th>
+<th>Insert (end)</th>
+<th>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>List (array)</strong></td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)*</td>
+<td>O(n)</td>
+</tr>
+<tr>
+<td><strong>Deque</strong></td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><strong>Singly LL</strong></td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(n)</td>
+<td>O(1)*</td>
+</tr>
+<tr>
+<td><strong>Doubly LL</strong></td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)*</td>
+</tr>
+<tr>
+<td><strong>Stack</strong></td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+<tr>
+<td><strong>Queue</strong></td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(n)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+</tr>
+</tbody>
+</table>
+<p>*— given pointer to position; *amortized</p>
+<hr>
+<h2>7. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Stack operations</strong> — Push, pop, peek with Python implementation
+2. <strong>Queue operations</strong> — Enqueue, dequeue with Python implementation
+3. <strong>Linked List</strong> — Singly and Doubly linked list operations
+4. <strong>Applications</strong> — Parentheses check, BFS, palindrome check
+5. <strong>Time complexity</strong> — Know the complexity of each operation
+6. <strong>Cycle detection</strong> — Floyd's algorithm</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define stack; Define queue; What is a node?; Define linked list
+- <strong>5 marks:</strong> Explain stack operations with program; Explain queue operations; Implement singly linked list
+- <strong>10 marks:</strong> Explain all linear data structures with applications; Implement and explain stack/queue; Implement linked list with all operations</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Using <code>list.pop(0)</code> for queue operations — O(n) instead of O(1)
+- ❌ Forgetting to handle empty stack/queue conditions
+- ❌ Not initializing <code>next</code> to <code>None</code> in linked list nodes
+- ❌ Confusing singly linked list with doubly linked list
+- ❌ Not checking for overflow (stack full) or underflow (stack empty)</p>
+<hr>
+<h2>8. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I implement a Stack class in Python?</li>
+<li>[ ] Can I implement a Queue class in Python using deque?</li>
+<li>[ ] Can I implement a Circular Queue?</li>
+<li>[ ] Can I implement a Priority Queue using heapq?</li>
+<li>[ ] Can I implement a Singly Linked List?</li>
+<li>[ ] Can I implement a Doubly Linked List?</li>
+<li>[ ] Can I reverse a linked list?</li>
+<li>[ ] Can I detect a cycle in a linked list?</li>
+<li>[ ] Can I use a stack to check balanced parentheses?</li>
+<li>[ ] Can I use a stack for infix to postfix conversion?</li>
+<li>[ ] Can I implement BFS using a queue?</li>
+<li>[ ] Can I calculate time complexity of stack/queue operations?</li>
+<li>[ ] Can I explain when to use deque vs list?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

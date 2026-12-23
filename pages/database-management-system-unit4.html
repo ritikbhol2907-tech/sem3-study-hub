@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Joining Grouping and Subqueries, Database Management Systems</title>
+<meta name="description" content="Joining Grouping and Subqueries notes for Database Management Systems">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../database-management-system.html">Back to Database Management Systems</a></p><div class="prose"><h1>Unit 4: Joining, Grouping and Subqueries</h1>
+<p><strong>Course:</strong> Database Management Systems (CTBL-PCC-302)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 09 Hours (22.5% of total)</p>
+<hr>
+<h2>1. GROUP BY Clause</h2>
+<h3>1.1 Introduction</h3>
+<p>The <strong>GROUP BY</strong> clause is used to group rows that have the same values in specified columns into summary rows. It is always used with aggregate functions (COUNT, SUM, AVG, MAX, MIN).</p>
+<h3>1.2 Syntax</h3>
+<pre><code class="language-sql">SELECT column1, aggregate_function(column2)
+FROM table_name
+GROUP BY column1;
+</code></pre>
+<h3>1.3 Examples</h3>
+<p><strong>Basic GROUP BY:</strong></p>
+<pre><code class="language-sql">-- Count students in each branch
+SELECT Branch, COUNT(*) AS Student_Count
+FROM Student
+GROUP BY Branch;
+
+-- Total salary by department
+SELECT Dept_Code, SUM(Salary) AS Total_Salary
+FROM Employee
+GROUP BY Dept_Code;
+
+-- Average age by branch
+SELECT Branch, AVG(Age) AS Average_Age
+FROM Student
+GROUP BY Branch;
+</code></pre>
+<p><strong>Result of Branch Count:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Student_Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS</td>
+<td>25</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>20</td>
+</tr>
+<tr>
+<td>EC</td>
+<td>15</td>
+</tr>
+<tr>
+<td>ME</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important Rule:</strong> Every column in the SELECT list that is NOT inside an aggregate function must appear in the GROUP BY clause.</p>
+<pre><code class="language-sql">-- ✅ Correct: Name is in GROUP BY
+SELECT Branch, Name, COUNT(*) FROM Student GROUP BY Branch, Name;
+
+-- ❌ Wrong: Name is not aggregated and not in GROUP BY
+SELECT Branch, Name, COUNT(*) FROM Student GROUP BY Branch;
+</code></pre>
+<hr>
+<h2>2. HAVING Clause</h2>
+<h3>2.1 Introduction</h3>
+<p>The <strong>HAVING</strong> clause is used to filter groups based on a condition. Unlike the WHERE clause (which filters individual rows), HAVING filters <strong>groups</strong> after aggregation.</p>
+<h3>2.2 Syntax</h3>
+<pre><code class="language-sql">SELECT column1, aggregate_function(column2)
+FROM table_name
+GROUP BY column1
+HAVING condition;
+</code></pre>
+<h3>2.3 WHERE vs HAVING</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>WHERE</th>
+<th>HAVING</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Filters</strong></td>
+<td>Individual rows</td>
+<td>Groups of rows</td>
+</tr>
+<tr>
+<td><strong>Used with</strong></td>
+<td>All queries</td>
+<td>Only with GROUP BY</td>
+</tr>
+<tr>
+<td><strong>Aggregate functions</strong></td>
+<td>Cannot use</td>
+<td>Can use</td>
+</tr>
+<tr>
+<td><strong>Execution order</strong></td>
+<td>Executed first (before grouping)</td>
+<td>Executed after GROUP BY</td>
+</tr>
+</tbody>
+</table>
+<h3>2.4 Examples</h3>
+<pre><code class="language-sql">-- Find branches with more than 15 students
+SELECT Branch, COUNT(*) AS Student_Count
+FROM Student
+GROUP BY Branch
+HAVING COUNT(*) &gt; 15;
+
+-- Find departments with average salary greater than 50000
+SELECT Dept_Code, AVG(Salary) AS Avg_Salary
+FROM Employee
+GROUP BY Dept_Code
+HAVING AVG(Salary) &gt; 50000;
+
+-- Find courses with more than 30 enrollments
+SELECT Course_Code, COUNT(*) AS Enrollment_Count
+FROM Enroll
+GROUP BY Course_Code
+HAVING COUNT(*) &gt; 30;
+
+-- Find students whose total marks exceed 400
+SELECT Student_ID, SUM(Marks) AS Total_Marks
+FROM Exam
+GROUP BY Student_ID
+HAVING SUM(Marks) &gt; 400;
+</code></pre>
+<p><strong>Result:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Student_Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS</td>
+<td>25</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. JOIN Operations</h2>
+<h3>3.1 Introduction</h3>
+<p>A <strong>JOIN</strong> combines rows from two or more tables based on a related column (usually a foreign key relationship).</p>
+<h3>3.2 Types of JOINs</h3>
+<h4>3.2.1 INNER JOIN</h4>
+<p>Returns only the rows that have matching values in <strong>both</strong> tables.</p>
+<pre><code class="language-sql">SELECT Student.Name, Enroll.Course_Code
+FROM Student
+INNER JOIN Enroll ON Student.Roll_No = Enroll.Roll_No;
+</code></pre>
+<p><strong>Visual Representation:</strong></p>
+<pre><code>Student         Enroll         Result
+┌──────┐       ┌──────┐       ┌──────┐
+│ R101 │──────▶│ R101 │──────▶│ R101 │
+│ R102 │──────▶│ R102 │──────▶│ R102 │
+│ R103 │       │      │       │      │
+└──────┘       └──────┘       └──────┘
+  Matched        Matched         Only
+                 Rows            Matched
+</code></pre>
+<h4>3.2.2 LEFT OUTER JOIN (LEFT JOIN)</h4>
+<p>Returns <strong>all rows from the left table</strong> and matching rows from the right table. If no match, NULL values are shown for right table columns.</p>
+<pre><code class="language-sql">SELECT Student.Name, Enroll.Course_Code
+FROM Student
+LEFT OUTER JOIN Enroll ON Student.Roll_No = Enroll.Roll_No;
+</code></pre>
+<p><strong>Visual Representation:</strong></p>
+<pre><code>Student         Enroll         Result
+┌──────┐       ┌──────┐       ┌──────┐
+│ R101 │──────▶│ R101 │──────▶│ R101 │
+│ R102 │──────▶│ R102 │──────▶│ R102 │
+│ R103 │       │      │       │ R103 │
+└──────┘       └──────┘       └──────┘
+  All rows     Matched         All from
+  from left    Rows            Left Table
+</code></pre>
+<h4>3.2.3 RIGHT OUTER JOIN (RIGHT JOIN)</h4>
+<p>Returns <strong>all rows from the right table</strong> and matching rows from the left table. If no match, NULL values are shown for left table columns.</p>
+<pre><code class="language-sql">SELECT Student.Name, Enroll.Course_Code
+FROM Student
+RIGHT OUTER JOIN Enroll ON Student.Roll_No = Enroll.Roll_No;
+</code></pre>
+<h4>3.2.4 FULL OUTER JOIN (FULL JOIN)</h4>
+<p>Returns <strong>all rows from both tables</strong>. Where there is no match, NULL values are shown.</p>
+<pre><code class="language-sql">SELECT Student.Name, Enroll.Course_Code
+FROM Student
+FULL OUTER JOIN Enroll ON Student.Roll_No = Enroll.Roll_No;
+</code></pre>
+<p><strong>Visual Representation:</strong></p>
+<pre><code>Student         Enroll         Result
+┌──────┐       ┌──────┐       ┌──────┐
+│ R101 │──────▶│ R101 │──────▶│ R101 │
+│ R102 │──────▶│ R102 │──────▶│ R102 │
+│ R103 │       │ R104 │──────▶│ R103 │
+└──────┘       │ R105 │──────▶│ R104 │
+               └──────┘       │ R105 │
+                               └──────┘
+  All from       All from     All rows
+  Left           Right        from Both
+</code></pre>
+<h4>3.2.5 SELF JOIN</h4>
+<p>A <strong>SELF JOIN</strong> joins a table to itself. Useful for comparing rows within the same table.</p>
+<pre><code class="language-sql">-- Find employees who earn more than their managers
+SELECT E1.Name AS Employee, E2.Name AS Manager, E1.Salary
+FROM Employee E1
+INNER JOIN Employee E2 ON E1.Manager_ID = E2.Emp_ID
+WHERE E1.Salary &gt; E2.Salary;
+</code></pre>
+<p><strong>Note:</strong> The table is given aliases (E1, E2) to distinguish the two instances.</p>
+<h4>3.2.6 CROSS JOIN (Cartesian Product)</h4>
+<p>A <strong>CROSS JOIN</strong> returns the Cartesian product of two tables — every row from the first table is combined with every row from the second table.</p>
+<pre><code class="language-sql">SELECT Student.Name, Course.Course_Name
+FROM Student
+CROSS JOIN Course;
+</code></pre>
+<p><strong>Result:</strong> If Student has 10 rows and Course has 5 rows, the result has 10 × 5 = 50 rows.</p>
+<p><strong>Visual Representation:</strong></p>
+<pre><code>Student         Course         Result
+┌──────┐       ┌──────┐       ┌──────┐
+│ S1   │       │ C1   │──────▶│ S1, C1│
+│ S2   │       │ C2   │──────▶│ S1, C2│
+└──────┘       └──────┘──────▶│ S2, C1│
+                               │ S2, C2│
+                               └──────┘
+</code></pre>
+<h3>3.3 JOIN Comparison Table</h3>
+<table>
+<thead>
+<tr>
+<th>JOIN Type</th>
+<th>Description</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>INNER JOIN</strong></td>
+<td>Matches in both tables</td>
+<td>Only matching rows</td>
+</tr>
+<tr>
+<td><strong>LEFT OUTER JOIN</strong></td>
+<td>All from left + matching from right</td>
+<td>Left table + matched right</td>
+</tr>
+<tr>
+<td><strong>RIGHT OUTER JOIN</strong></td>
+<td>All from right + matching from left</td>
+<td>Right table + matched left</td>
+</tr>
+<tr>
+<td><strong>FULL OUTER JOIN</strong></td>
+<td>All from both tables</td>
+<td>All rows from both</td>
+</tr>
+<tr>
+<td><strong>SELF JOIN</strong></td>
+<td>Table joined to itself</td>
+<td>Rows compared within same table</td>
+</tr>
+<tr>
+<td><strong>CROSS JOIN</strong></td>
+<td>Cartesian product</td>
+<td>All combinations of rows</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Multiple Table Joins</h3>
+<pre><code class="language-sql">-- Join three tables: Student, Enroll, Course
+SELECT Student.Name, Course.Course_Name, Enroll.Grade
+FROM Student
+INNER JOIN Enroll ON Student.Roll_No = Enroll.Roll_No
+INNER JOIN Course ON Enroll.Course_Code = Course.Course_Code
+ORDER BY Student.Name;
+
+-- Join four tables
+SELECT s.Name, c.Course_Name, f.Name AS Faculty, e.Grade
+FROM Student s
+INNER JOIN Enroll e ON s.Roll_No = e.Roll_No
+INNER JOIN Course c ON e.Course_Code = c.Course_Code
+INNER JOIN Faculty f ON c.Faculty_ID = f.Faculty_ID
+WHERE e.Grade = 'A';
+</code></pre>
+<hr>
+<h2>4. Subqueries</h2>
+<h3>4.1 Introduction</h3>
+<p>A <strong>subquery</strong> (nested query) is a query within another query. The outer query is called the main query, and the inner query is the subquery.</p>
+<p><strong>Key Points:</strong>
+- Subqueries are enclosed in parentheses
+- Subqueries are executed first, and their results are used by the outer query
+- A subquery can appear in WHERE, HAVING, FROM, and SELECT clauses</p>
+<h3>4.2 Types of Subqueries</h3>
+<h4>4.2.1 Single-Row Subquery</h4>
+<p>Returns <strong>exactly one row</strong> (one column, one row). Uses single-row operators (=, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;).</p>
+<pre><code class="language-sql">-- Find students whose age is greater than the average age
+SELECT Name, Age
+FROM Student
+WHERE Age &gt; (SELECT AVG(Age) FROM Student);
+
+-- Find the student with the highest salary
+SELECT Name, Salary
+FROM Employee
+WHERE Salary = (SELECT MAX(Salary) FROM Employee);
+</code></pre>
+<h4>4.2.2 Multi-Row Subquery</h4>
+<p>Returns <strong>multiple rows</strong> (one column, multiple rows). Uses multi-row operators (IN, ANY, ALL).</p>
+<pre><code class="language-sql">-- Find students in branches that have more than 15 students
+SELECT Name, Branch
+FROM Student
+WHERE Branch IN (SELECT Branch FROM Student GROUP BY Branch HAVING COUNT(*) &gt; 15);
+
+-- Find employees whose salary is greater than ANY salary in the HR department
+SELECT Name, Salary
+FROM Employee
+WHERE Salary &gt; ANY (SELECT Salary FROM Employee WHERE Dept = 'HR');
+
+-- Find employees whose salary is greater than ALL salaries in the HR department
+SELECT Name, Salary
+FROM Employee
+WHERE Salary &gt; ALL (SELECT Salary FROM Employee WHERE Dept = 'HR');
+</code></pre>
+<p><strong>ANY vs ALL:</strong>
+| Operator | Description | Example |
+|----------|-------------|---------|
+| <strong>ANY</strong> | Satisfies the condition for <strong>at least one</strong> value | <code>&gt; ANY (10, 20, 30)</code> — True if &gt; 10 |
+| <strong>ALL</strong> | Satisfies the condition for <strong>all</strong> values | <code>&gt; ALL (10, 20, 30)</code> — True if &gt; 30 |</p>
+<h4>4.2.3 Multi-Column Subquery</h4>
+<p>Returns <strong>multiple columns</strong>. Uses row constructors or multiple conditions.</p>
+<pre><code class="language-sql">-- Find employees with the same department and salary as employee 101
+SELECT Name, Dept, Salary
+FROM Employee
+WHERE (Dept, Salary) = (SELECT Dept, Salary FROM Employee WHERE Emp_ID = 101);
+
+-- Find students enrolled in the same courses as student 101
+SELECT DISTINCT Roll_No
+FROM Enroll
+WHERE Course_Code IN (SELECT Course_Code FROM Enroll WHERE Roll_No = 101)
+AND Roll_No != 101;
+</code></pre>
+<h4>4.2.4 Nested Subquery</h4>
+<p>A subquery can be nested within another subquery (multiple levels).</p>
+<pre><code class="language-sql">-- Find students who are in the top 10% by age
+SELECT Name, Age
+FROM Student
+WHERE Age &gt; (SELECT AVG(Age) FROM Student 
+             WHERE Branch = (SELECT Branch FROM Student WHERE Roll_No = 101));
+</code></pre>
+<h4>4.2.5 Correlated Subquery</h4>
+<p>A <strong>correlated subquery</strong> references a column from the outer query. It is executed once for <strong>each row</strong> of the outer query.</p>
+<pre><code class="language-sql">-- Find employees who earn more than the average salary in their department
+SELECT Name, Salary, Dept_Code
+FROM Employee E
+WHERE Salary &gt; (SELECT AVG(Salary) FROM Employee 
+                WHERE Dept_Code = E.Dept_Code);
+
+-- Find students who have enrolled in more than 3 courses
+SELECT Name
+FROM Student S
+WHERE (SELECT COUNT(*) FROM Enroll E WHERE E.Roll_No = S.Roll_No) &gt; 3;
+</code></pre>
+<p><strong>Note:</strong> Correlated subqueries can be slow for large datasets because they execute once per row.</p>
+<h3>4.3 EXISTS and NOT EXISTS</h3>
+<table>
+<thead>
+<tr>
+<th>Operator</th>
+<th>Description</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>EXISTS</strong></td>
+<td>True if the subquery returns <strong>at least one row</strong></td>
+<td>Continues with outer query</td>
+</tr>
+<tr>
+<td><strong>NOT EXISTS</strong></td>
+<td>True if the subquery returns <strong>no rows</strong></td>
+<td>Continues with outer query</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">-- Find students who have enrolled in at least one course
+SELECT Name
+FROM Student S
+WHERE EXISTS (SELECT * FROM Enroll E WHERE E.Roll_No = S.Roll_No);
+
+-- Find students who have not enrolled in any course
+SELECT Name
+FROM Student S
+WHERE NOT EXISTS (SELECT * FROM Enroll E WHERE E.Roll_No = S.Roll_No);
+
+-- Find departments that have at least one employee
+SELECT Dept_Name
+FROM Department D
+WHERE EXISTS (SELECT * FROM Employee E WHERE E.Dept_Code = D.Dept_Code);
+</code></pre>
+<h3>4.4 WITH Clause (Common Table Expressions — CTEs)</h3>
+<p>The <strong>WITH clause</strong> (also called Common Table Expression or CTE) allows you to define a temporary result set that can be referenced in the main query. It improves readability for complex queries.</p>
+<pre><code class="language-sql">-- Using CTE to find departments with above-average salary
+WITH Dept_Avg_Salary AS (
+    SELECT Dept_Code, AVG(Salary) AS Avg_Sal
+    FROM Employee
+    GROUP BY Dept_Code
+)
+SELECT D.Dept_Name, DAS.Avg_Sal
+FROM Department D
+INNER JOIN Dept_Avg_Salary DAS ON D.Dept_Code = DAS.Dept_Code
+WHERE DAS.Avg_Sal &gt; (SELECT AVG(Avg_Sal) FROM Dept_Avg_Salary);
+</code></pre>
+<p><strong>Advantages of WITH Clause:</strong>
+- Improves readability of complex queries
+- Can be referenced multiple times
+- Can be recursive (recursive CTEs)</p>
+<h3>4.5 UPDATE and DELETE Using Subqueries</h3>
+<pre><code class="language-sql">-- Update salary using subquery
+UPDATE Employee
+SET Salary = (SELECT MAX(Salary) FROM Employee WHERE Dept = 'IT') + 5000
+WHERE Dept = 'CS';
+
+-- Delete using subquery
+DELETE FROM Student
+WHERE Roll_No IN (SELECT Roll_No FROM Enroll WHERE Grade = 'F');
+
+-- Delete using correlated subquery
+DELETE FROM Enroll E
+WHERE NOT EXISTS (SELECT * FROM Student S WHERE S.Roll_No = E.Roll_No);
+</code></pre>
+<hr>
+<h2>5. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write queries using GROUP BY and HAVING.</p>
+<pre><code class="language-sql">-- a) Find the average age of students in each branch
+SELECT Branch, AVG(Age) AS Average_Age
+FROM Student
+GROUP BY Branch;
+
+-- b) Find branches with more than 20 students
+SELECT Branch, COUNT(*) AS Student_Count
+FROM Student
+GROUP BY Branch
+HAVING COUNT(*) &gt; 20;
+
+-- c) Find the total marks obtained by each student
+SELECT Roll_No, SUM(Marks) AS Total_Marks
+FROM Exam
+GROUP BY Roll_No;
+</code></pre>
+<p><strong>Example 2:</strong> Write queries using different types of JOINs.</p>
+<pre><code class="language-sql">-- a) INNER JOIN: Get student name and their enrolled course names
+SELECT S.Name, C.Course_Name
+FROM Student S
+INNER JOIN Enroll E ON S.Roll_No = E.Roll_No
+INNER JOIN Course C ON E.Course_Code = C.Course_Code;
+
+-- b) LEFT JOIN: Get all students, showing courses only if enrolled
+SELECT S.Name, C.Course_Name
+FROM Student S
+LEFT JOIN Enroll E ON S.Roll_No = E.Roll_No
+LEFT JOIN Course C ON E.Course_Code = C.Course_Code;
+
+-- c) SELF JOIN: Find employees earning more than their manager
+SELECT E1.Name AS Employee, E2.Name AS Manager, E1.Salary
+FROM Employee E1
+INNER JOIN Employee E2 ON E1.Manager_ID = E2.Emp_ID
+WHERE E1.Salary &gt; E2.Salary;
+
+-- d) CROSS JOIN: Get all possible student-course combinations
+SELECT S.Name, C.Course_Name
+FROM Student S
+CROSS JOIN Course C;
+</code></pre>
+<p><strong>Example 3:</strong> Write queries using subqueries.</p>
+<pre><code class="language-sql">-- a) Find students whose age is above the overall average
+SELECT Name, Age
+FROM Student
+WHERE Age &gt; (SELECT AVG(Age) FROM Student);
+
+-- b) Find courses that have more than 50 students enrolled
+SELECT Course_Name
+FROM Course
+WHERE Course_Code IN (
+    SELECT Course_Code
+    FROM Enroll
+    GROUP BY Course_Code
+    HAVING COUNT(*) &gt; 50
+);
+
+-- c) Find students using correlated subquery who have all A grades
+SELECT Name
+FROM Student S
+WHERE NOT EXISTS (
+    SELECT * FROM Enroll E
+    WHERE E.Roll_No = S.Roll_No AND E.Grade != 'A'
+);
+
+-- d) Find employees using EXISTS who work in a department that has a project
+SELECT Name
+FROM Employee E
+WHERE EXISTS (
+    SELECT * FROM Department D
+    INNER JOIN Project P ON D.Dept_Code = P.Dept_Code
+    WHERE D.Dept_Code = E.Dept_Code
+);
+</code></pre>
+<hr>
+<h2>6. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>GROUP BY with HAVING</strong> — Practice grouping with aggregate functions
+2. <strong>All 6 types of JOINs</strong> — INNER, LEFT, RIGHT, FULL, SELF, CROSS
+3. <strong>Single-row subqueries</strong> — With =, &gt;, &lt;, &gt;=, &lt;=, &lt;&gt;
+4. <strong>Multi-row subqueries</strong> — With IN, ANY, ALL
+5. <strong>Correlated subqueries</strong> — Referencing outer query columns
+6. <strong>EXISTS and NOT EXISTS</strong> — Conditional existence checks
+7. <strong>WITH clause (CTEs)</strong> — Named temporary result sets</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> What is a JOIN?; Define GROUP BY; What is a subquery?
+- <strong>5 marks:</strong> Explain GROUP BY and HAVING with example; Differentiate between INNER JOIN and LEFT JOIN; Write a correlated subquery with explanation
+- <strong>10 marks:</strong> Explain all types of JOINs with diagrams; Write queries using single-row, multi-row, and correlated subqueries; Explain the WITH clause with an example</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting to include non-aggregated columns in GROUP BY
+- ❌ Using WHERE instead of HAVING for aggregate conditions
+- ❌ Confusing INNER JOIN (only matching) with LEFT JOIN (all from left)
+- ❌ Forgetting that CROSS JOIN produces Cartesian product
+- ❌ Writing correlated subqueries that reference the wrong table alias
+- ❌ Forgetting to use EXISTS for existence checks (don't use COUNT for this!)</p>
+<hr>
+<h2>7. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I use GROUP BY with aggregate functions?</li>
+<li>[ ] Can I use HAVING to filter groups?</li>
+<li>[ ] Can I differentiate between WHERE and HAVING?</li>
+<li>[ ] Can I write queries using INNER JOIN?</li>
+<li>[ ] Can I write queries using LEFT OUTER JOIN?</li>
+<li>[ ] Can I write queries using RIGHT OUTER JOIN?</li>
+<li>[ ] Can I write queries using FULL OUTER JOIN?</li>
+<li>[ ] Can I write queries using SELF JOIN?</li>
+<li>[ ] Can I write queries using CROSS JOIN?</li>
+<li>[ ] Can I join multiple tables (3+)?</li>
+<li>[ ] Can I write single-row subqueries?</li>
+<li>[ ] Can I write multi-row subqueries using IN, ANY, ALL?</li>
+<li>[ ] Can I write multi-column subqueries?</li>
+<li>[ ] Can I write correlated subqueries?</li>
+<li>[ ] Can I use EXISTS and NOT EXISTS?</li>
+<li>[ ] Can I use the WITH clause (CTEs)?</li>
+<li>[ ] Can I use subqueries in UPDATE and DELETE?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

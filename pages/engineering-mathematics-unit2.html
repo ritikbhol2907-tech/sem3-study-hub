@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: Higher Order Linear ODEs, Engineering Mathematics</title>
+<meta name="description" content="Higher Order Linear ODEs notes for Engineering Mathematics">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../engineering-mathematics.html">Back to Engineering Mathematics</a></p><div class="prose"><h1>Unit 2 — Higher Order Linear Differential Equations &amp; Applications</h1>
+<p><strong>Course:</strong> Engineering Mathematics (BSC-301)<br>
+<strong>Unit:</strong> II — Higher Order Linear ODEs and Their Applications<br>
+<strong>Contact Hours:</strong> 10 Hours</p>
+<hr>
+<h2>2.1 Introduction to Higher Order Linear Differential Equations</h2>
+<h3>2.1.1 Definition and Standard Form</h3>
+<p><strong>Definition 2.1 (Linear Differential Equation of Order n)</strong><br>
+A differential equation of the form:
+<span class="math-block" data-math="a_0(x)\frac{d^ny}{dx^n} + a_1(x)\frac{d^{n-1}y}{dx^{n-1}} + a_2(x)\frac{d^{n-2}y}{dx^{n-2}} + \cdots + a_{n-1}(x)\frac{dy}{dx} + a_n(x)y = X(x)"></span>
+where <span class="math-inline" data-math="a_0(x), a_1(x), \ldots, a_n(x)"></span> and <span class="math-inline" data-math="X(x)"></span> are functions of <span class="math-inline" data-math="x"></span> only (or constants), is called a <strong>linear differential equation of order <span class="math-inline" data-math="n"></span></strong>.</p>
+<p>If <span class="math-inline" data-math="X(x) = 0"></span>, the equation is called a <strong>homogeneous</strong> linear differential equation.<br>
+If <span class="math-inline" data-math="X(x) \neq 0"></span>, the equation is called a <strong>non-homogeneous</strong> linear differential equation.</p>
+<hr>
+<p><strong>Definition 2.2 (Linear ODE with Constant Coefficients)</strong><br>
+When <span class="math-inline" data-math="a_0, a_1, \ldots, a_n"></span> are constants, the equation:
+<span class="math-block" data-math="\boxed{a_0\frac{d^ny}{dx^n} + a_1\frac{d^{n-1}y}{dx^{n-1}} + \cdots + a_{n-1}\frac{dy}{dx} + a_ny = X(x)}"></span>
+is called a <strong>linear differential equation with constant coefficients</strong>.</p>
+<p><strong>Operator Notation:</strong><br>
+Let <span class="math-inline" data-math="D \equiv \dfrac{d}{dx}"></span>, <span class="math-inline" data-math="D^2 \equiv \dfrac{d^2}{dx^2}"></span>, <span class="math-inline" data-math="\ldots"></span>, <span class="math-inline" data-math="D^n \equiv \dfrac{d^n}{dx^n}"></span>.</p>
+<p>Then the equation can be written as:
+<span class="math-block" data-math="F(D)y = X(x)"></span>
+where <span class="math-inline" data-math="F(D) = a_0D^n + a_1D^{n-1} + \cdots + a_{n-1}D + a_n"></span>.</p>
+<hr>
+<h3>2.1.2 General Solution Structure</h3>
+<p><strong>Theorem 2.1 (Structure of General Solution)</strong><br>
+The general solution of a linear differential equation <span class="math-inline" data-math="F(D)y = X(x)"></span> is given by:
+<span class="math-block" data-math="\boxed{y = y_c + y_p}"></span>
+where:
+- <strong><span class="math-inline" data-math="y_c"></span></strong> = Complementary Function (C.F.) — the general solution of the homogeneous equation <span class="math-inline" data-math="F(D)y = 0"></span>
+- <strong><span class="math-inline" data-math="y_p"></span></strong> = Particular Integral (P.I.) — any particular solution of the non-homogeneous equation <span class="math-inline" data-math="F(D)y = X(x)"></span></p>
+<hr>
+<h2>2.2 Complementary Function (C.F.)</h2>
+<h3>2.2.1 Auxiliary Equation</h3>
+<p><strong>Definition 2.3 (Auxiliary Equation)</strong><br>
+For the homogeneous equation:
+<span class="math-block" data-math="a_0\frac{d^ny}{dx^n} + a_1\frac{d^{n-1}y}{dx^{n-1}} + \cdots + a_{n-1}\frac{dy}{dx} + a_ny = 0"></span></p>
+<p>We form the <strong>auxiliary (or characteristic) equation</strong> by replacing <span class="math-inline" data-math="D"></span> with <span class="math-inline" data-math="m"></span>:
+<span class="math-block" data-math="\boxed{a_0m^n + a_1m^{n-1} + \cdots + a_{n-1}m + a_n = 0}"></span></p>
+<p>The roots of this algebraic equation determine the form of the complementary function.</p>
+<hr>
+<h3>2.2.2 Cases for Roots of Auxiliary Equation</h3>
+<p>Let the auxiliary equation be <span class="math-inline" data-math="F(m) = 0"></span> of degree <span class="math-inline" data-math="n"></span>.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Nature of Roots</th>
+<th>Complementary Function (<span class="math-inline" data-math="y_c"></span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1</strong></td>
+<td>Distinct real roots <span class="math-inline" data-math="m_1, m_2, m_3, \ldots, m_n"></span></td>
+<td><span class="math-inline" data-math="y_c = C_1e^{m_1x} + C_2e^{m_2x} + \cdots + C_ne^{m_nx}"></span></td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Repeated real root <span class="math-inline" data-math="m"></span> occurring <span class="math-inline" data-math="k"></span> times</td>
+<td><span class="math-inline" data-math="y_c = (C_1 + C_2x + C_3x^2 + \cdots + C_kx^{k-1})e^{mx}"></span></td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Complex conjugate roots <span class="math-inline" data-math="\alpha \pm i\beta"></span> (occurring once)</td>
+<td><span class="math-inline" data-math="y_c = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)"></span></td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Complex conjugate roots <span class="math-inline" data-math="\alpha \pm i\beta"></span> repeated <span class="math-inline" data-math="k"></span> times</td>
+<td><span class="math-inline" data-math="y_c = e^{\alpha x}[(C_1 + C_2x + \cdots + C_kx^{k-1})\cos\beta x + (C_{k+1} + C_{k+2}x + \cdots + C_{2k}x^{k-1})\sin\beta x]"></span></td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>One root is zero, rest distinct real</td>
+<td><span class="math-inline" data-math="y_c = C_1 + C_2e^{m_2x} + \cdots + C_ne^{m_nx}"></span></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> <span class="math-inline" data-math="C_1, C_2, \ldots"></span> are arbitrary constants. The number of arbitrary constants equals the order of the differential equation.</p>
+<hr>
+<h4><strong>Example 2.1:</strong> Find the C.F. of <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} - 5\dfrac{dy}{dx} + 6y = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>The auxiliary equation is:
+<span class="math-block" data-math="m^2 - 5m + 6 = 0"></span>
+<span class="math-block" data-math="(m - 2)(m - 3) = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 2, 3"></span> (distinct real roots)</p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{y_c = C_1e^{2x} + C_2e^{3x}}"></span></p>
+<hr>
+<h4><strong>Example 2.2:</strong> Find the C.F. of <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + 4y = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>The auxiliary equation is:
+<span class="math-block" data-math="m^2 + 4 = 0"></span>
+<span class="math-block" data-math="m^2 = -4"></span>
+<span class="math-block" data-math="m = \pm 2i"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 0 \pm 2i"></span> (purely imaginary, <span class="math-inline" data-math="\alpha = 0, \beta = 2"></span>)</p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{y_c = C_1\cos 2x + C_2\sin 2x}"></span></p>
+<hr>
+<h4><strong>Example 2.3:</strong> Find the C.F. of <span class="math-inline" data-math="\dfrac{d^3y}{dx^3} - 6\dfrac{d^2y}{dx^2} + 11\dfrac{dy}{dx} - 6y = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>The auxiliary equation is:
+<span class="math-block" data-math="m^3 - 6m^2 + 11m - 6 = 0"></span></p>
+<p>By trial, <span class="math-inline" data-math="m = 1"></span> is a root:
+<span class="math-block" data-math="(1)^3 - 6(1)^2 + 11(1) - 6 = 1 - 6 + 11 - 6 = 0 \quad \checkmark"></span></p>
+<p>Dividing by <span class="math-inline" data-math="(m - 1)"></span>:
+<span class="math-block" data-math="(m - 1)(m^2 - 5m + 6) = 0"></span>
+<span class="math-block" data-math="(m - 1)(m - 2)(m - 3) = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 1, 2, 3"></span> (distinct real roots)</p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{y_c = C_1e^x + C_2e^{2x} + C_3e^{3x}}"></span></p>
+<hr>
+<h4><strong>Example 2.4:</strong> Find the C.F. of <span class="math-inline" data-math="(D^3 - 4D^2 - 3D + 18)y = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>The auxiliary equation is:
+<span class="math-block" data-math="m^3 - 4m^2 - 3m + 18 = 0"></span></p>
+<p>By trial, <span class="math-inline" data-math="m = -2"></span>:
+<span class="math-block" data-math="(-2)^3 - 4(-2)^2 - 3(-2) + 18 = -8 - 16 + 6 + 18 = 0 \quad \checkmark"></span></p>
+<p>Dividing by <span class="math-inline" data-math="(m + 2)"></span>:
+<span class="math-block" data-math="(m + 2)(m^2 - 6m + 9) = 0"></span>
+<span class="math-block" data-math="(m + 2)(m - 3)^2 = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = -2, 3, 3"></span> (one simple root, one repeated root)</p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{y_c = C_1e^{-2x} + (C_2 + C_3x)e^{3x}}"></span></p>
+<hr>
+<h4><strong>Example 2.5:</strong> Find the C.F. of <span class="math-inline" data-math="\dfrac{d^4y}{dx^4} + 2\dfrac{d^2y}{dx^2} + y = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>The auxiliary equation is:
+<span class="math-block" data-math="m^4 + 2m^2 + 1 = 0"></span>
+<span class="math-block" data-math="(m^2 + 1)^2 = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m^2 = -1"></span>, so <span class="math-inline" data-math="m = \pm i"></span> (each repeated twice)</p>
+<p>Roots: <span class="math-inline" data-math="m = i, i, -i, -i"></span> or <span class="math-inline" data-math="\alpha \pm i\beta"></span> repeated twice, where <span class="math-inline" data-math="\alpha = 0, \beta = 1"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{y_c = (C_1 + C_2x)\cos x + (C_3 + C_4x)\sin x}"></span></p>
+<hr>
+<h4><strong>Example 2.6:</strong> Find the C.F. of <span class="math-inline" data-math="(D^2 - 4D + 13)^2y = 0"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>The auxiliary equation is:
+<span class="math-block" data-math="(m^2 - 4m + 13)^2 = 0"></span></p>
+<p>Solving <span class="math-inline" data-math="m^2 - 4m + 13 = 0"></span>:
+<span class="math-block" data-math="m = \frac{4 \pm \sqrt{16 - 52}}{2} = \frac{4 \pm \sqrt{-36}}{2} = \frac{4 \pm 6i}{2} = 2 \pm 3i"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 2 \pm 3i"></span> (each repeated twice), where <span class="math-inline" data-math="\alpha = 2, \beta = 3"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="\boxed{y_c = e^{2x}[(C_1 + C_2x)\cos 3x + (C_3 + C_4x)\sin 3x]}"></span></p>
+<hr>
+<h3><strong>Key Formula Box — Complementary Function</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Auxiliary Equation</th>
+<th>Roots</th>
+<th>Complementary Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="m^2 + a^2 = 0"></span></td>
+<td><span class="math-inline" data-math="\pm ai"></span></td>
+<td><span class="math-inline" data-math="C_1\cos ax + C_2\sin ax"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="m^2 - a^2 = 0"></span></td>
+<td><span class="math-inline" data-math="\pm a"></span></td>
+<td><span class="math-inline" data-math="C_1e^{ax} + C_2e^{-ax}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="m^2 + 2am + a^2 = 0"></span></td>
+<td><span class="math-inline" data-math="a, a"></span></td>
+<td><span class="math-inline" data-math="(C_1 + C_2x)e^{ax}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="m^2 + 2am + b^2 = 0"></span> (<span class="math-inline" data-math="b^2 &gt; a^2"></span>)</td>
+<td><span class="math-inline" data-math="-a \pm ib"></span></td>
+<td><span class="math-inline" data-math="e^{-ax}(C_1\cos bx + C_2\sin bx)"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="m(m^2 + a^2) = 0"></span></td>
+<td><span class="math-inline" data-math="0, \pm ai"></span></td>
+<td><span class="math-inline" data-math="C_1 + C_2\cos ax + C_3\sin ax"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2.3 Particular Integral (P.I.)</h2>
+<h3>2.3.1 General Formula</h3>
+<p><strong>Definition 2.4 (Particular Integral)</strong><br>
+The particular integral <span class="math-inline" data-math="y_p"></span> is a particular solution of the equation <span class="math-inline" data-math="F(D)y = X(x)"></span> given by:
+<span class="math-block" data-math="\boxed{y_p = \frac{1}{F(D)}X(x) = \frac{1}{f(D)}X(x)}"></span></p>
+<p>where <span class="math-inline" data-math="f(D)"></span> is the differential operator.</p>
+<hr>
+<h3>2.3.2 Case 1: <span class="math-inline" data-math="X(x) = e^{ax}"></span></h3>
+<p><strong>Rule 1:</strong> If <span class="math-inline" data-math="f(D) = a_0D^n + a_1D^{n-1} + \cdots + a_n"></span>, then:
+<span class="math-block" data-math="\frac{1}{f(D)}e^{ax} = \frac{1}{f(a)}e^{ax} \quad \text{provided } f(a) \neq 0"></span></p>
+<p><strong>Rule 2 (Failure Case):</strong> If <span class="math-inline" data-math="f(a) = 0"></span>, i.e., <span class="math-inline" data-math="a"></span> is a root of the auxiliary equation, then:
+<span class="math-block" data-math="\frac{1}{f(D)}e^{ax} = x \cdot \frac{1}{f&#x27;(a)}e^{ax} \quad \text{provided } f&#x27;(a) \neq 0"></span></p>
+<p><strong>Rule 3 (Repeated Failure):</strong> If <span class="math-inline" data-math="f(a) = 0"></span> and <span class="math-inline" data-math="f&#x27;(a) = 0"></span>, then:
+<span class="math-block" data-math="\frac{1}{f(D)}e^{ax} = x^2 \cdot \frac{1}{f&#x27;&#x27;(a)}e^{ax} \quad \text{provided } f&#x27;&#x27;(a) \neq 0"></span></p>
+<p><strong>General Rule:</strong> If <span class="math-inline" data-math="a"></span> is a root of multiplicity <span class="math-inline" data-math="k"></span>, then:
+<span class="math-block" data-math="\frac{1}{f(D)}e^{ax} = \frac{x^k}{f^{(k)}(a)}e^{ax}"></span></p>
+<hr>
+<h4><strong>Example 2.7:</strong> Find the P.I. of <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} - 3\dfrac{dy}{dx} + 2y = e^{3x}"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 - 3D + 2}e^{3x}"></span></p>
+<p>Here <span class="math-inline" data-math="a = 3"></span>. Substituting <span class="math-inline" data-math="D = 3"></span>:
+<span class="math-block" data-math="f(3) = 3^2 - 3(3) + 2 = 9 - 9 + 2 = 2 \neq 0"></span></p>
+<p>Therefore:
+<span class="math-block" data-math="y_p = \frac{1}{2}e^{3x}"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{1}{2}e^{3x}}"></span></p>
+<hr>
+<h4><strong>Example 2.8:</strong> Find the P.I. of <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} - 4\dfrac{dy}{dx} + 4y = e^{2x}"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 - 4D + 4}e^{2x} = \frac{1}{(D-2)^2}e^{2x}"></span></p>
+<p>Here <span class="math-inline" data-math="a = 2"></span>. Substituting <span class="math-inline" data-math="D = 2"></span>:
+<span class="math-block" data-math="f(2) = (2 - 2)^2 = 0 \quad \text{(Failure case)}"></span></p>
+<p>Using Rule 2:
+<span class="math-block" data-math="y_p = x \cdot \frac{1}{2(D - 2)}e^{2x}"></span></p>
+<p>Substituting <span class="math-inline" data-math="D = 2"></span> again:
+<span class="math-block" data-math="f&#x27;(D) = 2(D - 2) \quad \text{and} \quad f&#x27;(2) = 0"></span></p>
+<p>Since <span class="math-inline" data-math="f&#x27;(2) = 0"></span> (double failure), we use Rule 3:
+<span class="math-block" data-math="y_p = x^2 \cdot \frac{1}{f&#x27;&#x27;(2)}e^{2x}"></span></p>
+<p><span class="math-block" data-math="f&#x27;&#x27;(D) = 2"></span>
+<span class="math-block" data-math="y_p = x^2 \cdot \frac{1}{2}e^{2x}"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{x^2}{2}e^{2x}}"></span></p>
+<hr>
+<h3>2.3.3 Case 2: <span class="math-inline" data-math="X(x) = \sin(ax)"></span> or <span class="math-inline" data-math="\cos(ax)"></span></h3>
+<p><strong>Rule 4:</strong> For <span class="math-inline" data-math="y_p = \dfrac{1}{f(D)}\sin(ax)"></span> or <span class="math-inline" data-math="\dfrac{1}{f(D)}\cos(ax)"></span>:</p>
+<p>Substitute <span class="math-inline" data-math="D^2 = -a^2"></span> (i.e., <span class="math-inline" data-math="D^2 \to -a^2"></span>) in <span class="math-inline" data-math="f(D)"></span> after making <span class="math-inline" data-math="f(D)"></span> a function of <span class="math-inline" data-math="D^2"></span> only.</p>
+<p><strong>Step-by-step:</strong>
+1. Write <span class="math-inline" data-math="f(D)"></span> and replace <span class="math-inline" data-math="D^2"></span> by <span class="math-inline" data-math="-a^2"></span>, <span class="math-inline" data-math="D^4"></span> by <span class="math-inline" data-math="a^4"></span>, etc.
+2. If the denominator becomes zero, use the method of differentiation (multiply by <span class="math-inline" data-math="x"></span> and differentiate the denominator).
+3. If the result still has <span class="math-inline" data-math="D"></span> in the denominator, multiply numerator and denominator by the conjugate expression.</p>
+<hr>
+<h4><strong>Example 2.9:</strong> Find the P.I. of <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + 4y = \sin 2x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 + 4}\sin 2x"></span></p>
+<p>Here <span class="math-inline" data-math="a = 2"></span>. Substituting <span class="math-inline" data-math="D^2 = -4"></span>:
+<span class="math-block" data-math="f(-4) = -4 + 4 = 0 \quad \text{(Failure case)}"></span></p>
+<p>Using the failure case for sine/cosine:
+<span class="math-block" data-math="y_p = x \cdot \frac{1}{\frac{d}{dD}(D^2 + 4)}\sin 2x = x \cdot \frac{1}{2D}\sin 2x"></span></p>
+<p><span class="math-block" data-math="= \frac{x}{2} \cdot \frac{1}{D}\sin 2x = \frac{x}{2} \int \sin 2x\, dx"></span></p>
+<p><span class="math-block" data-math="= \frac{x}{2} \cdot \left(-\frac{\cos 2x}{2}\right) = -\frac{x}{4}\cos 2x"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = -\frac{x}{4}\cos 2x}"></span></p>
+<hr>
+<h4><strong>Example 2.10:</strong> Find the P.I. of <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + a^2y = \cos ax"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 + a^2}\cos ax"></span></p>
+<p>Here <span class="math-inline" data-math="a_{\text{coefficient}} = a"></span>. Substituting <span class="math-inline" data-math="D^2 = -a^2"></span>:
+<span class="math-block" data-math="f(-a^2) = -a^2 + a^2 = 0 \quad \text{(Failure case)}"></span></p>
+<p><span class="math-block" data-math="y_p = x \cdot \frac{1}{2D}\cos ax = \frac{x}{2}\int \cos ax\, dx"></span></p>
+<p><span class="math-block" data-math="= \frac{x}{2} \cdot \frac{\sin ax}{a}"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{x}{2a}\sin ax}"></span></p>
+<hr>
+<h4><strong>Example 2.11:</strong> Find the P.I. of <span class="math-inline" data-math="(D^2 - D - 6)y = e^x \cos 2x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 - D - 6}e^x \cos 2x"></span></p>
+<p>Using the exponential shift rule: <span class="math-inline" data-math="\dfrac{1}{f(D)}e^{ax}V = e^{ax}\cdot\dfrac{1}{f(D+a)}V"></span></p>
+<p>Here <span class="math-inline" data-math="a = 1"></span> and <span class="math-inline" data-math="V = \cos 2x"></span>:
+<span class="math-block" data-math="y_p = e^x \cdot \frac{1}{(D+1)^2 - (D+1) - 6}\cos 2x"></span>
+<span class="math-block" data-math="y_p = e^x \cdot \frac{1}{D^2 + 2D + 1 - D - 1 - 6}\cos 2x"></span>
+<span class="math-block" data-math="y_p = e^x \cdot \frac{1}{D^2 + D - 6}\cos 2x"></span></p>
+<p>Substituting <span class="math-inline" data-math="D^2 = -4"></span>:
+<span class="math-block" data-math="y_p = e^x \cdot \frac{1}{-4 + D - 6}\cos 2x = e^x \cdot \frac{1}{D - 10}\cos 2x"></span></p>
+<p>Multiplying numerator and denominator by <span class="math-inline" data-math="(D + 10)"></span>:
+<span class="math-block" data-math="y_p = e^x \cdot \frac{D + 10}{(D - 10)(D + 10)}\cos 2x = e^x \cdot \frac{D + 10}{D^2 - 100}\cos 2x"></span></p>
+<p>Substituting <span class="math-inline" data-math="D^2 = -4"></span>:
+<span class="math-block" data-math="y_p = e^x \cdot \frac{D + 10}{-4 - 100}\cos 2x = e^x \cdot \frac{D + 10}{-104}\cos 2x"></span>
+<span class="math-block" data-math="y_p = -\frac{e^x}{104}(D\cos 2x + 10\cos 2x)"></span>
+<span class="math-block" data-math="y_p = -\frac{e^x}{104}(-2\sin 2x + 10\cos 2x)"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{e^x}{52}(\sin 2x - 5\cos 2x)}"></span></p>
+<hr>
+<h3>2.3.4 Case 3: <span class="math-inline" data-math="X(x) = x^m"></span> or <span class="math-inline" data-math="x^m \sin(ax)"></span> or <span class="math-inline" data-math="x^m \cos(ax)"></span></h3>
+<p><strong>Rule 5:</strong> For <span class="math-inline" data-math="y_p = \dfrac{1}{f(D)}x^m"></span>, expand <span class="math-inline" data-math="\dfrac{1}{f(D)}"></span> in ascending powers of <span class="math-inline" data-math="D"></span> and operate term by term.</p>
+<p><strong>Rule 6:</strong> For <span class="math-inline" data-math="y_p = \dfrac{1}{f(D)}x^m\sin(ax)"></span> or <span class="math-inline" data-math="x^m\cos(ax)"></span>:
+- First find the P.I. for <span class="math-inline" data-math="\sin(ax)"></span> or <span class="math-inline" data-math="\cos(ax)"></span> as in Rule 4.
+- Then replace <span class="math-inline" data-math="a"></span> by <span class="math-inline" data-math="a"></span> and multiply by <span class="math-inline" data-math="x^m"></span>, or expand and operate.</p>
+<hr>
+<h4><strong>Example 2.12:</strong> Find the P.I. of <span class="math-inline" data-math="(D^2 + 2D + 3)y = x^2"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 + 2D + 3}x^2"></span></p>
+<p>Expand in ascending powers of <span class="math-inline" data-math="D"></span>:
+<span class="math-block" data-math="y_p = \frac{1}{3}\cdot\frac{1}{1 + \frac{2D + D^2}{3}}x^2 = \frac{1}{3}\left[1 - \frac{2D + D^2}{3} + \left(\frac{2D + D^2}{3}\right)^2 - \cdots\right]x^2"></span></p>
+<p><span class="math-block" data-math="= \frac{1}{3}\left[x^2 - \frac{1}{3}(2D + D^2)x^2 + \frac{1}{9}(4D^2 + 4D^3 + D^4)x^2 - \cdots\right]"></span></p>
+<p>Now:
+- <span class="math-inline" data-math="D(x^2) = 2x"></span>
+- <span class="math-inline" data-math="D^2(x^2) = 2"></span>
+- <span class="math-inline" data-math="D^3(x^2) = 0"></span>, and higher derivatives are 0</p>
+<p><span class="math-block" data-math="y_p = \frac{1}{3}\left[x^2 - \frac{1}{3}(4x + 2) + \frac{4}{9}(2)\right]"></span>
+<span class="math-block" data-math="= \frac{1}{3}\left[x^2 - \frac{4x}{3} - \frac{2}{3} + \frac{8}{9}\right]"></span>
+<span class="math-block" data-math="= \frac{1}{3}\left[x^2 - \frac{4x}{3} + \frac{2}{9}\right]"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{x^2}{3} - \frac{4x}{9} + \frac{2}{27}}"></span></p>
+<hr>
+<h3>2.3.5 Case 4: <span class="math-inline" data-math="X(x) = e^{ax}V(x)"></span> — Exponential Shift</h3>
+<p><strong>Rule 7 (Exponential Shift Theorem):</strong>
+<span class="math-block" data-math="\boxed{\frac{1}{f(D)}\left(e^{ax} \cdot V(x)\right) = e^{ax} \cdot \frac{1}{f(D + a)}V(x)}"></span></p>
+<p>This is the most versatile rule for finding particular integrals.</p>
+<hr>
+<h4><strong>Example 2.13:</strong> Find the P.I. of <span class="math-inline" data-math="(D^2 - 5D + 6)y = e^{2x} \cdot x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 - 5D + 6}e^{2x} \cdot x"></span></p>
+<p>Using the exponential shift (<span class="math-inline" data-math="a = 2"></span>):
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{(D+2)^2 - 5(D+2) + 6}x"></span>
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{D^2 + 4D + 4 - 5D - 10 + 6}x"></span>
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{D^2 - D}x = e^{2x} \cdot \frac{1}{D(D - 1)}x"></span>
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{D(-1 + D)}x = -e^{2x} \cdot \frac{1}{D(1 - D)}x"></span>
+<span class="math-block" data-math="y_p = -e^{2x} \cdot \frac{1}{D}(1 - D)^{-1}x"></span>
+<span class="math-block" data-math="y_p = -e^{2x} \cdot \frac{1}{D}(1 + D + D^2 + \cdots)x"></span>
+<span class="math-block" data-math="y_p = -e^{2x} \cdot \frac{1}{D}(x + 1)"></span>
+<span class="math-block" data-math="y_p = -e^{2x} \cdot \frac{x^2}{2} - e^{2x} \cdot x"></span></p>
+<p>Wait, let me redo this:
+<span class="math-block" data-math="\frac{1}{D}(x + 1) = \int (x + 1)\, dx = \frac{x^2}{2} + x"></span></p>
+<p><span class="math-block" data-math="y_p = -e^{2x}\left(\frac{x^2}{2} + x\right)"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = -e^{2x}\left(\frac{x^2}{2} + x\right)}"></span></p>
+<hr>
+<h4><strong>Example 2.14:</strong> Find the P.I. of <span class="math-inline" data-math="(D^3 - 4D^2 + 4D)y = e^{2x}\sin 3x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^3 - 4D^2 + 4D}e^{2x}\sin 3x"></span></p>
+<p>Using exponential shift (<span class="math-inline" data-math="a = 2"></span>):
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{(D+2)^3 - 4(D+2)^2 + 4(D+2)}\sin 3x"></span></p>
+<p>Expanding:
+<span class="math-block" data-math="(D+2)^3 = D^3 + 6D^2 + 12D + 8"></span>
+<span class="math-block" data-math="-4(D+2)^2 = -4(D^2 + 4D + 4) = -4D^2 - 16D - 16"></span>
+<span class="math-block" data-math="4(D+2) = 4D + 8"></span></p>
+<p>Adding:
+<span class="math-block" data-math="D^3 + 6D^2 + 12D + 8 - 4D^2 - 16D - 16 + 4D + 8 = D^3 + 2D^2 - 6D + 0"></span></p>
+<p><span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{D^3 + 2D^2 - 6D}\sin 3x"></span>
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{D(D^2 + 2D - 6)}\sin 3x"></span></p>
+<p>Substituting <span class="math-inline" data-math="D^2 = -9"></span>:
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{1}{D(-9 + 2D - 6)}\sin 3x = e^{2x} \cdot \frac{1}{D(2D - 15)}\sin 3x"></span></p>
+<p>Multiplying by <span class="math-inline" data-math="(2D + 15)"></span>:
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{2D + 15}{D(4D^2 - 225)}\sin 3x = e^{2x} \cdot \frac{2D + 15}{D(-36 - 225)}\sin 3x"></span>
+<span class="math-block" data-math="y_p = e^{2x} \cdot \frac{2D + 15}{D(-261)}\sin 3x = -\frac{e^{2x}}{261} \cdot \frac{1}{D}(2D\sin 3x + 15\sin 3x)"></span>
+<span class="math-block" data-math="y_p = -\frac{e^{2x}}{261} \cdot \frac{1}{D}(2 \cdot 3\cos 3x + 15\sin 3x)"></span>
+<span class="math-block" data-math="y_p = -\frac{e^{2x}}{261} \cdot \frac{1}{D}(6\cos 3x + 15\sin 3x)"></span></p>
+<p><span class="math-block" data-math="\frac{1}{D}(6\cos 3x) = \int 6\cos 3x\, dx = 2\sin 3x"></span>
+<span class="math-block" data-math="\frac{1}{D}(15\sin 3x) = \int 15\sin 3x\, dx = -5\cos 3x"></span></p>
+<p><span class="math-block" data-math="y_p = -\frac{e^{2x}}{261}(2\sin 3x - 5\cos 3x)"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{e^{2x}}{261}(5\cos 3x - 2\sin 3x)}"></span></p>
+<hr>
+<h3>2.3.6 Case 5: <span class="math-inline" data-math="X(x) = \sin(ax)"></span> or <span class="math-inline" data-math="\cos(ax)"></span> — Conjugate Method</h3>
+<p><strong>Rule 8:</strong> For <span class="math-inline" data-math="y_p = \dfrac{1}{f(D^2)}\sin(ax)"></span> or <span class="math-inline" data-math="\cos(ax)"></span> where <span class="math-inline" data-math="f(D^2)"></span> is a function of <span class="math-inline" data-math="D^2"></span> only:</p>
+<ol>
+<li>Substitute <span class="math-inline" data-math="D^2 = -a^2"></span>.</li>
+<li>If <span class="math-inline" data-math="f(-a^2) \neq 0"></span>: <span class="math-inline" data-math="y_p = \dfrac{1}{f(-a^2)}\sin(ax)"></span> or <span class="math-inline" data-math="\dfrac{1}{f(-a^2)}\cos(ax)"></span></li>
+<li>If <span class="math-inline" data-math="f(-a^2) = 0"></span>: Multiply by <span class="math-inline" data-math="x"></span> and differentiate the denominator.</li>
+</ol>
+<hr>
+<h4><strong>Example 2.15:</strong> Find the P.I. of <span class="math-inline" data-math="(D^4 + 4)y = \cos 2x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^4 + 4}\cos 2x"></span></p>
+<p>Here <span class="math-inline" data-math="f(D^2) = (D^2)^2 + 4"></span>. Substituting <span class="math-inline" data-math="D^2 = -4"></span>:
+<span class="math-block" data-math="f(-4) = (-4)^2 + 4 = 16 + 4 = 20 \neq 0"></span></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{20}\cos 2x"></span></p>
+<p><span class="math-block" data-math="\boxed{y_p = \frac{1}{20}\cos 2x}"></span></p>
+<hr>
+<h2>2.4 Method of Variation of Parameters</h2>
+<h3>2.4.1 Definition</h3>
+<p><strong>Definition 2.5 (Method of Variation of Parameters)</strong><br>
+The method of variation of parameters is a general method to find the particular integral of a non-homogeneous linear differential equation when the C.F. is known. Unlike the operator method, this method works for <strong>any</strong> right-hand side function <span class="math-inline" data-math="X(x)"></span>, not just specific forms.</p>
+<hr>
+<h3>2.4.2 Second Order Equation</h3>
+<p>For the equation <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + P(x)\dfrac{dy}{dx} + Q(x)y = X(x)"></span>:</p>
+<p>If <span class="math-inline" data-math="y_c = u_1(x)C_1 + u_2(x)C_2"></span> is the C.F., then the P.I. is:
+<span class="math-block" data-math="y_p = v_1(x)u_1(x) + v_2(x)u_2(x)"></span></p>
+<p>where:
+<span class="math-block" data-math="v_1(x) = -\int \frac{u_2(x) \cdot X(x)}{W(u_1, u_2)}\, dx \quad \text{and} \quad v_2(x) = \int \frac{u_1(x) \cdot X(x)}{W(u_1, u_2)}\, dx"></span></p>
+<p>and <span class="math-inline" data-math="W(u_1, u_2)"></span> is the <strong>Wronskian</strong>:
+<span class="math-block" data-math="\boxed{W(u_1, u_2) = \begin{vmatrix} u_1 &amp; u_2 \\ u_1&#x27; &amp; u_2&#x27; \end{vmatrix} = u_1 u_2&#x27; - u_2 u_1&#x27;}"></span></p>
+<hr>
+<h4><strong>Example 2.16:</strong> Solve <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + y = \sec x \tan x"></span> using Variation of Parameters.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Step 1:</strong> Find the C.F.</p>
+<p>The homogeneous equation is <span class="math-inline" data-math="\dfrac{d^2y}{dx^2} + y = 0"></span>.</p>
+<p>Auxiliary equation: <span class="math-inline" data-math="m^2 + 1 = 0 \Rightarrow m = \pm i"></span></p>
+<p><span class="math-block" data-math="y_c = C_1\cos x + C_2\sin x"></span></p>
+<p>Here <span class="math-inline" data-math="u_1 = \cos x"></span> and <span class="math-inline" data-math="u_2 = \sin x"></span>.</p>
+<p><strong>Step 2:</strong> Find the Wronskian:
+<span class="math-block" data-math="W(u_1, u_2) = \begin{vmatrix} \cos x &amp; \sin x \\ -\sin x &amp; \cos x \end{vmatrix} = \cos^2 x + \sin^2 x = 1"></span></p>
+<p><strong>Step 3:</strong> Find <span class="math-inline" data-math="v_1"></span> and <span class="math-inline" data-math="v_2"></span>:</p>
+<p><span class="math-block" data-math="v_1 = -\int \frac{u_2 \cdot X}{W}\, dx = -\int \sin x \cdot \sec x \tan x\, dx = -\int \frac{\sin x}{\cos x} \cdot \tan x\, dx"></span>
+<span class="math-block" data-math="= -\int \tan^2 x\, dx = -\int (\sec^2 x - 1)\, dx = -(\tan x - x) = x - \tan x"></span></p>
+<p><span class="math-block" data-math="v_2 = \int \frac{u_1 \cdot X}{W}\, dx = \int \cos x \cdot \sec x \tan x\, dx = \int \tan x\, dx = -\ln(\cos x) = \ln(\sec x)"></span></p>
+<p><strong>Step 4:</strong> Write the P.I.:
+<span class="math-block" data-math="y_p = v_1u_1 + v_2u_2 = (x - \tan x)\cos x + \ln(\sec x)\sin x"></span>
+<span class="math-block" data-math="= x\cos x - \sin x + \sin x \cdot \ln(\sec x)"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="\boxed{y = C_1\cos x + C_2\sin x + x\cos x - \sin x + \sin x \cdot \ln(\sec x)}"></span></p>
+<hr>
+<h4><strong>Example 2.17:</strong> Solve <span class="math-inline" data-math="(D^2 + 4)y = \csc^2 x"></span> using Variation of Parameters.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Step 1:</strong> Find the C.F.</p>
+<p>Auxiliary equation: <span class="math-inline" data-math="m^2 + 4 = 0 \Rightarrow m = \pm 2i"></span></p>
+<p><span class="math-block" data-math="y_c = C_1\cos 2x + C_2\sin 2x"></span></p>
+<p>Here <span class="math-inline" data-math="u_1 = \cos 2x"></span> and <span class="math-inline" data-math="u_2 = \sin 2x"></span>.</p>
+<p><strong>Step 2:</strong> Find the Wronskian:
+<span class="math-block" data-math="W = \begin{vmatrix} \cos 2x &amp; \sin 2x \\ -2\sin 2x &amp; 2\cos 2x \end{vmatrix} = 2\cos^2 2x + 2\sin^2 2x = 2"></span></p>
+<p><strong>Step 3:</strong> Find <span class="math-inline" data-math="v_1"></span> and <span class="math-inline" data-math="v_2"></span>:</p>
+<p><span class="math-block" data-math="v_1 = -\int \frac{\sin 2x \cdot \csc^2 x}{2}\, dx = -\frac{1}{2}\int \frac{2\sin x \cos x}{\sin^2 x}\, dx = -\int \cot x\, dx = -\ln(\sin x)"></span></p>
+<p><span class="math-block" data-math="v_2 = \int \frac{\cos 2x \cdot \csc^2 x}{2}\, dx = \frac{1}{2}\int \frac{1 - 2\sin^2 x}{\sin^2 x}\, dx = \frac{1}{2}\int (\csc^2 x - 2)\, dx"></span>
+<span class="math-block" data-math="= \frac{1}{2}(-\cot x - 2x) = -\frac{1}{2}\cot x - x"></span></p>
+<p><strong>Step 4:</strong> Write the P.I.:
+<span class="math-block" data-math="y_p = -\ln(\sin x)\cos 2x + \left(-\frac{1}{2}\cot x - x\right)\sin 2x"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="\boxed{y = C_1\cos 2x + C_2\sin 2x - \ln(\sin x)\cos 2x - \left(\frac{1}{2}\cot x + x\right)\sin 2x}"></span></p>
+<hr>
+<h3>2.4.3 Wronskian and Linear Independence</h3>
+<p><strong>Definition 2.6 (Wronskian)</strong><br>
+For two functions <span class="math-inline" data-math="u_1(x)"></span> and <span class="math-inline" data-math="u_2(x)"></span>, the Wronskian is defined as:
+<span class="math-block" data-math="\boxed{W(u_1, u_2) = \begin{vmatrix} u_1 &amp; u_2 \\ u_1&#x27; &amp; u_2&#x27; \end{vmatrix} = u_1u_2&#x27; - u_2u_1&#x27;}"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> functions <span class="math-inline" data-math="u_1, u_2, \ldots, u_n"></span>:
+<span class="math-block" data-math="W(u_1, u_2, \ldots, u_n) = \begin{vmatrix} u_1 &amp; u_2 &amp; \cdots &amp; u_n \\ u_1&#x27; &amp; u_2&#x27; &amp; \cdots &amp; u_n&#x27; \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ u_1^{(n-1)} &amp; u_2^{(n-1)} &amp; \cdots &amp; u_n^{(n-1)} \end{vmatrix}"></span></p>
+<hr>
+<p><strong>Theorem 2.2 (Linear Independence)</strong><br>
+Two functions <span class="math-inline" data-math="u_1(x)"></span> and <span class="math-inline" data-math="u_2(x)"></span> are <strong>linearly independent</strong> on an interval if:
+- <span class="math-inline" data-math="W(u_1, u_2) \neq 0"></span> at some point in the interval.
+- If <span class="math-inline" data-math="W(u_1, u_2) = 0"></span> identically, the functions are linearly dependent.</p>
+<p><strong>Important:</strong> For solutions of a linear homogeneous differential equation with continuous coefficients, <span class="math-inline" data-math="W(u_1, u_2) \neq 0"></span> throughout the interval if and only if <span class="math-inline" data-math="u_1"></span> and <span class="math-inline" data-math="u_2"></span> are linearly independent.</p>
+<hr>
+<h4><strong>Example 2.18:</strong> Test whether <span class="math-inline" data-math="y_1 = e^x"></span> and <span class="math-inline" data-math="y_2 = e^{-x}"></span> are linearly independent.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="W(y_1, y_2) = \begin{vmatrix} e^x &amp; e^{-x} \\ e^x &amp; -e^{-x} \end{vmatrix} = e^x \cdot (-e^{-x}) - e^{-x} \cdot e^x = -1 - 1 = -2 \neq 0"></span></p>
+<p>Since the Wronskian is non-zero, the functions are <strong>linearly independent</strong>.</p>
+<hr>
+<h4><strong>Example 2.19:</strong> Test whether <span class="math-inline" data-math="y_1 = \sin^2 x"></span> and <span class="math-inline" data-math="y_2 = \cos^2 x"></span> are linearly independent.</h4>
+<p><strong>Solution:</strong></p>
+<p><span class="math-block" data-math="W(y_1, y_2) = \begin{vmatrix} \sin^2 x &amp; \cos^2 x \\ 2\sin x\cos x &amp; -2\cos x\sin x \end{vmatrix} = \sin^2 x(-2\cos x\sin x) - \cos^2 x(2\sin x\cos x)"></span>
+<span class="math-block" data-math="= -2\sin^3 x\cos x - 2\cos^3 x\sin x = -2\sin x\cos x(\sin^2 x + \cos^2 x) = -2\sin x\cos x"></span>
+<span class="math-block" data-math="= -\sin 2x"></span></p>
+<p>Since <span class="math-inline" data-math="W \neq 0"></span> (except at isolated points), the functions are <strong>linearly independent</strong>.</p>
+<hr>
+<h3>2.4.4 Variation of Parameters for Higher Order Equations</h3>
+<p>For a third-order equation <span class="math-inline" data-math="y&#x27;&#x27;&#x27; + P(x)y&#x27;&#x27; + Q(x)y&#x27; + R(x)y = X(x)"></span>:</p>
+<p>If <span class="math-inline" data-math="y_c = C_1u_1 + C_2u_2 + C_3u_3"></span>, then:
+<span class="math-block" data-math="y_p = v_1u_1 + v_2u_2 + v_3u_3"></span></p>
+<p>where:
+<span class="math-block" data-math="v_1 = -\int \frac{W_1}{W}\, X\, dx, \quad v_2 = \int \frac{W_2}{W}\, X\, dx, \quad v_3 = -\int \frac{W_3}{W}\, X\, dx"></span></p>
+<p>Here <span class="math-inline" data-math="W"></span> is the Wronskian of <span class="math-inline" data-math="u_1, u_2, u_3"></span>, and <span class="math-inline" data-math="W_1, W_2, W_3"></span> are the cofactors of the last column elements.</p>
+<hr>
+<h2>2.5 Cauchy's (Euler's) Homogeneous Linear Differential Equation</h2>
+<h3>2.5.1 Definition and Method</h3>
+<p><strong>Definition 2.7 (Cauchy's/Euler's Equation)</strong><br>
+A linear differential equation of the form:
+<span class="math-block" data-math="\boxed{x^n\frac{d^ny}{dx^n} + a_1x^{n-1}\frac{d^{n-1}y}{dx^{n-1}} + a_2x^{n-2}\frac{d^{n-2}y}{dx^{n-2}} + \cdots + a_ny = X(x)}"></span>
+where <span class="math-inline" data-math="a_1, a_2, \ldots, a_n"></span> are constants, is called a <strong>Cauchy's (or Euler's) homogeneous linear differential equation</strong>.</p>
+<hr>
+<p><strong>Method of Solution:</strong></p>
+<p><strong>Step 1:</strong> Substitute <span class="math-inline" data-math="x = e^z"></span> (or <span class="math-inline" data-math="z = \ln x"></span>), where <span class="math-inline" data-math="x &gt; 0"></span>.</p>
+<p><strong>Step 2:</strong> Use the transformation:
+<span class="math-block" data-math="x\frac{dy}{dx} = Dy, \quad x^2\frac{d^2y}{dx^2} = D(D-1)y, \quad x^3\frac{d^3y}{dx^3} = D(D-1)(D-2)y, \ldots"></span></p>
+<p>In general:
+<span class="math-block" data-math="\boxed{x^k\frac{d^ky}{dx^ky} = D(D-1)(D-2)\cdots(D-k+1)y = \phi(D)y}"></span></p>
+<p>where <span class="math-inline" data-math="D \equiv \dfrac{d}{dz}"></span>.</p>
+<p><strong>Step 3:</strong> The equation transforms into a linear differential equation with <strong>constant coefficients</strong> in terms of <span class="math-inline" data-math="z"></span>:
+<span class="math-block" data-math="\phi(D)y = \Psi(z)"></span>
+where <span class="math-inline" data-math="\Psi(z) = X(e^z)"></span>.</p>
+<p><strong>Step 4:</strong> Solve the transformed equation using the methods of Section 2.2 and 2.3.</p>
+<p><strong>Step 5:</strong> Substitute back <span class="math-inline" data-math="z = \ln x"></span> to obtain the solution in terms of <span class="math-inline" data-math="x"></span>.</p>
+<hr>
+<h4><strong>Example 2.20:</strong> Solve <span class="math-inline" data-math="x^2\dfrac{d^2y}{dx^2} - 4x\dfrac{dy}{dx} + 6y = x^3"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="x^2\frac{d^2y}{dx^2} - 4x\frac{dy}{dx} + 6y = x^3"></span></p>
+<p>Substitute <span class="math-inline" data-math="x = e^z"></span>, so <span class="math-inline" data-math="z = \ln x"></span>.</p>
+<p>Transformation:
+<span class="math-block" data-math="x\frac{dy}{dx} = \frac{dy}{dz} = Dy"></span>
+<span class="math-block" data-math="x^2\frac{d^2y}{dx^2} = D(D-1)y"></span></p>
+<p>The equation becomes:
+<span class="math-block" data-math="D(D-1)y - 4Dy + 6y = (e^z)^3"></span>
+<span class="math-block" data-math="D(D-1)y - 4Dy + 6y = e^{3z}"></span>
+<span class="math-block" data-math="D^2y - Dy - 4Dy + 6y = e^{3z}"></span>
+<span class="math-block" data-math="(D^2 - 5D + 6)y = e^{3z}"></span></p>
+<p><strong>Finding C.F.:</strong></p>
+<p>Auxiliary equation: <span class="math-inline" data-math="m^2 - 5m + 6 = 0 \Rightarrow (m-2)(m-3) = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 2, 3"></span></p>
+<p><span class="math-block" data-math="y_c = C_1e^{2z} + C_2e^{3z}"></span></p>
+<p><strong>Finding P.I.:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 - 5D + 6}e^{3z}"></span></p>
+<p>Substituting <span class="math-inline" data-math="D = 3"></span>: <span class="math-inline" data-math="f(3) = 9 - 15 + 6 = 0"></span> (failure case)</p>
+<p><span class="math-block" data-math="y_p = z \cdot \frac{1}{2D - 5}e^{3z} = z \cdot \frac{1}{6 - 5}e^{3z} = ze^{3z}"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="y = C_1e^{2z} + C_2e^{3z} + ze^{3z}"></span></p>
+<p>Substituting <span class="math-inline" data-math="z = \ln x"></span>:
+<span class="math-block" data-math="y = C_1e^{2\ln x} + C_2e^{3\ln x} + (\ln x)e^{3\ln x}"></span>
+<span class="math-block" data-math="y = C_1x^2 + C_2x^3 + x^3\ln x"></span></p>
+<p><span class="math-block" data-math="\boxed{y = C_1x^2 + C_2x^3 + x^3\ln x}"></span></p>
+<hr>
+<h4><strong>Example 2.21:</strong> Solve <span class="math-inline" data-math="(x^2D^2 - 3x\frac{dy}{dx} + 4)y = x^2"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="x^2\frac{d^2y}{dx^2} - 3x\frac{dy}{dx} + 4y = x^2"></span></p>
+<p>Substitute <span class="math-inline" data-math="x = e^z"></span>:
+<span class="math-block" data-math="D(D-1)y - 3Dy + 4y = e^{2z}"></span>
+<span class="math-block" data-math="D^2y - Dy - 3Dy + 4y = e^{2z}"></span>
+<span class="math-block" data-math="(D^2 - 4D + 4)y = e^{2z}"></span>
+<span class="math-block" data-math="(D - 2)^2y = e^{2z}"></span></p>
+<p><strong>Finding C.F.:</strong></p>
+<p>Auxiliary equation: <span class="math-inline" data-math="(m - 2)^2 = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 2, 2"></span> (repeated)</p>
+<p><span class="math-block" data-math="y_c = (C_1 + C_2z)e^{2z}"></span></p>
+<p><strong>Finding P.I.:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{(D - 2)^2}e^{2z}"></span></p>
+<p>Since <span class="math-inline" data-math="f(2) = 0"></span> (double root):
+<span class="math-block" data-math="y_p = z^2 \cdot \frac{1}{2!}e^{2z} = \frac{z^2}{2}e^{2z}"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="y = (C_1 + C_2z)e^{2z} + \frac{z^2}{2}e^{2z}"></span></p>
+<p>Substituting <span class="math-inline" data-math="z = \ln x"></span>:
+<span class="math-block" data-math="y = (C_1 + C_2\ln x)x^2 + \frac{(\ln x)^2}{2}x^2"></span></p>
+<p><span class="math-block" data-math="\boxed{y = x^2\left(C_1 + C_2\ln x + \frac{(\ln x)^2}{2}\right)}"></span></p>
+<hr>
+<h4><strong>Example 2.22:</strong> Solve <span class="math-inline" data-math="x^3\dfrac{d^3y}{dx^3} - 3x^2\dfrac{d^2y}{dx^2} + 6x\dfrac{dy}{dx} - 6y = x^4"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Substitute <span class="math-inline" data-math="x = e^z"></span>:
+<span class="math-block" data-math="D(D-1)(D-2)y - 3D(D-1)y + 6Dy - 6y = e^{4z}"></span></p>
+<p>Expanding:
+<span class="math-block" data-math="D(D-1)(D-2) = D^3 - 3D^2 + 2D"></span>
+<span class="math-block" data-math="-3D(D-1) = -3D^2 + 3D"></span></p>
+<p>Adding all:
+<span class="math-block" data-math="D^3 - 3D^2 + 2D - 3D^2 + 3D + 6D - 6 = D^3 - 6D^2 + 11D - 6"></span></p>
+<p><span class="math-block" data-math="(D^3 - 6D^2 + 11D - 6)y = e^{4z}"></span></p>
+<p><strong>Finding C.F.:</strong></p>
+<p>Auxiliary equation: <span class="math-inline" data-math="m^3 - 6m^2 + 11m - 6 = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = 1, 2, 3"></span></p>
+<p><span class="math-block" data-math="y_c = C_1e^z + C_2e^{2z} + C_3e^{3z}"></span></p>
+<p><strong>Finding P.I.:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^3 - 6D^2 + 11D - 6}e^{4z}"></span></p>
+<p>Substituting <span class="math-inline" data-math="D = 4"></span>: <span class="math-inline" data-math="f(4) = 64 - 96 + 44 - 6 = 6 \neq 0"></span></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{6}e^{4z}"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="y = C_1e^z + C_2e^{2z} + C_3e^{3z} + \frac{1}{6}e^{4z}"></span></p>
+<p>Substituting <span class="math-inline" data-math="z = \ln x"></span>:
+<span class="math-block" data-math="\boxed{y = C_1x + C_2x^2 + C_3x^3 + \frac{x^4}{6}}"></span></p>
+<hr>
+<h2>2.6 Legendre's Homogeneous Linear Differential Equation</h2>
+<h3>2.6.1 Definition and Method</h3>
+<p><strong>Definition 2.8 (Legendre's Equation)</strong><br>
+A differential equation of the form:
+<span class="math-block" data-math="(ax + b)^n\frac{d^ny}{dx^n} + p_1(a + b)^{n-1}\frac{d^{n-1}y}{dx^{n-1}} + \cdots + p_{n-1}(a + b)\frac{dy}{dx} + p_ny = X(x)"></span>
+is called <strong>Legendre's homogeneous linear differential equation</strong>.</p>
+<p>The <strong>homogeneous Legendre's equation</strong> (when <span class="math-inline" data-math="X(x) = 0"></span>) has the special form:
+<span class="math-block" data-math="\boxed{(ax + b)^n\frac{d^ny}{dx^n} + p_1(a + b)^{n-1}\frac{d^{n-1}y}{dx^{n-1}} + \cdots + p_ny = 0}"></span></p>
+<hr>
+<p><strong>Method of Solution:</strong></p>
+<p><strong>Step 1:</strong> Substitute <span class="math-inline" data-math="ax + b = e^z"></span> (or <span class="math-inline" data-math="z = \ln(ax + b)"></span>).</p>
+<p><strong>Step 2:</strong> Use the transformation:
+<span class="math-block" data-math="(ax + b)\frac{dy}{dx} = \frac{1}{a}\frac{dy}{dz} = \frac{Dy}{a}"></span>
+<span class="math-block" data-math="(ax + b)^2\frac{d^2y}{dx^2} = \frac{1}{a^2}D(D-1)y"></span></p>
+<p>In general:
+<span class="math-block" data-math="(ax + b)^k\frac{d^ky}{dx^ky} = \frac{1}{a^k}D(D-1)\cdots(D-k+1)y"></span></p>
+<p><strong>Step 3:</strong> The equation transforms into a linear differential equation with constant coefficients.</p>
+<p><strong>Step 4:</strong> Solve and substitute back <span class="math-inline" data-math="z = \ln(ax + b)"></span>.</p>
+<hr>
+<h4><strong>Example 2.23:</strong> Solve <span class="math-inline" data-math="(x + 1)^2\dfrac{d^2y}{dx^2} - 2(x + 1)\dfrac{dy}{dx} - 4y = x"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="(x + 1)^2\frac{d^2y}{dx^2} - 2(x + 1)\frac{dy}{dx} - 4y = x"></span></p>
+<p>Substitute <span class="math-inline" data-math="x + 1 = e^z"></span>, so <span class="math-inline" data-math="z = \ln(x + 1)"></span>.</p>
+<p>Transformation (<span class="math-inline" data-math="a = 1"></span>):
+<span class="math-block" data-math="(x + 1)\frac{dy}{dx} = \frac{dy}{dz} = Dy"></span>
+<span class="math-block" data-math="(x + 1)^2\frac{d^2y}{dx^2} = D(D-1)y"></span></p>
+<p>The equation becomes:
+<span class="math-block" data-math="D(D-1)y - 2Dy - 4y = e^z - 1"></span>
+<span class="math-block" data-math="D^2y - Dy - 2Dy - 4y = e^z - 1"></span>
+<span class="math-block" data-math="(D^2 - 3D - 4)y = e^z - 1"></span></p>
+<p><strong>Finding C.F.:</strong></p>
+<p>Auxiliary equation: <span class="math-inline" data-math="m^2 - 3m - 4 = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = \dfrac{3 \pm \sqrt{9 + 16}}{2} = \dfrac{3 \pm 5}{2}"></span></p>
+<p><span class="math-inline" data-math="m_1 = 4, m_2 = -1"></span></p>
+<p><span class="math-block" data-math="y_c = C_1e^{4z} + C_2e^{-z}"></span></p>
+<p><strong>Finding P.I.:</strong></p>
+<p><span class="math-block" data-math="y_p = \frac{1}{D^2 - 3D - 4}e^z - \frac{1}{D^2 - 3D - 4} \cdot 1"></span></p>
+<p>For <span class="math-inline" data-math="e^z"></span>: Substituting <span class="math-inline" data-math="D = 1"></span>: <span class="math-inline" data-math="f(1) = 1 - 3 - 4 = -6"></span></p>
+<p><span class="math-block" data-math="y_{p1} = \frac{1}{-6}e^z = -\frac{e^z}{6}"></span></p>
+<p>For the constant <span class="math-inline" data-math="(-1)"></span>:
+<span class="math-block" data-math="y_{p2} = \frac{-1}{D^2 - 3D - 4} = \frac{-1}{-4} \cdot \frac{1}{1 - \frac{D^2 - 3D}{4}} \approx \frac{1}{4} \text{ (only constant term)}"></span></p>
+<p>More precisely: <span class="math-inline" data-math="\dfrac{1}{D^2 - 3D - 4} \cdot 1 = \dfrac{1}{-4} \cdot 1 = -\dfrac{1}{4}"></span></p>
+<p>But we need: <span class="math-inline" data-math="\dfrac{-1}{D^2 - 3D - 4} = \dfrac{-1}{-4} = \dfrac{1}{4}"></span></p>
+<p><span class="math-block" data-math="y_p = -\frac{e^z}{6} + \frac{1}{4}"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="y = C_1e^{4z} + C_2e^{-z} - \frac{e^z}{6} + \frac{1}{4}"></span></p>
+<p>Substituting <span class="math-inline" data-math="z = \ln(x + 1)"></span>:
+<span class="math-block" data-math="y = C_1(x + 1)^4 + C_2(x + 1)^{-1} - \frac{(x + 1)}{6} + \frac{1}{4}"></span></p>
+<p><span class="math-block" data-math="\boxed{y = C_1(x + 1)^4 + \frac{C_2}{x + 1} - \frac{x + 1}{6} + \frac{1}{4}}"></span></p>
+<hr>
+<h4><strong>Example 2.24:</strong> Solve <span class="math-inline" data-math="(x^2D^2 - x\frac{dy}{dx} + 2)y = 4\ln x + \dfrac{\sin(\ln x)}{\cos^2(\ln x)}"></span></h4>
+<p><strong>Solution:</strong></p>
+<p>Given:
+<span class="math-block" data-math="x^2\frac{d^2y}{dx^2} - x\frac{dy}{dx} + 2y = 4\ln x + \frac{\sin(\ln x)}{\cos^2(\ln x)}"></span></p>
+<p>Substitute <span class="math-inline" data-math="x = e^z"></span>, so <span class="math-inline" data-math="z = \ln x"></span>.</p>
+<p><span class="math-block" data-math="D(D-1)y - Dy + 2y = 4z + \frac{\sin z}{\cos^2 z}"></span>
+<span class="math-block" data-math="D^2y - Dy - Dy + 2y = 4z + \tan z\sec z"></span>
+<span class="math-block" data-math="(D^2 - 2D + 2)y = 4z + \sec z\tan z"></span></p>
+<p><strong>Finding C.F.:</strong></p>
+<p>Auxiliary equation: <span class="math-inline" data-math="m^2 - 2m + 2 = 0"></span></p>
+<p>Roots: <span class="math-inline" data-math="m = \dfrac{2 \pm \sqrt{4 - 8}}{2} = \dfrac{2 \pm 2i}{2} = 1 \pm i"></span></p>
+<p><span class="math-block" data-math="y_c = e^z(C_1\cos z + C_2\sin z)"></span></p>
+<p><strong>Finding P.I. for <span class="math-inline" data-math="4z"></span>:</strong></p>
+<p><span class="math-block" data-math="y_{p1} = \frac{4z}{D^2 - 2D + 2} = \frac{4z}{2(1 - D + \frac{D^2}{2})}"></span>
+<span class="math-block" data-math="= 2z(1 - D + \cdots)^{-1} = 2z(1 + D + \cdots)z"></span>
+<span class="math-block" data-math="= 2z(1 + D)z = 2z(z + 1) = 2z^2 + 2z"></span></p>
+<p>Wait, let me redo:
+<span class="math-block" data-math="y_{p1} = \frac{4z}{D^2 - 2D + 2} = \frac{4z}{2} \cdot \frac{1}{1 - D + \frac{D^2}{2}}"></span>
+<span class="math-block" data-math="= 2z(1 - D + D^2 - \cdots)(z)"></span>
+<span class="math-block" data-math="= 2z(z - 1) = 2z^2 - 2z"></span></p>
+<p>Actually: <span class="math-inline" data-math="(1 - D + \frac{D^2}{2})^{-1} \approx 1 + D + D^2 + \ldots"></span></p>
+<p>So: <span class="math-inline" data-math="2z(1 + D)z = 2z(z + 1) = 2z^2 + 2z"></span></p>
+<p><strong>Finding P.I. for <span class="math-inline" data-math="\sec z\tan z"></span>:</strong></p>
+<p><span class="math-block" data-math="y_{p2} = \frac{1}{D^2 - 2D + 2}\sec z\tan z"></span></p>
+<p>This requires Variation of Parameters. The C.F. is <span class="math-inline" data-math="e^z\cos z"></span> and <span class="math-inline" data-math="e^z\sin z"></span>.</p>
+<p>Let <span class="math-inline" data-math="u_1 = e^z\cos z"></span> and <span class="math-inline" data-math="u_2 = e^z\sin z"></span>.</p>
+<p><span class="math-block" data-math="W = \begin{vmatrix} e^z\cos z &amp; e^z\sin z \\ e^z(\cos z - \sin z) &amp; e^z(\sin z + \cos z) \end{vmatrix} = e^{2z}[(\cos z - \sin z)\cos z + (\sin z + \cos z)\sin z]"></span>
+<span class="math-block" data-math="= e^{2z}[\cos^2 z - \sin z\cos z + \sin^2 z + \sin z\cos z] = e^{2z}"></span></p>
+<p><span class="math-block" data-math="v_1 = -\int \frac{e^z\sin z \cdot \sec z\tan z}{e^{2z}}\, dz = -\int \frac{\sin z \cdot \frac{\sin z}{\cos z} \cdot \frac{1}{\cos z}}{e^z}\, dz"></span>
+<span class="math-block" data-math="= -\int \frac{\sin^2 z}{e^z\cos^2 z}\, dz = -\int \frac{\tan^2 z}{e^z}\, dz"></span></p>
+<p><span class="math-block" data-math="v_2 = \int \frac{e^z\cos z \cdot \sec z\tan z}{e^{2z}}\, dz = \int \frac{\tan z}{e^z}\, dz"></span></p>
+<p>These integrals are complex and typically solved using special techniques. For the scope of this course, the general form is:</p>
+<p><span class="math-block" data-math="y_p = -u_1\int\frac{u_2\cdot\sec z\tan z}{W}\,dz + u_2\int\frac{u_1\cdot\sec z\tan z}{W}\,dz"></span></p>
+<p><strong>General Solution:</strong>
+<span class="math-block" data-math="\boxed{y = e^z(C_1\cos z + C_2\sin z) + y_{p1} + y_{p2}}"></span></p>
+<p>Substituting <span class="math-inline" data-math="z = \ln x"></span>:
+<span class="math-block" data-math="y = x[C_1\cos(\ln x) + C_2\sin(\ln x)] + 2(\ln x)^2 + 2\ln x + y_{p2}"></span></p>
+<hr>
+<h2>2.7 Summary of Key Results</h2>
+<h3><strong>Formula Sheet</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula/Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>General Solution</strong></td>
+<td><span class="math-inline" data-math="y = y_c + y_p"></span></td>
+</tr>
+<tr>
+<td><strong>C.F. — Distinct Real Roots</strong></td>
+<td><span class="math-inline" data-math="y_c = \sum C_i e^{m_ix}"></span></td>
+</tr>
+<tr>
+<td><strong>C.F. — Repeated Root <span class="math-inline" data-math="m"></span> (<span class="math-inline" data-math="k"></span> times)</strong></td>
+<td><span class="math-inline" data-math="y_c = (C_1 + C_2x + \cdots + C_kx^{k-1})e^{mx}"></span></td>
+</tr>
+<tr>
+<td><strong>C.F. — Complex Roots <span class="math-inline" data-math="\alpha \pm i\beta"></span></strong></td>
+<td><span class="math-inline" data-math="y_c = e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)"></span></td>
+</tr>
+<tr>
+<td><strong>P.I. — <span class="math-inline" data-math="e^{ax}"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{1}{f(D)}e^{ax} = \dfrac{e^{ax}}{f(a)}"></span> (<span class="math-inline" data-math="f(a) \neq 0"></span>)</td>
+</tr>
+<tr>
+<td><strong>P.I. — <span class="math-inline" data-math="\sin ax"></span> or <span class="math-inline" data-math="\cos ax"></span></strong></td>
+<td>Substitute <span class="math-inline" data-math="D^2 = -a^2"></span></td>
+</tr>
+<tr>
+<td><strong>P.I. — <span class="math-inline" data-math="x^m"></span></strong></td>
+<td>Expand <span class="math-inline" data-math="\dfrac{1}{f(D)}"></span> in ascending powers of <span class="math-inline" data-math="D"></span></td>
+</tr>
+<tr>
+<td><strong>P.I. — <span class="math-inline" data-math="e^{ax}V"></span></strong></td>
+<td><span class="math-inline" data-math="e^{ax}\cdot\dfrac{1}{f(D+a)}V"></span> (Exponential Shift)</td>
+</tr>
+<tr>
+<td><strong>V. Parameters</strong></td>
+<td><span class="math-inline" data-math="y_p = v_1u_1 + v_2u_2"></span>, <span class="math-inline" data-math="\quad v_i = \displaystyle\int\frac{\text{cofactor}}{W}\,X\,dx"></span></td>
+</tr>
+<tr>
+<td><strong>Wronskian</strong></td>
+<td><span class="math-inline" data-math="W = \begin{vmatrix} u_1 &amp; u_2 \\ u_1&#x27; &amp; u_2&#x27; \end{vmatrix}"></span></td>
+</tr>
+<tr>
+<td><strong>Cauchy's Eq.</strong></td>
+<td><span class="math-inline" data-math="x = e^z"></span>, <span class="math-inline" data-math="\quad x^kD^k_y \to D(D-1)\cdots(D-k+1)"></span></td>
+</tr>
+<tr>
+<td><strong>Legendre's Eq.</strong></td>
+<td><span class="math-inline" data-math="ax+b = e^z"></span>, <span class="math-inline" data-math="\quad (ax+b)^kD^k_y \to \dfrac{1}{a^k}D(D-1)\cdots(D-k+1)"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2.8 Practice Problems</h2>
+<h3><strong>Exercise A (Easy — C.F. only)</strong></h3>
+<ol>
+<li>Find the C.F. of <span class="math-inline" data-math="(D^2 - 9)y = 0"></span>.</li>
+<li>Find the C.F. of <span class="math-inline" data-math="(D^2 + 4D + 4)y = 0"></span>.</li>
+<li>Find the C.F. of <span class="math-inline" data-math="(D^2 + 9)y = 0"></span>.</li>
+<li>Find the C.F. of <span class="math-inline" data-math="(D^2 + 6D + 25)y = 0"></span>.</li>
+<li>Find the C.F. of <span class="math-inline" data-math="(D^3 - 1)y = 0"></span>.</li>
+</ol>
+<h3><strong>Exercise B (Moderate — Find General Solution)</strong></h3>
+<ol start="6">
+<li>Solve <span class="math-inline" data-math="(D^2 - 3D + 2)y = e^{3x}"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^2 + 4)y = \sin 2x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^2 - 4D + 4)y = e^{2x} \cdot x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^2 + 1)y = \cos^2 x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^2 - 1)y = \sinh x"></span>.</li>
+</ol>
+<h3><strong>Exercise C (Hard — Cauchy's/Legendre/Variation of Parameters)</strong></h3>
+<ol start="11">
+<li>Solve <span class="math-inline" data-math="x^2\dfrac{d^2y}{dx^2} + 3x\dfrac{dy}{dx} + y = 2\ln x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(x - 1)^2\dfrac{d^2y}{dx^2} - 2(x - 1)\dfrac{dy}{dx} - 4y = x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^3 - 3D^2 + 3D - 1)y = e^x\sin x"></span>.</li>
+<li>Solve <span class="math-inline" data-math="(D^2 + 2D + 1)y = \dfrac{1}{(1 + x)^2}"></span> using Variation of Parameters.</li>
+<li>Solve <span class="math-inline" data-math="x^2\dfrac{d^2y}{dx^2} - x\dfrac{dy}{dx} + y = x\sin(\ln x)"></span>.</li>
+</ol>
+<hr>
+<p><em>End of Unit 2 — Higher Order Linear ODEs and Their Applications</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: ER Model and Normalization, Database Management Systems</title>
+<meta name="description" content="ER Model and Normalization notes for Database Management Systems">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../database-management-system.html">Back to Database Management Systems</a></p><div class="prose"><h1>Unit 2: Entity-Relationship Model &amp; Normalization</h1>
+<p><strong>Course:</strong> Database Management Systems (CTBL-PCC-302)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 05 Hours (12.5% of total)</p>
+<hr>
+<h2>1. Entity-Relationship (ER) Model</h2>
+<h3>1.1 Basic Concepts</h3>
+<p>The <strong>Entity-Relationship (ER) Model</strong>, proposed by <strong>Peter Chen in 1976</strong>, is a high-level conceptual data model used to represent the structure of a database in a visual way. It is used during the requirements analysis and database design phase.</p>
+<h3>1.2 ER Model Building Blocks</h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Definition</th>
+<th>ER Diagram Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entity</strong></td>
+<td>A real-world object or concept that can be distinctly identified</td>
+<td><strong>Rectangle</strong></td>
+<td>Student, Course, Employee, Department</td>
+</tr>
+<tr>
+<td><strong>Attribute</strong></td>
+<td>A property or characteristic of an entity</td>
+<td><strong>Oval</strong></td>
+<td>Name, Age, Roll_No, Department</td>
+</tr>
+<tr>
+<td><strong>Relationship</strong></td>
+<td>An association between two or more entities</td>
+<td><strong>Diamond</strong></td>
+<td>Enrolls, Works_in, Teaches</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 Types of Attributes</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Definition</th>
+<th>Symbol</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Simple (Atomic)</strong></td>
+<td>Cannot be divided further</td>
+<td>Single oval</td>
+<td>Age, Gender, Roll_No</td>
+</tr>
+<tr>
+<td><strong>Composite</strong></td>
+<td>Can be divided into sub-parts</td>
+<td>Oval with sub-ovals</td>
+<td>Name → First Name, Last Name; Address → Street, City, State</td>
+</tr>
+<tr>
+<td><strong>Single-valued</strong></td>
+<td>Has only one value for a given entity</td>
+<td>Single oval</td>
+<td>Age, Roll_No</td>
+</tr>
+<tr>
+<td><strong>Multi-valued</strong></td>
+<td>Can have multiple values for a given entity</td>
+<td><strong>Double oval</strong></td>
+<td>Phone numbers, Email addresses, Skills</td>
+</tr>
+<tr>
+<td><strong>Derived</strong></td>
+<td>Computed from other attributes</td>
+<td>Dashed oval</td>
+<td>Age (derived from Date of Birth); Total Marks (sum of subject marks)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 Types of Keys</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Super Key</strong></td>
+<td>Any set of attributes that uniquely identifies a tuple</td>
+<td>{Roll_No}, {Roll_No, Name}, {Roll_No, Name, DOB}</td>
+</tr>
+<tr>
+<td><strong>Candidate Key</strong></td>
+<td>A minimal super key — no attribute can be removed without losing uniqueness</td>
+<td>{Roll_No}, {Phone_Number}</td>
+</tr>
+<tr>
+<td><strong>Primary Key</strong></td>
+<td>One candidate key chosen as the main identifier</td>
+<td>Roll_No</td>
+</tr>
+<tr>
+<td><strong>Foreign Key</strong></td>
+<td>A field that references the primary key of another table</td>
+<td>Dept_No in Employee table references Dept_No in Department table</td>
+</tr>
+<tr>
+<td><strong>Alternate Key</strong></td>
+<td>Candidate keys not chosen as the primary key</td>
+<td>Phone_Number (if Roll_No is the PK)</td>
+</tr>
+<tr>
+<td><strong>Composite Key</strong></td>
+<td>A primary key made of two or more attributes</td>
+<td>{Course_Code, Student_Roll_No} in Enrollment table</td>
+</tr>
+</tbody>
+</table>
+<h3>1.5 Types of Relationships</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>One-to-One (1:1)</strong></td>
+<td>One entity instance is related to at most one instance of another entity</td>
+<td>Employee has one Company_Credit_Card</td>
+</tr>
+<tr>
+<td><strong>One-to-Many (1:N)</strong></td>
+<td>One entity instance is related to many instances of another entity</td>
+<td>One Department has many Employees</td>
+</tr>
+<tr>
+<td><strong>Many-to-One (N:1)</strong></td>
+<td>Many instances of one entity relate to one instance of another</td>
+<td>Many Employees work in one Department</td>
+</tr>
+<tr>
+<td><strong>Many-to-Many (M:N)</strong></td>
+<td>Many instances of one entity relate to many instances of another</td>
+<td>Many Students enroll in many Courses</td>
+</tr>
+</tbody>
+</table>
+<h3>1.6 ER Diagram Symbols Summary</h3>
+<table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Element</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>▭ Rectangle</td>
+<td>Entity</td>
+</tr>
+<tr>
+<td>○ Oval</td>
+<td>Attribute</td>
+</tr>
+<tr>
+<td>◇ Diamond</td>
+<td>Relationship</td>
+</tr>
+<tr>
+<td>≋ Double oval</td>
+<td>Multi-valued attribute</td>
+</tr>
+<tr>
+<td>- - - O Dashed oval</td>
+<td>Derived attribute</td>
+</tr>
+<tr>
+<td>Underlined</td>
+<td>Primary Key</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>Connection between components</td>
+</tr>
+<tr>
+<td>Arrow</td>
+<td>Cardinality ratio</td>
+</tr>
+</tbody>
+</table>
+<h3>1.7 ER Diagram Examples</h3>
+<h4>Example 1: University Database</h4>
+<pre><code>  ┌─────────┐            ┌──────────┐            ┌─────────┐
+  │ Student  │───────────▶│ Enrolls  │───────────▶│  Course  │
+  └────┬────┘   M:N     └──────────┘    M:N     └────┬────┘
+       │                                       ┌────┴────┐
+  ┌────┴────┐                          ┌────┬────┬────┐
+  │  Name   │                          │C │Cr│Pr│
+  │Roll_No(PK)│                         └────┴────┴────┘
+  └─────────┘
+</code></pre>
+<h4>Example 2: Employee-Department with Specialization</h4>
+<pre><code>  ┌──────────┐          ┌──────────┐
+  │  Dept    │─────────▶│Employee  │
+  │  Name(PK)│   1:N    │ Emp_No   │
+  └──────────┘          │ Name     │
+                        │ Salary   │
+                        └──────────┘
+                                │
+                        ┌───────▼───────┐
+                        │   Works_For   │
+                        └───────┬───────┘
+                                │
+                        ┌───────▼───────┐
+                        │   Project     │
+                        │  Proj_No(PK)  │
+                        │  Proj_Name    │
+                        └───────────────┘
+</code></pre>
+<h3>1.8 Specialization and Generalization</h3>
+<p><strong>Specialization and Generalization</strong> are inverse processes used in the ER model to represent hierarchical relationships between entity sets.</p>
+<h4>Specialization (Top-Down)</h4>
+<p><strong>Specialization</strong> is the process of defining sub-groups (sub-entities) from a higher-level entity based on specific characteristics.</p>
+<pre><code>          Employee (Higher Level)
+         /        |        \
+    Full-Time  Part-Time  Intern  (Sub-Entities)
+</code></pre>
+<ul>
+<li>Starts from the <strong>top</strong> (general entity) and moves <strong>down</strong> (to specific sub-entities)</li>
+<li>Each sub-entity inherits attributes from the parent entity</li>
+<li>Sub-entities have additional specific attributes</li>
+</ul>
+<p><strong>Example:</strong> Employee (parent) → Specialized into Full_Time_Employee, Part_Time_Employee, Intern</p>
+<h4>Generalization (Bottom-Up)</h4>
+<p><strong>Generalization</strong> is the process of combining multiple lower-level entities into a higher-level entity based on common characteristics.</p>
+<pre><code>   Full-Time   Part-Time   Intern     (Sub-Entities)
+       \         |         /
+        ──►   Employee   ◄── (Higher Level)
+</code></pre>
+<ul>
+<li>Starts from the <strong>bottom</strong> (specific entities) and moves <strong>up</strong> (to a general entity)</li>
+<li>Creates a higher-level entity from common attributes of lower-level entities</li>
+<li>Reduces redundancy by capturing common features in the parent</li>
+</ul>
+<p><strong>Example:</strong> Student, Teacher, Staff → Generalized into Person (common attributes: Name, DOB, Address)</p>
+<h4>Constraints on Specialization/Generalization</h4>
+<table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Disjoint Constraint</strong></td>
+<td>An entity can be a member of only one sub-entity</td>
+<td>An Employee is either Full_Time OR Part_Time, not both</td>
+</tr>
+<tr>
+<td><strong>Overlapping Constraint</strong></td>
+<td>An entity can be a member of multiple sub-entities</td>
+<td>A Student can also be an Employee (TA/RA)</td>
+</tr>
+<tr>
+<td><strong>Total Specialization</strong></td>
+<td>Every instance of the parent must belong to at least one sub-entity</td>
+<td>Every Employee must be either Full-Time, Part-Time, or Intern</td>
+</tr>
+<tr>
+<td><strong>Partial Specialization</strong></td>
+<td>Some instances of the parent may not belong to any sub-entity</td>
+<td>Some Departments may not have any specific sub-type</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Notation:</strong>
+- <strong>Disjoint:</strong> Double line or "d" between parent and child
+- <strong>Overlapping:</strong> Single line or "o" between parent and child
+- <strong>Total:</strong> Double line on the side of the parent
+- <strong>Partial:</strong> Single line on the side of the parent</p>
+<hr>
+<h2>2. Normalization</h2>
+<h3>2.1 Introduction to Normalization</h3>
+<p><strong>Normalization</strong> is the process of organising data in a database to:
+- Minimise data redundancy (repeating data)
+- Minimise data anomalies (insertion, update, deletion)
+- Ensure logical data dependencies</p>
+<p><strong>Normalisation was introduced by E.F. Codd in 1971.</strong></p>
+<h3>2.2 Data Anomalies</h3>
+<table>
+<thead>
+<tr>
+<th>Anomaly</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Insertion Anomaly</strong></td>
+<td>Unable to insert data because of missing other data</td>
+<td>Cannot add a new course until at least one student enrolls</td>
+</tr>
+<tr>
+<td><strong>Update Anomaly</strong></td>
+<td>Same data stored in multiple places; updating one doesn't update others</td>
+<td>Updating a student's address in one record but not in another</td>
+</tr>
+<tr>
+<td><strong>Deletion Anomaly</strong></td>
+<td>Deleting data causes loss of other important data</td>
+<td>Deleting a student's record also removes course information</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Functional Dependencies</h3>
+<p>A <strong>functional dependency (FD)</strong> is a constraint between two attributes: when the value of one attribute determines the value of another.</p>
+<p><strong>Notation:</strong> X → Y (X functionally determines Y)</p>
+<p><strong>Meaning:</strong> If two tuples have the same value for X, they must have the same value for Y.</p>
+<p><strong>Examples:</strong>
+- Roll_No → Name (Given a roll number, the name is uniquely determined)
+- {Roll_No, Course_Code} → Grade (The grade depends on both student and course)
+- Email → Roll_No (An email is associated with only one roll number)</p>
+<p><strong>Types of Functional Dependencies:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Trivial FD</strong></td>
+<td>Y is a subset of X</td>
+<td>Roll_No → Roll_No</td>
+</tr>
+<tr>
+<td><strong>Non-Trivial FD</strong></td>
+<td>Y is not a subset of X</td>
+<td>Roll_No → Name</td>
+</tr>
+<tr>
+<td><strong>Full Functional Dependency</strong></td>
+<td>Y depends on ALL attributes of X</td>
+<td>{Roll_No, Course_Code} → Grade (Grade doesn't depend on just one)</td>
+</tr>
+<tr>
+<td><strong>Partial Dependency</strong></td>
+<td>Y depends on PART of X</td>
+<td>Course_Code → Instructor (Instructor depends only on Course_Code, not the full key)</td>
+</tr>
+<tr>
+<td><strong>Transitive Dependency</strong></td>
+<td>A → B and B → C, therefore A → C (B is not a key)</td>
+<td>Roll_No → Dept_Name and Dept_Name → Dept_Head, so Roll_No → Dept_Head</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. First Normal Form (1NF)</h2>
+<h3>3.1 Definition</h3>
+<p>A relation is in <strong>First Normal Form (1NF)</strong> if:
+1. <strong>Each attribute contains only atomic (indivisible) values</strong> — no multi-valued or composite attributes
+2. <strong>Each column contains values of a single type</strong>
+3. <strong>Each record is unique</strong> (no duplicate rows)</p>
+<p><strong>In simple terms: All values in the table must be atomic — no lists, no arrays, no repeated groups in a single cell.</strong></p>
+<h3>3.2 Converting to 1NF</h3>
+<p><strong>Before 1NF (Not in 1NF):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Roll_No</th>
+<th>Name</th>
+<th>Courses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>Math, Physics, Chemistry</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>Computer Science, English</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problem:</strong> The "Courses" column contains multiple values (not atomic).</p>
+<p><strong>After 1NF:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Roll_No</th>
+<th>Name</th>
+<th>Course</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>Math</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>Physics</td>
+</tr>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>Chemistry</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>Computer Science</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>English</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Point:</strong> A new primary key is needed: {Roll_No, Course}</p>
+<h3>3.3 Example</h3>
+<p><strong>Before 1NF:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Emp_No</th>
+<th>Name</th>
+<th>Skills</th>
+<th>Phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>Java, Python, SQL</td>
+<td>9876543210</td>
+</tr>
+</tbody>
+</table>
+<p><strong>After 1NF:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Emp_No</th>
+<th>Name</th>
+<th>Skill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>Java</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>Python</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>SQL</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Emp_No</th>
+<th>Name</th>
+<th>Phone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>9876543210</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Second Normal Form (2NF)</h2>
+<h3>4.1 Definition</h3>
+<p>A relation is in <strong>Second Normal Form (2NF)</strong> if:
+1. It is already in <strong>1NF</strong>
+2. <strong>No partial dependency</strong> exists — every non-prime attribute must depend on the <strong>entire primary key</strong>, not just part of it</p>
+<p><strong>In simple terms:</strong> If you have a composite primary key (made of multiple attributes), no non-key column should depend on just one part of that key.</p>
+<h3>4.2 How to Check 2NF</h3>
+<ol>
+<li>Is the relation in 1NF? If not, convert to 1NF.</li>
+<li>Check if the primary key is a single attribute. If yes, the relation is automatically in 2NF.</li>
+<li>If the primary key is composite (multiple attributes), check for partial dependencies.</li>
+</ol>
+<h3>4.3 Example</h3>
+<p><strong>Before 2NF (In 1NF but NOT in 2NF):</strong></p>
+<p>Table: Student_Course</p>
+<table>
+<thead>
+<tr>
+<th>Roll_No</th>
+<th>Course_Code</th>
+<th>Course_Name</th>
+<th>Instructor</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>CS101</td>
+<td>Database</td>
+<td>Prof. A</td>
+<td>A</td>
+</tr>
+<tr>
+<td>101</td>
+<td>CS102</td>
+<td>Networks</td>
+<td>Prof. B</td>
+<td>B+</td>
+</tr>
+<tr>
+<td>102</td>
+<td>CS101</td>
+<td>Database</td>
+<td>Prof. A</td>
+<td>A-</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Primary Key:</strong> {Roll_No, Course_Code}</li>
+<li><strong>Partial Dependencies:</strong></li>
+<li>Course_Code → Course_Name (Course_Name depends only on Course_Code, not the full key)</li>
+<li>Course_Code → Instructor (Instructor depends only on Course_Code)</li>
+</ul>
+<p><strong>After 2NF (Split into two tables):</strong></p>
+<p>Table 1: Student_Enrollment</p>
+<table>
+<thead>
+<tr>
+<th>Roll_No</th>
+<th>Course_Code</th>
+<th>Grade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>CS101</td>
+<td>A</td>
+</tr>
+<tr>
+<td>101</td>
+<td>CS102</td>
+<td>B+</td>
+</tr>
+<tr>
+<td>102</td>
+<td>CS101</td>
+<td>A-</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Primary Key:</strong> {Roll_No, Course_Code}</li>
+<li><strong>No partial dependency</strong> — Grade depends on the full key.</li>
+</ul>
+<p>Table 2: Course</p>
+<table>
+<thead>
+<tr>
+<th>Course_Code (PK)</th>
+<th>Course_Name</th>
+<th>Instructor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS101</td>
+<td>Database</td>
+<td>Prof. A</td>
+</tr>
+<tr>
+<td>CS102</td>
+<td>Networks</td>
+<td>Prof. B</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Primary Key:</strong> Course_Code</li>
+<li><strong>No partial dependency</strong> — only one attribute in the key.</li>
+</ul>
+<hr>
+<h2>5. Third Normal Form (3NF)</h2>
+<h3>5.1 Definition</h3>
+<p>A relation is in <strong>Third Normal Form (3NF)</strong> if:
+1. It is already in <strong>2NF</strong>
+2. <strong>No transitive dependency</strong> exists — no non-prime attribute depends on another non-prime attribute</p>
+<p><strong>In simple terms:</strong> Every non-key attribute should depend <strong>only on the primary key</strong>, and not on any other non-key attribute.</p>
+<p><strong>Mathematical Definition:</strong> A relation R is in 3NF if for every functional dependency X → Y, at least one of the following holds:
+- X is a super key, OR
+- Y is a prime attribute (part of a candidate key)</p>
+<h3>5.2 How to Check 3NF</h3>
+<ol>
+<li>Is the relation in 2NF? If not, convert to 2NF first.</li>
+<li>Check for transitive dependencies — non-key attributes depending on other non-key attributes.</li>
+</ol>
+<h3>5.3 Example</h3>
+<p><strong>Before 3NF (In 2NF but NOT in 3NF):</strong></p>
+<p>Table: Student</p>
+<table>
+<thead>
+<tr>
+<th>Roll_No (PK)</th>
+<th>Name</th>
+<th>Dept_Code</th>
+<th>Dept_Name</th>
+<th>Dept_Head</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>CS</td>
+<td>Computer Science</td>
+<td>Prof. Sharma</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>IT</td>
+<td>Information Technology</td>
+<td>Prof. Gupta</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Primary Key:</strong> Roll_No</li>
+<li><strong>Functional Dependencies:</strong></li>
+<li>Roll_No → Name, Dept_Code, Dept_Name, Dept_Head</li>
+<li>Dept_Code → Dept_Name, Dept_Head</li>
+<li>
+<p>Therefore: Roll_No → Dept_Code → Dept_Name, Dept_Head (transitive dependency!)</p>
+</li>
+<li>
+<p><strong>Transitive Dependencies:</strong></p>
+</li>
+<li>Dept_Code → Dept_Name (Dept_Name depends on Dept_Code, not directly on Roll_No)</li>
+<li>Dept_Code → Dept_Head (Dept_Head depends on Dept_Code, not directly on Roll_No)</li>
+</ul>
+<p><strong>After 3NF (Split into two tables):</strong></p>
+<p>Table 1: Student</p>
+<table>
+<thead>
+<tr>
+<th>Roll_No (PK)</th>
+<th>Name</th>
+<th>Dept_Code (FK)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101</td>
+<td>Rahul</td>
+<td>CS</td>
+</tr>
+<tr>
+<td>102</td>
+<td>Priya</td>
+<td>IT</td>
+</tr>
+</tbody>
+</table>
+<p>Table 2: Department</p>
+<table>
+<thead>
+<tr>
+<th>Dept_Code (PK)</th>
+<th>Dept_Name</th>
+<th>Dept_Head</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CS</td>
+<td>Computer Science</td>
+<td>Prof. Sharma</td>
+</tr>
+<tr>
+<td>IT</td>
+<td>Information Technology</td>
+<td>Prof. Gupta</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. Boyce-Codd Normal Form (BCNF)</h2>
+<h3>6.1 Definition</h3>
+<p>A relation is in <strong>Boyce-Codd Normal Form (BCNF)</strong> if:
+1. It is already in <strong>3NF</strong>
+2. For every functional dependency X → Y, <strong>X must be a super key</strong></p>
+<p><strong>In simple terms:</strong> BCNF is a stricter version of 3NF. In 3NF, the right side can be a prime attribute; in BCNF, the left side MUST be a super key.</p>
+<h3>6.2 BCNF vs 3NF</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>3NF</th>
+<th>BCNF</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Condition</strong></td>
+<td>X → Y where X is super key OR Y is prime attribute</td>
+<td>X → Y where X MUST be super key</td>
+</tr>
+<tr>
+<td><strong>Strictness</strong></td>
+<td>Relaxed (allows prime attributes on right side)</td>
+<td>Strict (no exceptions)</td>
+</tr>
+<tr>
+<td><strong>Lossless Decomposition</strong></td>
+<td>May not always be possible</td>
+<td>Always possible</td>
+</tr>
+<tr>
+<td><strong>Functional Dependency Preservation</strong></td>
+<td>Always preserved</td>
+<td>May not always be preserved</td>
+</tr>
+</tbody>
+</table>
+<h3>6.3 Example</h3>
+<p><strong>Before BCNF:</strong></p>
+<p>Table: Student_Instructor</p>
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>Instructor</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rahul</td>
+<td>Prof. Sharma</td>
+<td>Database</td>
+</tr>
+<tr>
+<td>Priya</td>
+<td>Prof. Sharma</td>
+<td>Database</td>
+</tr>
+<tr>
+<td>Rahul</td>
+<td>Prof. Gupta</td>
+<td>Networks</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Candidate Keys:</strong> {Student, Instructor}, {Student, Subject}</li>
+<li><strong>Functional Dependencies:</strong></li>
+<li>{Student, Instructor} → Subject</li>
+<li>{Student, Subject} → Instructor</li>
+<li>
+<p>Instructor → Subject (Prof. Sharma teaches only Database)</p>
+</li>
+<li>
+<p><strong>Problem:</strong> Instructor → Subject (Instructor is not a super key, but it determines Subject)</p>
+</li>
+</ul>
+<p><strong>After BCNF (Decompose):</strong></p>
+<p>Table 1: Student_Instructor</p>
+<table>
+<thead>
+<tr>
+<th>Student</th>
+<th>Instructor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rahul</td>
+<td>Prof. Sharma</td>
+</tr>
+<tr>
+<td>Priya</td>
+<td>Prof. Sharma</td>
+</tr>
+<tr>
+<td>Rahul</td>
+<td>Prof. Gupta</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Primary Key:</strong> {Student, Instructor}</li>
+</ul>
+<p>Table 2: Instructor_Subject</p>
+<table>
+<thead>
+<tr>
+<th>Instructor</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prof. Sharma</td>
+<td>Database</td>
+</tr>
+<tr>
+<td>Prof. Gupta</td>
+<td>Networks</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Primary Key:</strong> Instructor</li>
+</ul>
+<hr>
+<h2>7. Normalization Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Normal Form</th>
+<th>Definition</th>
+<th>What it Eliminates</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1NF</strong></td>
+<td>All attributes contain atomic values</td>
+<td>Repeating groups, non-atomic values</td>
+</tr>
+<tr>
+<td><strong>2NF</strong></td>
+<td>In 1NF + No partial dependency</td>
+<td>Partial dependencies (non-key depends on part of key)</td>
+</tr>
+<tr>
+<td><strong>3NF</strong></td>
+<td>In 2NF + No transitive dependency</td>
+<td>Transitive dependencies (non-key depends on another non-key)</td>
+</tr>
+<tr>
+<td><strong>BCNF</strong></td>
+<td>In 3NF + Every determinant is a super key</td>
+<td>Any dependency where determinant is not a super key</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Progression:</strong></p>
+<pre><code>Unnormalised → 1NF → 2NF → 3NF → BCNF
+(Repeating  (Atomic   No      No      Strict
+ groups)   values)   Partial  Transitive
+                        deps    deps)
+</code></pre>
+<h3>7.1 When to Stop Normalizing?</h3>
+<p>While higher normal forms reduce redundancy, excessive normalization can cause:
+- Too many tables, requiring many joins
+- Performance degradation for read-heavy applications
+- Increased complexity</p>
+<p><strong>Rule of Thumb:</strong>
+- <strong>3NF</strong> is sufficient for most applications
+- <strong>BCNF</strong> is used when strict consistency is required
+- Sometimes <strong>denormalization</strong> is intentionally done for performance reasons</p>
+<hr>
+<h2>8. Solved Examples</h2>
+<p><strong>Example 1:</strong> Draw an ER diagram for a library system with Entities: Member, Book, Loan.</p>
+<p><strong>Solution:</strong>
+- <strong>Member</strong> (Member_No, Name, Address, Phone)
+- <strong>Book</strong> (Book_ID, Title, Author, Publisher)
+- <strong>Loan</strong> (Loan_ID, Loan_Date, Return_Date)
+- <strong>Relationships:</strong> Member borrows Book (M:N), represented by Loan entity with attributes</p>
+<p><strong>Example 2:</strong> Convert the following table to 1NF.</p>
+<table>
+<thead>
+<tr>
+<th>Emp_No</th>
+<th>Name</th>
+<th>Projects</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Rahul</td>
+<td>ERP, CRM</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+| Emp_No | Name | Project |
+|--------|------|---------|
+| 1 | Rahul | ERP |
+| 1 | Rahul | CRM |</p>
+<p><strong>Example 3:</strong> Determine if the following table is in 1NF, 2NF, and 3NF.</p>
+<p>Table: Order_Details</p>
+<table>
+<thead>
+<tr>
+<th>Order_No (PK part)</th>
+<th>Product_Code (PK part)</th>
+<th>Product_Name</th>
+<th>Quantity</th>
+<th>Price</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1001</td>
+<td>P01</td>
+<td>Laptop</td>
+<td>1</td>
+<td>50000</td>
+<td>50000</td>
+</tr>
+<tr>
+<td>1001</td>
+<td>P02</td>
+<td>Mouse</td>
+<td>2</td>
+<td>500</td>
+<td>1000</td>
+</tr>
+<tr>
+<td>1002</td>
+<td>P01</td>
+<td>Laptop</td>
+<td>2</td>
+<td>50000</td>
+<td>100000</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+- <strong>1NF:</strong> Yes — all values are atomic
+- <strong>2NF:</strong> No — Primary Key is {Order_No, Product_Code}. Product_Name depends only on Product_Code (partial dependency).
+  - Decompose: Order_Details({Order_No, Product_Code, Quantity, Price, Total}) and Product({Product_Code, Product_Name})
+- <strong>3NF:</strong> After 2NF decomposition, check again. Order_Details is now in 3NF if no transitive dependencies exist.</p>
+<p><strong>Example 4:</strong> Differentiate between specialization and generalization.</p>
+<p><strong>Solution:</strong>
+- <strong>Specialization</strong> (Top-Down): Starts with a general entity and creates specific sub-entities based on differences. Example: Employee → Full_Time_Employee, Part_Time_Employee.
+- <strong>Generalization</strong> (Bottom-Up): Starts with specific entities and combines them into a general entity based on common characteristics. Example: Student, Teacher → Person (with common attributes Name, DOB, Address).</p>
+<p><strong>Example 5:</strong> Explain the difference between 3NF and BCNF with an example.</p>
+<p><strong>Solution:</strong>
+In 3NF, a functional dependency X → Y is allowed if X is a super key OR Y is a prime attribute. In BCNF, X MUST be a super key for every dependency.</p>
+<p>Example: In table Student_Instructor with keys {Student, Instructor} and {Student, Subject}, and dependency Instructor → Subject:
+- This satisfies 3NF (Subject is a prime attribute, part of key {Student, Subject})
+- But it violates BCNF (Instructor is not a super key)</p>
+<hr>
+<h2>9. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>ER Diagrams</strong> — Practice drawing ER diagrams for real-world scenarios
+2. <strong>Normalization problems</strong> — Converting tables to 1NF, 2NF, 3NF, BCNF (guaranteed exam question)
+3. <strong>Functional Dependencies</strong> — Identifying partial and transitive dependencies
+4. <strong>Specialization vs Generalization</strong> — Definitions, diagrams, constraints
+5. <strong>Types of attributes and keys</strong> — Basic definitions</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define candidate key; What is a multi-valued attribute?; Name the types of relationships
+- <strong>5 marks:</strong> Explain 1NF with example; What is specialization and generalization?; Differentiate between partial and transitive dependency
+- <strong>10 marks:</strong> Draw an ER diagram for a university library system; Given a table, convert it to 1NF, 2NF, and 3NF; Explain BCNF with an example</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting that 1NF requires atomic values (no lists in cells)
+- ❌ Not identifying the primary key correctly in normalization problems
+- ❌ Confusing partial dependency (2NF issue) with transitive dependency (3NF issue)
+- ❌ Not drawing the ER diagram symbols correctly
+- ❌ Forgetting the difference between specialization (top-down) and generalization (bottom-up)</p>
+<hr>
+<h2>10. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I define entity, attribute, relationship, and key?</li>
+<li>[ ] Can I list all types of attributes (simple, composite, single-valued, multi-valued, derived)?</li>
+<li>[ ] Can I identify all types of keys (super key, candidate key, primary key, foreign key, alternate key, composite key)?</li>
+<li>[ ] Can I draw ER diagrams with all symbols (rectangle, oval, diamond, double oval, dashed oval)?</li>
+<li>[ ] Can I identify 1:1, 1:N, and M:N relationships?</li>
+<li>[ ] Can I explain specialization vs generalization with diagrams?</li>
+<li>[ ] Can I explain disjoint and overlapping constraints?</li>
+<li>[ ] Can I define functional dependency and identify trivial vs non-trivial, full vs partial, and transitive dependencies?</li>
+<li>[ ] Can I convert a table to 1NF, 2NF, 3NF, and BCNF with examples?</li>
+<li>[ ] Can I explain the data anomalies (insertion, update, deletion)?</li>
+<li>[ ] Can I differentiate between 3NF and BCNF?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

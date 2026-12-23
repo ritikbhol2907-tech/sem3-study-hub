@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5: 8086 Addressing Modes and Instruction Set, Computer Organization & Microprocessors</title>
+<meta name="description" content="8086 Addressing Modes and Instruction Set notes for Computer Organization & Microprocessors">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../computer-organization-microprocessors.html">Back to Computer Organization & Microprocessors</a></p><div class="prose"><h1>Unit 5: 8086 Addressing Modes and Instruction Set</h1>
+<p><strong>Course:</strong> Computer Organization &amp; Microprocessors (CTBL-PCC-304)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 08 Hours (20.0% of total)</p>
+<hr>
+<h2>1. Instruction Format in 8086</h2>
+<h3>1.1 General Format</h3>
+<p>An 8086 instruction consists of:</p>
+<pre><code>[Mnemonic], [Operand1], [Operand2]
+
+┌──────────┬───────────┬───────────┐
+│  Mnemonic│ Operand1  │ Operand2  │
+│(Opcode)  │           │           │
+└──────────┴───────────┴───────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mnemonic</strong></td>
+<td>Operation to perform (e.g., MOV, ADD)</td>
+</tr>
+<tr>
+<td><strong>Operand1</strong></td>
+<td>Destination operand</td>
+</tr>
+<tr>
+<td><strong>Operand2</strong></td>
+<td>Source operand</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 Instruction Length</h3>
+<ul>
+<li><strong>Minimum:</strong> 1 byte (MOV AL, 0FFH)</li>
+<li><strong>Maximum:</strong> 6 bytes (with segment override, ModR/M, displacement, and immediate)</li>
+</ul>
+<h3>1.3 Instruction Categories</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Number of Instructions</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Transfer</strong></td>
+<td>~35</td>
+<td>Move data between registers, memory, and I/O</td>
+</tr>
+<tr>
+<td><strong>Arithmetic</strong></td>
+<td>~30</td>
+<td>Add, subtract, multiply, divide</td>
+</tr>
+<tr>
+<td><strong>Bit Manipulation</strong></td>
+<td>~10</td>
+<td>AND, OR, NOT, shift, rotate</td>
+</tr>
+<tr>
+<td><strong>String</strong></td>
+<td>~8</td>
+<td>String operations (MOVS, CMPS, SCAS, LODS, STOS)</td>
+</tr>
+<tr>
+<td><strong>Program Transfer</strong></td>
+<td>~25</td>
+<td>Jumps, calls, interrupts</td>
+</tr>
+<tr>
+<td><strong>Machine Control</strong></td>
+<td>~5</td>
+<td>NOP, HALT, direction control</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>~150+</strong></td>
+<td>8086 instruction set</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Addressing Modes</h2>
+<h3>2.1 Overview</h3>
+<p><strong>Addressing modes</strong> define how the operand of an instruction is specified or located.</p>
+<pre><code>┌─────────────────────────────────────┐
+│       8086 Addressing Modes          │
+│                                     │
+│  1. Immediate                       │
+│  2. Register                        │
+│  3. Direct                          │
+│  4. Register Indirect               │
+│  5. Based Indexed (Relative)        │
+│  6. Based                          │
+│  7. Indexed                         │
+└─────────────────────────────────────┘
+</code></pre>
+<h3>2.2 Detailed Addressing Modes</h3>
+<p><strong>1. Immediate Addressing</strong></p>
+<p>The operand is specified directly in the instruction.</p>
+<pre><code>Syntax: MOV AX, 2000H
+        ADD BX, 05H
+
+Operand = Immediate value (constant)
+Execution: AX ← 2000H
+</code></pre>
+<p><strong>2. Register Addressing</strong></p>
+<p>The operand is in a register.</p>
+<pre><code>Syntax: MOV AX, BX
+        ADD AX, CX
+
+Operand = Register contents
+Execution: AX ← BX
+</code></pre>
+<p><strong>3. Direct Addressing</strong></p>
+<p>The effective address (EA) is specified directly in the instruction.</p>
+<pre><code>Syntax: MOV AX, [1234H]
+        MOV [2000H], BX
+
+EA = 1234H (within DS segment)
+Execution: AX ← DS:[1234H]
+Physical Address = DS × 10H + 1234H
+</code></pre>
+<p><strong>4. Register Indirect Addressing</strong></p>
+<p>The effective address is in a register.</p>
+<pre><code>Syntax: MOV AX, [BX]
+        MOV [SI], AX
+
+EA = BX (or SI, DI)
+Execution: AX ← DS:[BX]
+Physical Address = DS × 10H + BX
+</code></pre>
+<p><strong>5. Based Addressing</strong></p>
+<p>EA = Base register (BX or BP) + Displacement</p>
+<pre><code>Syntax: MOV AX, [BX + 0020H]
+        MOV AX, [BP + 0010H]
+
+EA = BX + 0020H (uses DS)
+EA = BP + 0010H (uses SS)
+Physical Address = DS × 10H + BX + 0020H
+</code></pre>
+<p><strong>6. Indexed Addressing</strong></p>
+<p>EA = Index register (SI or DI) + Displacement</p>
+<pre><code>Syntax: MOV AX, [SI + 0020H]
+        MOV [DI + 0010H], AX
+
+EA = SI + 0020H
+Execution: AX ← DS:[SI + 0020H]
+Physical Address = DS × 10H + SI + 0020H
+</code></pre>
+<p><strong>7. Based Indexed Addressing (Relative)</strong></p>
+<p>EA = Base register (BX or BP) + Index register (SI or DI) + Displacement</p>
+<pre><code>Syntax: MOV AX, [BX + SI + 0020H]
+        MOV AX, [BP + DI + 0010H]
+
+EA = BX + SI + 0020H (uses DS)
+EA = BP + DI + 0010H (uses SS)
+Physical Address = DS × 10H + BX + SI + 0020H
+</code></pre>
+<h3>2.3 Addressing Modes Summary Table</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Syntax</th>
+<th>Effective Address</th>
+<th>Register Used</th>
+<th>Segment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td>MOV AX, 2000H</td>
+<td>N/A (constant)</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>MOV AX, BX</td>
+<td>N/A (in register)</td>
+<td>BX</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>MOV AX, [1234H]</td>
+<td>1234H</td>
+<td>N/A</td>
+<td>DS</td>
+</tr>
+<tr>
+<td><strong>Register Indirect</strong></td>
+<td>MOV AX, [BX]</td>
+<td>BX</td>
+<td>BX, SI, DI</td>
+<td>DS</td>
+</tr>
+<tr>
+<td><strong>Based</strong></td>
+<td>MOV AX, [BX+20H]</td>
+<td>BX + 20H</td>
+<td>BX, BP</td>
+<td>DS or SS</td>
+</tr>
+<tr>
+<td><strong>Indexed</strong></td>
+<td>MOV AX, [SI+20H]</td>
+<td>SI + 20H</td>
+<td>SI, DI</td>
+<td>DS</td>
+</tr>
+<tr>
+<td><strong>Based Indexed</strong></td>
+<td>MOV AX, [BX+SI+20H]</td>
+<td>BX + SI + 20H</td>
+<td>BX + SI, BP + DI</td>
+<td>DS or SS</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Instruction Set Classification</h2>
+<h3>3.1 Data Transfer Instructions</h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MOV</strong></td>
+<td>Move data</td>
+<td>DST ← SRC</td>
+</tr>
+<tr>
+<td><strong>MOVX</strong></td>
+<td>Move with extended register</td>
+<td>DST ← SRC (with segment override)</td>
+</tr>
+<tr>
+<td><strong>PUSH</strong></td>
+<td>Push onto stack</td>
+<td>SP ← SP - 2, [SP] ← SRC</td>
+</tr>
+<tr>
+<td><strong>POP</strong></td>
+<td>Pop from stack</td>
+<td>DST ← [SP], SP ← SP + 2</td>
+</tr>
+<tr>
+<td><strong>XCHG</strong></td>
+<td>Exchange data</td>
+<td>DST ↔ SRC</td>
+</tr>
+<tr>
+<td><strong>XCHGW</strong></td>
+<td>Exchange with word</td>
+<td>DST ↔ SRC</td>
+</tr>
+<tr>
+<td><strong>PUSHF</strong></td>
+<td>Push flags</td>
+<td>SP ← SP - 2, [SP] ← FLAGS</td>
+</tr>
+<tr>
+<td><strong>POPF</strong></td>
+<td>Pop flags</td>
+<td>FLAGS ← [SP], SP ← SP + 2</td>
+</tr>
+<tr>
+<td><strong>PUSHW</strong></td>
+<td>Push word</td>
+<td>SP ← SP - 2, [SP] ← SRC</td>
+</tr>
+<tr>
+<td><strong>POPW</strong></td>
+<td>Pop word</td>
+<td>DST ← [SP], SP ← SP + 2</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">; MOV Examples
+MOV AX, 2000H      ; AX = 2000H
+MOV AX, BX         ; AX = BX
+MOV AX, [1234H]    ; AX = DS:[1234H]
+MOV [1234H], AX    ; DS:[1234H] = AX
+
+; PUSH/POP Examples
+MOV AX, 1234H
+PUSH AX            ; SP = SP - 2, [SP] = 1234H
+POP BX             ; BX = 1234H, SP = SP + 2
+
+; XCHG Examples
+MOV AX, 1000H
+MOV BX, 2000H
+XCHG AX, BX        ; AX = 2000H, BX = 1000H
+</code></pre>
+<h3>3.2 Arithmetic Instructions</h3>
+<h4>3.2.1 Addition</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ADD</strong></td>
+<td>Add</td>
+<td>DST ← DST + SRC</td>
+</tr>
+<tr>
+<td><strong>ADC</strong></td>
+<td>Add with Carry</td>
+<td>DST ← DST + SRC + CF</td>
+</tr>
+<tr>
+<td><strong>INC</strong></td>
+<td>Increment</td>
+<td>DST ← DST + 1</td>
+</tr>
+<tr>
+<td><strong>AAA</strong></td>
+<td>ASCII Adjust after Addition</td>
+<td>Adjust AL for BCD</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">MOV AX, 0020H
+MOV BX, 0030H
+ADD AX, BX         ; AX = 0020H + 0030H = 0050H
+
+; ADC with Carry
+MOV AX, 0020H
+MOV BX, 0030H
+ADC AX, BX         ; AX = AX + BX + Carry
+</code></pre>
+<h4>3.2.2 Subtraction</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SUB</strong></td>
+<td>Subtract</td>
+<td>DST ← DST - SRC</td>
+</tr>
+<tr>
+<td><strong>SBB</strong></td>
+<td>Subtract with Borrow</td>
+<td>DST ← DST - SRC - CF</td>
+</tr>
+<tr>
+<td><strong>DEC</strong></td>
+<td>Decrement</td>
+<td>DST ← DST - 1</td>
+</tr>
+<tr>
+<td><strong>CMP</strong></td>
+<td>Compare</td>
+<td>DST - SRC (flags set, no store)</td>
+</tr>
+<tr>
+<td><strong>DAS</strong></td>
+<td>Decimal Adjust after Subtraction</td>
+<td>Adjust AL for BCD</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">MOV AX, 0050H
+MOV BX, 0030H
+SUB AX, BX         ; AX = 0050H - 0030H = 0020H
+
+; CMP Example (sets flags)
+MOV AX, 0050H
+CMP AX, 0030H      ; Sets: ZF=0, SF=0, CF=0 (AX &gt; 30H)
+
+MOV AX, 0020H
+CMP AX, 0020H      ; Sets: ZF=1 (AX = 20H)
+</code></pre>
+<h4>3.2.3 Multiplication</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MUL</strong></td>
+<td>Unsigned Multiply</td>
+<td>DX:AX ← AX × SRC</td>
+</tr>
+<tr>
+<td><strong>IMUL</strong></td>
+<td>Signed Multiply</td>
+<td>DX:AX ← AX × SRC</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">; MUL Example
+MOV AX, 000FH      ; 15
+MOV BX, 0002H      ; 2
+MUL BX             ; DX:AX = 001E (30 decimal)
+; 15 × 2 = 30 = 1EH
+
+; IMUL Example (signed)
+MOV AX, 000AH      ; 10
+MOV BX, 0003H      ; 3
+IMUL BX            ; DX:AX = 001E (30 decimal)
+</code></pre>
+<h4>3.2.4 Division</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DIV</strong></td>
+<td>Unsigned Divide</td>
+<td>AX ÷ SRC, AL = quotient, AH = remainder</td>
+</tr>
+<tr>
+<td><strong>IDIV</strong></td>
+<td>Signed Divide</td>
+<td>AX ÷ SRC, AL = quotient, AH = remainder</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">; DIV Example
+MOV AX, 005EH      ; 94 decimal
+MOV BL, 05H        ; 5
+DIV BL             ; AL = 12 (94 ÷ 5), AH = 4 (remainder)
+
+; IDIV Example (signed)
+MOV AX, 00FAH      ; -6 (two's complement)
+MOV BL, 03H        ; 3
+IDIV BL            ; AL = -2, AH = 0 (-6 ÷ 3)
+</code></pre>
+<h3>3.3 Bit Manipulation Instructions</h3>
+<h4>3.3.1 Logical Instructions</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AND</strong></td>
+<td>Logical AND</td>
+<td>DST ← DST AND SRC</td>
+</tr>
+<tr>
+<td><strong>OR</strong></td>
+<td>Logical OR</td>
+<td>DST ← DST OR SRC</td>
+</tr>
+<tr>
+<td><strong>XOR</strong></td>
+<td>Logical Exclusive OR</td>
+<td>DST ← DST XOR SRC</td>
+</tr>
+<tr>
+<td><strong>NOT</strong></td>
+<td>Logical NOT</td>
+<td>DST ← NOT DST</td>
+</tr>
+<tr>
+<td><strong>NEG</strong></td>
+<td>Two's complement</td>
+<td>DST ← 0 - DST</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">MOV AX, 0FF00H     ; 1111 1111 0000 0000
+AND AX, 00FFH      ; 0000 0000 0000 0000 = 0000H
+; Masking: clears upper 8 bits
+
+MOV AX, 000FH      ; 0000 0000 0000 1111
+OR AX, 0F000H      ; 1111 0000 0000 1111 = F00FH
+; Setting bits
+
+MOV AX, 0AAH       ; 1010 1010
+NOT AX             ; 0101 0101 = 55H
+; Complement
+</code></pre>
+<h4>3.3.2 Shift Instructions</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SHL/SAL</strong></td>
+<td>Shift Left</td>
+<td>DST ← DST × 2</td>
+</tr>
+<tr>
+<td><strong>SHR</strong></td>
+<td>Shift Right</td>
+<td>DST ← DST ÷ 2</td>
+</tr>
+<tr>
+<td><strong>ROL</strong></td>
+<td>Rotate Left</td>
+<td>DST:MSB → LSB → DST</td>
+</tr>
+<tr>
+<td><strong>ROR</strong></td>
+<td>Rotate Right</td>
+<td>DST:LSB → MSB → DST</td>
+</tr>
+<tr>
+<td><strong>RCL</strong></td>
+<td>Rotate through Carry Left</td>
+<td>DST → CF → DST</td>
+</tr>
+<tr>
+<td><strong>RCR</strong></td>
+<td>Rotate through Carry Right</td>
+<td>CF → DST → CF</td>
+</tr>
+<tr>
+<td><strong>SHRD</strong></td>
+<td>Shift Right Double</td>
+<td>DST:MSB ← SRC:MSB</td>
+</tr>
+<tr>
+<td><strong>SHLD</strong></td>
+<td>Shift Left Double</td>
+<td>DST:LSB ← SRC:LSB</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">MOV AX, 0001H      ; 0000 0000 0000 0001
+SHL AX             ; 0000 0000 0000 0010 = 0002H
+; Equivalent to multiplying by 2
+
+MOV AX, 0008H      ; 0000 0000 0000 1000
+SHR AX             ; 0000 0000 0000 0100 = 0004H
+; Equivalent to dividing by 2
+
+MOV AX, 0001H      ; 0000 0000 0000 0001
+ROL AX             ; 0000 0000 0000 0010 = 0002H
+ROR AX             ; 0000 0000 0000 0001 = 0001H (back to original)
+</code></pre>
+<h3>3.4 Program Transfer Instructions</h3>
+<h4>3.4.1 Unconditional Jumps</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JMP</strong></td>
+<td>Unconditional jump</td>
+<td>Any address</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">JMP START          ; Jump to label START
+JMP [BX]           ; Jump to address in BX
+JMP 1234H          ; Jump to absolute address
+</code></pre>
+<h4>3.4.2 Conditional Jumps</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Condition</th>
+<th>Flags</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>JE/JZ</strong></td>
+<td>Jump if equal/zero</td>
+<td>ZF = 1</td>
+</tr>
+<tr>
+<td><strong>JNE/JNZ</strong></td>
+<td>Jump if not equal/non-zero</td>
+<td>ZF = 0</td>
+</tr>
+<tr>
+<td><strong>JB/JNAE</strong></td>
+<td>Jump if below/not above or equal</td>
+<td>CF = 1</td>
+</tr>
+<tr>
+<td><strong>JAE/JNB</strong></td>
+<td>Jump if above or equal/not below</td>
+<td>CF = 0</td>
+</tr>
+<tr>
+<td><strong>JC</strong></td>
+<td>Jump if carry</td>
+<td>CF = 1</td>
+</tr>
+<tr>
+<td><strong>JNC</strong></td>
+<td>Jump if no carry</td>
+<td>CF = 0</td>
+</tr>
+<tr>
+<td><strong>JO</strong></td>
+<td>Jump if overflow</td>
+<td>OF = 1</td>
+</tr>
+<tr>
+<td><strong>JNO</strong></td>
+<td>Jump if no overflow</td>
+<td>OF = 0</td>
+</tr>
+<tr>
+<td><strong>JS</strong></td>
+<td>Jump if sign</td>
+<td>SF = 1</td>
+</tr>
+<tr>
+<td><strong>JNS</strong></td>
+<td>Jump if not sign</td>
+<td>SF = 0</td>
+</tr>
+<tr>
+<td><strong>JPE/JPO</strong></td>
+<td>Jump if parity even/odd</td>
+<td>PF = 1/PF = 0</td>
+</tr>
+<tr>
+<td><strong>JCXZ</strong></td>
+<td>Jump if CX = 0</td>
+<td>CX = 0</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">MOV AX, 10H
+CMP AX, 10H
+JE EQUAL           ; Jump if ZF = 1 (AX = 10H)
+JMP NOT_EQUAL
+
+EQUAL:
+    ; AX = 10H
+    JMP DONE
+
+NOT_EQUAL:
+    ; AX ≠ 10H
+
+DONE:
+    ; Continue
+</code></pre>
+<h4>3.4.3 Loop Instructions</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LOOP</strong></td>
+<td>Loop while CX ≠ 0</td>
+<td>CX ← CX - 1, jump if CX ≠ 0</td>
+</tr>
+<tr>
+<td><strong>LOOPE/LOOPZ</strong></td>
+<td>Loop while equal/zero</td>
+<td>CX ← CX - 1, jump if CX ≠ 0 AND ZF = 1</td>
+</tr>
+<tr>
+<td><strong>LOOPNE/LOOPNZ</strong></td>
+<td>Loop while not equal/non-zero</td>
+<td>CX ← CX - 1, jump if CX ≠ 0 AND ZF = 0</td>
+</tr>
+<tr>
+<td><strong>JECXZ</strong></td>
+<td>Jump if ECX = 0</td>
+<td>80386+ only</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">MOV CX, 05H       ; Count = 5
+MOV AX, 0000H     ; Accumulator = 0
+
+LOOP_START:
+    INC AX        ; AX = AX + 1
+    LOOP LOOP_START  ; Decrement CX, jump if CX ≠ 0
+; After loop: AX = 0005H
+</code></pre>
+<h4>3.4.4 Call and Return</h4>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CALL</strong></td>
+<td>Call procedure</td>
+<td>Push IP, jump to procedure</td>
+</tr>
+<tr>
+<td><strong>RET</strong></td>
+<td>Return from procedure</td>
+<td>Pop IP</td>
+</tr>
+<tr>
+<td><strong>RETF</strong></td>
+<td>Return far (with CS)</td>
+<td>Pop IP and CS</td>
+</tr>
+<tr>
+<td><strong>RETI</strong></td>
+<td>Return from interrupt</td>
+<td>Pop IP, restore flags</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">; Procedure definition
+SUM_PROC:
+    PUSH BP
+    MOV BP, SP
+    MOV AX, [BP+4]
+    ADD AX, [BP+6]
+    MOV SP, BP
+    POP BP
+    RET
+
+; Calling the procedure
+MOV AX, 10H
+MOV BX, 20H
+CALL SUM_PROC
+; AX = 30H (10H + 20H)
+</code></pre>
+<h3>3.5 String Instructions</h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MOVS</strong></td>
+<td>Move string</td>
+<td>ES:[DI] ← DS:[SI]</td>
+</tr>
+<tr>
+<td><strong>MOVSW</strong></td>
+<td>Move string word</td>
+<td>ES:[DI] ← DS:[SI], DI/SI ± 2</td>
+</tr>
+<tr>
+<td><strong>MOVSB</strong></td>
+<td>Move string byte</td>
+<td>ES:[DI] ← DS:[SI], DI/SI ± 1</td>
+</tr>
+<tr>
+<td><strong>CMPS</strong></td>
+<td>Compare string</td>
+<td>DS:[SI] - ES:[DI]</td>
+</tr>
+<tr>
+<td><strong>CMPSW</strong></td>
+<td>Compare string word</td>
+<td>DS:[SI] - ES:[DI], flags updated</td>
+</tr>
+<tr>
+<td><strong>CMPSB</strong></td>
+<td>Compare string byte</td>
+<td>DS:[SI] - ES:[DI], flags updated</td>
+</tr>
+<tr>
+<td><strong>SCAS</strong></td>
+<td>Scan string</td>
+<td>AL - ES:[DI]</td>
+</tr>
+<tr>
+<td><strong>LODS</strong></td>
+<td>Load string</td>
+<td>AL ← DS:[SI] (byte) or AX ← DS:[SI] (word)</td>
+</tr>
+<tr>
+<td><strong>STOS</strong></td>
+<td>Store string</td>
+<td>ES:[DI] ← AL (byte) or AX (word)</td>
+</tr>
+<tr>
+<td><strong>SCASW</strong></td>
+<td>Scan string word</td>
+<td>AL - ES:[DI], DI ± 2</td>
+</tr>
+<tr>
+<td><strong>SCASB</strong></td>
+<td>Scan string byte</td>
+<td>AL - ES:[DI], DI ± 1</td>
+</tr>
+<tr>
+<td><strong>LODSW</strong></td>
+<td>Load string word</td>
+<td>AX ← DS:[SI], SI ± 2</td>
+</tr>
+<tr>
+<td><strong>LODSB</strong></td>
+<td>Load string byte</td>
+<td>AL ← DS:[SI], SI ± 1</td>
+</tr>
+<tr>
+<td><strong>STOSW</strong></td>
+<td>Store string word</td>
+<td>ES:[DI] ← AX, DI ± 2</td>
+</tr>
+<tr>
+<td><strong>STOSB</strong></td>
+<td>Store string byte</td>
+<td>ES:[DI] ← AL, DI ± 1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>String Instructions with Repeat Prefix:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Prefix</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>REP</strong></td>
+<td>Repeat while true</td>
+<td>CX ≠ 0 → repeat, CX ← CX - 1</td>
+</tr>
+<tr>
+<td><strong>REPE/REPZ</strong></td>
+<td>Repeat while equal/zero</td>
+<td>CX ≠ 0 AND ZF = 1</td>
+</tr>
+<tr>
+<td><strong>REPNE/REPNZ</strong></td>
+<td>Repeat while not equal/non-zero</td>
+<td>CX ≠ 0 AND ZF = 0</td>
+</tr>
+<tr>
+<td><strong>REPNES</strong></td>
+<td>Repeat while not equal string</td>
+<td>For SCAS, CMPS</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">; Example: Copy 10 bytes from DS:[1000H] to ES:[2000H]
+MOV SI, 1000H        ; Source index
+MOV DI, 2000H        ; Destination index
+MOV CX, 000AH        ; Count = 10 bytes
+CLD                  ; Clear direction flag (increment)
+REP MOVSB            ; Repeat MOVS CX times
+
+; Example: Set 100 bytes to 00H at ES:[3000H]
+MOV DI, 3000H        ; Destination index
+MOV AL, 00H          ; Value to store
+MOV CX, 0064H        ; Count = 100 bytes
+REP STOSB            ; Repeat STOS CX times
+</code></pre>
+<h3>3.6 Machine Control Instructions</h3>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Description</th>
+<th>Operation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NOP</strong></td>
+<td>No operation</td>
+<td>Do nothing (1 cycle)</td>
+</tr>
+<tr>
+<td><strong>HLT</strong></td>
+<td>Halt</td>
+<td>Stop execution (await interrupt)</td>
+</tr>
+<tr>
+<td><strong>WAIT</strong></td>
+<td>Wait</td>
+<td>Wait for TEST pin</td>
+</tr>
+<tr>
+<td><strong>CLC</strong></td>
+<td>Clear carry</td>
+<td>CF = 0</td>
+</tr>
+<tr>
+<td><strong>STC</strong></td>
+<td>Set carry</td>
+<td>CF = 1</td>
+</tr>
+<tr>
+<td><strong>CMC</strong></td>
+<td>Complement carry</td>
+<td>CF = NOT CF</td>
+</tr>
+<tr>
+<td><strong>CLD</strong></td>
+<td>Clear direction</td>
+<td>DF = 0 (SI/DI increment)</td>
+</tr>
+<tr>
+<td><strong>STD</strong></td>
+<td>Set direction</td>
+<td>DF = 1 (SI/DI decrement)</td>
+</tr>
+<tr>
+<td><strong>CLI</strong></td>
+<td>Clear interrupt</td>
+<td>IF = 0 (disable maskable interrupts)</td>
+</tr>
+<tr>
+<td><strong>STI</strong></td>
+<td>Set interrupt</td>
+<td>IF = 1 (enable maskable interrupts)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">NOP                ; Wait 1 cycle
+HLT                ; Halt CPU
+CLC                ; Clear carry flag
+CLD                ; Clear direction flag (forward)
+STI                ; Enable interrupts
+</code></pre>
+<hr>
+<h2>4. Program Examples</h2>
+<h3>4.1 Find Largest of 5 Numbers</h3>
+<pre><code class="language-assembly">; Find largest of 5 numbers starting at DS:1000H
+MOV SI, 1000H      ; Point to first number
+MOV CX, 0004H      ; 4 comparisons
+MOV AX, [SI]       ; AX = first number (assume it's the largest)
+
+LOOP_START:
+    INC SI         ; Point to next number
+    MOV BX, [SI]   ; BX = current number
+    CMP AX, BX     ; Compare AX with current
+    JAE SKIP       ; If AX &gt;= BX, skip
+    MOV AX, BX     ; AX = BX (new largest)
+
+SKIP:
+    LOOP LOOP_START; Decrement CX, loop if not zero
+    ; AX = largest number
+    HLT
+</code></pre>
+<h3>4.2 Find Largest of 5 Numbers (Alternative)</h3>
+<pre><code class="language-assembly">MOV SI, 1000H
+MOV CX, 0004H
+MOV AX, [SI]
+MOV BX, [SI]
+
+L1: INC SI
+    CMP AX, [SI]
+    JAE L2
+    MOV BX, [SI]
+
+L2: LOOP L1
+    ; BX = largest number
+    HLT
+</code></pre>
+<h3>4.3 Count Even and Odd Numbers</h3>
+<pre><code class="language-assembly">; Count even and odd numbers in a block of 10 numbers starting at 1000H
+MOV SI, 1000H      ; Source pointer
+MOV CX, 000AH      ; Count = 10
+MOV BX, 0000H      ; Even count
+MOV DX, 0000H      ; Odd count
+
+COUNT_LOOP:
+    MOV AL, [SI]   ; Get number
+    TEST AL, 01H   ; Check LSB
+    JZ IS_EVEN     ; If zero, it's even
+    INC DX         ; Increment odd count
+    JMP NEXT
+
+IS_EVEN:
+    INC BX         ; Increment even count
+
+NEXT:
+    INC SI         ; Point to next
+    LOOP COUNT_LOOP
+    ; BX = even count, DX = odd count
+    HLT
+</code></pre>
+<h3>4.4 Bubble Sort</h3>
+<pre><code class="language-assembly">; Bubble sort 10 numbers starting at DS:1000H
+MOV SI, 1000H      ; Source pointer
+MOV CX, 0009H      ; Outer loop count (n-1)
+
+OUTER_LOOP:
+    MOV DI, CX     ; Inner loop count
+    MOV BX, SI     ; Point to current position
+
+INNER_LOOP:
+    MOV AX, [BX]   ; Get current element
+    CMP AX, [BX+1] ; Compare with next
+    JLE NO_SWAP    ; If already in order, no swap
+    XCHG AX, [BX+1] ; Swap
+    MOV [BX], AX
+
+NO_SWAP:
+    INC BX         ; Move to next pair
+    DEC DI         ; Decrement inner count
+    JNZ INNER_LOOP ; Loop if not done
+    INC SI         ; Move to next position
+    DEC CX         ; Decrement outer count
+    JNZ OUTER_LOOP ; Loop if not done
+    ; Array is now sorted
+    HLT
+</code></pre>
+<h3>4.5 Sum of N Numbers</h3>
+<pre><code class="language-assembly">; Sum of N numbers starting at 1000H, N = 10
+MOV SI, 1000H      ; Pointer to numbers
+MOV CX, 000AH      ; Count = 10
+MOV AX, 0000H      ; Sum = 0
+
+SUM_LOOP:
+    ADD AX, [SI]   ; Add current number to sum
+    INC SI         ; Point to next
+    LOOP SUM_LOOP  ; Decrement CX, loop if not zero
+    ; AX = sum of all numbers
+    HLT
+</code></pre>
+<h3>4.6 String Copy Using REP MOVSB</h3>
+<pre><code class="language-assembly">; Copy 50 bytes from 1000H to 2000H
+MOV SI, 1000H      ; Source address
+MOV DI, 2000H      ; Destination address
+MOV CX, 0032H      ; 50 bytes in hex
+CLD                ; Clear direction flag (forward)
+REP MOVSB          ; Repeat copy CX times
+; 50 bytes copied from DS:[1000H] to ES:[2000H]
+</code></pre>
+<h3>4.7 String Search</h3>
+<pre><code class="language-assembly">; Search for byte value in a string
+MOV SI, 1000H      ; String starts at 1000H
+MOV CX, 000AH      ; String length = 10
+MOV AL, 42H        ; Value to search (ASCII 'B')
+CLD                ; Clear direction flag
+
+SEARCH:
+    LODSB          ; Load byte from DS:[SI] into AL
+    CMP AL, 42H    ; Compare with search value
+    JE FOUND       ; If found, jump to FOUND
+    DEC CX         ; Decrement count
+    JNZ SEARCH     ; Continue if not end
+    ; Not found
+
+FOUND:
+    ; SI points to found byte
+    HLT
+</code></pre>
+<hr>
+<h2>5. Solved Examples</h2>
+<p><strong>Example 1:</strong> Explain the addressing mode used in the following instructions:
+1. MOV AX, 2000H
+2. MOV AX, [BX]
+3. MOV AX, [1234H]
+4. MOV AX, [BX + SI + 10H]</p>
+<p><strong>Solution:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Addressing Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MOV AX, 2000H</td>
+<td>Immediate</td>
+</tr>
+<tr>
+<td>MOV AX, [BX]</td>
+<td>Register Indirect</td>
+</tr>
+<tr>
+<td>MOV AX, [1234H]</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td>MOV AX, [BX + SI + 10H]</td>
+<td>Based Indexed (Relative)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example 2:</strong> Find the largest of 3 numbers stored at 2000H, 2001H, and 2002H.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-assembly">MOV SI, 2000H
+MOV AX, [SI]       ; AX = 2000H
+MOV BX, [SI+1]     ; BX = 2001H
+MOV CX, [SI+2]     ; CX = 2002H
+
+CMP AX, BX
+JAE CHECK_CX
+MOV AX, BX
+
+CHECK_CX:
+CMP AX, CX
+JAE DONE
+MOV AX, CX
+
+DONE:
+    ; AX = largest number
+    HLT
+</code></pre>
+<p><strong>Example 3:</strong> Write a program to reverse a string of 5 characters.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-assembly">; String: &quot;HELLO&quot; at DS:1000H
+; Reverse at ES:2000H
+MOV SI, 1004H      ; Start from end (1000H + 4)
+MOV DI, 2000H      ; Destination start
+MOV CX, 0005H      ; 5 characters
+
+REVERSE_LOOP:
+    MOV AL, [SI]   ; Get character
+    MOV [DI], AL   ; Store at destination
+    DEC SI         ; Move backwards in source
+    INC DI         ; Move forwards in destination
+    LOOP REVERSE_LOOP
+    ; Reversed string at ES:2000H
+</code></pre>
+<p><strong>Example 4:</strong> Explain the difference between SHL and ROL instructions.</p>
+<p><strong>Solution:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Type</th>
+<th>Operation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SHL</strong></td>
+<td>Shift left</td>
+<td>DST ← DST × 2</td>
+<td>MSB goes to CF, LSB gets 0</td>
+</tr>
+<tr>
+<td><strong>ROL</strong></td>
+<td>Rotate left</td>
+<td>DST:MSB → LSB → DST</td>
+<td>MSB wraps around to LSB</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-assembly">; SHL Example
+MOV AL, 80H        ; 1000 0000
+SHL AL             ; 0000 0000 (CF = 1)
+
+; ROL Example  
+MOV AL, 80H        ; 1000 0000
+ROL AL             ; 0000 0001 (CF = 1, MSB wrapped to LSB)
+</code></pre>
+<hr>
+<h2>6. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Addressing modes</strong> — All 7 modes with examples (guaranteed question)
+2. <strong>Data transfer instructions</strong> — MOV, PUSH, POP, XCHG
+3. <strong>Arithmetic instructions</strong> — ADD, SUB, MUL, DIV with flag effects
+4. <strong>String instructions</strong> — MOVS, CMPS, SCAS, LODS, STOS with REP
+5. <strong>Program transfer</strong> — JMP, conditional jumps, CALL, RET, LOOP
+6. <strong>Assembly programs</strong> — Find largest, sum, sort, string operations</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define immediate addressing; What does MOV instruction do?; Define string instructions
+- <strong>5 marks:</strong> Explain all addressing modes; Explain arithmetic and logical instructions; Explain string operations with examples
+- <strong>10 marks:</strong> Explain 8086 instruction set with classification; Write assembly programs (largest number, sum, sorting, string copy)</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing different addressing modes
+- ❌ Not mentioning which register is used in each addressing mode
+- ❌ Forgetting that MUL and DIV affect flags
+- ❌ Not understanding the difference between SHL and ROL
+- ❌ Forgetting the segment register used in each addressing mode
+- ❌ Not mentioning that string instructions need REP prefix for repetition
+- ❌ Confusing JE (jump equal) with JNE (jump not equal)</p>
+<hr>
+<h2>7. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain all 7 addressing modes with examples?</li>
+<li>[ ] Can I identify the addressing mode of any instruction?</li>
+<li>[ ] Can I calculate physical addresses for different addressing modes?</li>
+<li>[ ] Can I explain all data transfer instructions (MOV, PUSH, POP, XCHG)?</li>
+<li>[ ] Can I explain all arithmetic instructions (ADD, SUB, MUL, DIV, INC, DEC)?</li>
+<li>[ ] Can I explain all logical instructions (AND, OR, XOR, NOT, CMP)?</li>
+<li>[ ] Can I explain shift and rotate instructions (SHL, SHR, ROL, ROR)?</li>
+<li>[ ] Can I explain string instructions (MOVS, CMPS, SCAS, LODS, STOS)?</li>
+<li>[ ] Can I use REP prefix with string instructions?</li>
+<li>[ ] Can I explain conditional jumps (JE, JNE, JB, JAE, JC, JNC)?</li>
+<li>[ ] Can I explain unconditional jumps (JMP, CALL, RET)?</li>
+<li>[ ] Can I explain loop instructions (LOOP, LOOPE, LOOPNE)?</li>
+<li>[ ] Can I write program to find largest of N numbers?</li>
+<li>[ ] Can I write program to find smallest of N numbers?</li>
+<li>[ ] Can I write program to sum N numbers?</li>
+<li>[ ] Can I write program to reverse a string?</li>
+<li>[ ] Can I write program for bubble sort?</li>
+<li>[ ] Can I write program to count even and odd numbers?</li>
+<li>[ ] Can I write program for string copy?</li>
+<li>[ ] Can I write program for string search?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

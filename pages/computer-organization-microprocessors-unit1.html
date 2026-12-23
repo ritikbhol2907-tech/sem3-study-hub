@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 1: Computer Organization and Architecture, Computer Organization & Microprocessors</title>
+<meta name="description" content="Computer Organization and Architecture notes for Computer Organization & Microprocessors">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../computer-organization-microprocessors.html">Back to Computer Organization & Microprocessors</a></p><div class="prose"><h1>Unit 1: Computer Organization &amp; Architecture</h1>
+<p><strong>Course:</strong> Computer Organization &amp; Microprocessors (CTBL-PCC-304)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 15 Hours (37.5% of total)</p>
+<hr>
+<h2>1. Fundamental Components of Computer Systems</h2>
+<h3>1.1 Overview</h3>
+<p>A <strong>computer system</strong> is an interconnected set of components that work together to accept input, process data, produce output, and store results.</p>
+<p><strong>Basic Components:</strong>
+1. <strong>Input Devices</strong> — Accept data from the outside world
+2. <strong>Output Devices</strong> — Display or deliver results
+3. <strong>Main Memory</strong> — Stores data and instructions temporarily
+4. <strong>ALU (Arithmetic and Logic Unit)</strong> — Performs calculations and comparisons
+5. <strong>CU (Control Unit)</strong> — Directs operations of the computer
+6. <strong>System Bus</strong> — Communicates data between components</p>
+<h3>1.2 Input Devices</h3>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keyboard</td>
+<td>Typing input</td>
+<td>General data entry</td>
+</tr>
+<tr>
+<td>Mouse</td>
+<td>Pointing device</td>
+<td>GUI navigation</td>
+</tr>
+<tr>
+<td>Scanner</td>
+<td>Optical input</td>
+<td>Document digitization</td>
+</tr>
+<tr>
+<td>Microphone</td>
+<td>Audio input</td>
+<td>Voice recognition</td>
+</tr>
+<tr>
+<td>Webcam</td>
+<td>Video input</td>
+<td>Video conferencing</td>
+</tr>
+<tr>
+<td>Touchscreen</td>
+<td>Direct touch input</td>
+<td>Mobile devices, kiosks</td>
+</tr>
+<tr>
+<td>Biometric Scanner</td>
+<td>Fingerprint/iris</td>
+<td>Security access</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 Output Devices</h3>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Description</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monitor</td>
+<td>Visual display</td>
+<td>User interface</td>
+</tr>
+<tr>
+<td>Printer</td>
+<td>Hard copy output</td>
+<td>Documents, images</td>
+</tr>
+<tr>
+<td>Speaker</td>
+<td>Audio output</td>
+<td>Sound, notifications</td>
+</tr>
+<tr>
+<td>Plotter</td>
+<td>Large format printing</td>
+<td>Engineering drawings</td>
+</tr>
+<tr>
+<td>Projector</td>
+<td>Display projection</td>
+<td>Presentations</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 System Bus Architecture</h3>
+<p>A <strong>bus</strong> is a communication pathway that transfers data between components inside a computer.</p>
+<p><strong>Types of Buses:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Bus Type</th>
+<th>Purpose</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Bus</strong></td>
+<td>Carries data between CPU, memory, I/O</td>
+<td>Bidirectional</td>
+</tr>
+<tr>
+<td><strong>Address Bus</strong></td>
+<td>Carries memory addresses from CPU</td>
+<td>Unidirectional (CPU → others)</td>
+</tr>
+<tr>
+<td><strong>Control Bus</strong></td>
+<td>Carries control signals (read, write, interrupt)</td>
+<td>Bidirectional</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bus Width and Bandwidth:</strong>
+- <strong>Address Bus Width</strong> determines the maximum addressable memory
+- <strong>Data Bus Width</strong> determines the amount of data transferred per cycle
+- <strong>Bus Speed</strong> (MHz or GHz) determines how fast data is transferred</p>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│                    CPU                                │
+│  ┌──────┐  ┌──────┐  ┌──────────┐  ┌────────────┐  │
+│  │ CU   │  │ ALU  │  │ Registers │  │  Control   │  │
+│  │      │  │      │  │          │  │  Logic     │  │
+│  └──────┘  └──────┘  └──────────┘  └────────────┘  │
+│         ║         ║           ║           ║          │
+│         └─────────┴───────────┴───────────┘          │
+│                    System Bus                         │
+└─────────────────────────────────────────────────────┘
+         ║               ║              ║
+┌────────┴───────┐  ┌────┴──────┐   ┌──┴──────────┐
+│  Main Memory   │  │  I/O Ctrl │   │  I/O Devices │
+│  (RAM/ROM)     │  │  (Interfaces)│ │  (Keyboard,  │
+└────────────────┘  └─────────────┘  │  Monitor)    │
+                                      └──────────────┘
+</code></pre>
+<p><strong>Addressable Memory:</strong>
+- 20-bit address bus → 2^20 = 1 MB
+- 32-bit address bus → 2^32 = 4 GB
+- 64-bit address bus → 2^64 = 16 EB (exabytes)</p>
+<hr>
+<h2>2. Arithmetic and Logic Unit (ALU)</h2>
+<h3>2.1 Introduction</h3>
+<p>The <strong>ALU</strong> is the core computational unit of the CPU. It performs all arithmetic and logical operations on data.</p>
+<h3>2.2 Basic Operations</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Operations</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Arithmetic</strong></td>
+<td>Addition, Subtraction, Multiplication, Division</td>
+<td>A + B, A - B, A × B, A ÷ B</td>
+</tr>
+<tr>
+<td><strong>Logical</strong></td>
+<td>AND, OR, NOT, XOR, NAND, NOR</td>
+<td>A ∧ B, A ∨ B, ¬A, A ⊕ B</td>
+</tr>
+<tr>
+<td><strong>Bit Manipulation</strong></td>
+<td>Shift, Rotate, Compare</td>
+<td>A &lt;&lt; 1, A &gt;&gt; 1, A ≪ n, A ≫ n</td>
+</tr>
+<tr>
+<td><strong>Comparison</strong></td>
+<td>Equality, Greater than, Less than</td>
+<td>A = B, A &gt; B, A &lt; B</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 ALU Data Path</h3>
+<pre><code>                    ┌─────────────────┐
+  Input A ─────────►│                 │
+                    │                 │
+  Input B ─────────►│      ALU       │────► Result Output
+                    │                 │
+  Control Signals ─►│ (Add, Sub,    │
+                    │  AND, OR, XOR)  │
+                    └─────────────────┘
+</code></pre>
+<p><strong>Key Registers in ALU:</strong>
+- <strong>Accumulator (ACC)</strong> — Holds intermediate results
+- <strong>Registers A and B</strong> — Hold operands
+- <strong>Flag Register</strong> — Stores status flags (Zero, Carry, Overflow, Sign)</p>
+<h3>2.4 Flag Register</h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Name</th>
+<th>Set When</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Z</strong></td>
+<td>Zero</td>
+<td>Result is zero</td>
+<td>5 - 5 = 0 → Z = 1</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>Carry</td>
+<td>Carry out of MSB</td>
+<td>255 + 1 = 0, C = 1</td>
+</tr>
+<tr>
+<td><strong>V</strong></td>
+<td>Overflow</td>
+<td>Signed arithmetic overflow</td>
+<td>127 + 1 = -128 (8-bit)</td>
+</tr>
+<tr>
+<td><strong>S</strong></td>
+<td>Sign</td>
+<td>MSB of result is 1</td>
+<td>Negative result → S = 1</td>
+</tr>
+<tr>
+<td><strong>H</strong></td>
+<td>Half Carry</td>
+<td>Carry from bit 3 to bit 4</td>
+<td>Used in BCD arithmetic</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Control Unit</h2>
+<h3>3.1 Introduction</h3>
+<p>The <strong>Control Unit (CU)</strong> is the brain of the CPU. It directs the operation of the processor by generating control signals that coordinate all activities.</p>
+<p><strong>Functions:</strong>
+1. Fetch instructions from memory
+2. Decode instructions
+3. Execute instructions by controlling ALU and registers
+4. Manage data flow between CPU and memory/I/O</p>
+<h3>3.2 Hardwired Control Unit</h3>
+<p>A <strong>hardwired control unit</strong> uses fixed logic circuits (gates, flip-flops, decoders) to generate control signals. It is fast but not flexible.</p>
+<p><strong>Structure:</strong></p>
+<pre><code>┌─────────────────────────────────────┐
+│          Hardwired Control          │
+│                                     │
+│  Instruction → Decoder → Logic     │
+│   Register   → Circuit   → Gates   │
+│                                     │
+│  Machine Cycle State → Timing      │
+│                        Signals     │
+└─────────────────────────────────────┘
+</code></pre>
+<p><strong>Advantages:</strong>
+- Faster execution (no memory access for microcode)
+- Simpler timing</p>
+<p><strong>Disadvantages:</strong>
+- Inflexible — difficult to modify or extend
+- Complex design for CISC processors
+- Expensive to change</p>
+<h3>3.3 Microprogrammed Control Unit</h3>
+<p>A <strong>microprogrammed control unit</strong> stores control signals as microinstructions in a control memory (Control ROM). Each machine instruction is implemented as a sequence of microinstructions.</p>
+<p><strong>Structure:</strong></p>
+<pre><code>┌─────────────────────────────────────┐
+│       Microprogrammed Control       │
+│                                     │
+│  Instruction → Microcode Fetch      │
+│   Register   → Microprogram Counter  │
+│               → Control ROM          │
+│               → Microinstruction     │
+│                  Register            │
+│               → Control Signals      │
+└─────────────────────────────────────┘
+</code></pre>
+<p><strong>Components:</strong>
+| Component | Description |
+|-----------|-------------|
+| <strong>Microprogram Counter (μPC)</strong> | Points to the next microinstruction |
+| <strong>Control Memory (ROM)</strong> | Stores all microinstructions |
+| <strong>Microinstruction Register (μIR)</strong> | Holds the current microinstruction |
+| <strong>Control Logic</strong> | Decodes microinstruction fields into control signals |
+| <strong>Next Address Logic</strong> | Determines the address of the next microinstruction |</p>
+<p><strong>Advantages:</strong>
+- Flexible — easy to modify or add instructions
+- Simpler design for complex instruction sets
+- Easier to debug</p>
+<p><strong>Disadvantages:</strong>
+- Slower execution (extra memory access for microcode)
+- More complex timing</p>
+<h3>3.4 Hardwired vs Microprogrammed</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Hardwired</th>
+<th>Microprogrammed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Faster</td>
+<td>Slower</td>
+</tr>
+<tr>
+<td><strong>Flexibility</strong></td>
+<td>Rigid</td>
+<td>Flexible</td>
+</tr>
+<tr>
+<td><strong>Design Complexity</strong></td>
+<td>Complex for CISC</td>
+<td>Simpler for CISC</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Higher for complex ISAs</td>
+<td>Lower for complex ISAs</td>
+</tr>
+<tr>
+<td><strong>Used In</strong></td>
+<td>RISC processors</td>
+<td>CISC processors (8086)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Machine Instructions and Addressing Modes</h2>
+<h3>4.1 Instruction Format</h3>
+<p>A machine instruction consists of:</p>
+<pre><code>┌────────────────┬──────────────────┬──────────┐
+│   Opcode       │   Address Field  │  Other   │
+│ (Operation)    │   (Operand)      │  Fields  │
+│ 1 byte         │  1-3 bytes       │  (flags, │
+│                │                  │  mode)   │
+└────────────────┴──────────────────┴──────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Opcode</strong></td>
+<td>Specifies the operation to be performed</td>
+</tr>
+<tr>
+<td><strong>Address Field</strong></td>
+<td>Specifies the operand's location (memory, register, or I/O)</td>
+</tr>
+<tr>
+<td><strong>Mode/Flag</strong></td>
+<td>Specifies addressing mode or other information</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Addressing Modes</h3>
+<p>Addressing modes determine <strong>how</strong> the operand is located or specified.</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Description</th>
+<th>Syntax</th>
+<th>Effective Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td>Operand is specified directly</td>
+<td><code>MOV A, #5</code></td>
+<td>Operand value = 5</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>Address field contains the operand's address</td>
+<td><code>MOV A, 2000H</code></td>
+<td>EA = 2000H</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>Address field points to a memory location containing the operand's address</td>
+<td><code>MOV A, (2000H)</code></td>
+<td>EA = Memory[2000H]</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>Operand is in a register</td>
+<td><code>MOV A, R1</code></td>
+<td>EA = Register R1</td>
+</tr>
+<tr>
+<td><strong>Register Indirect</strong></td>
+<td>Register contains the address of the operand</td>
+<td><code>MOV A, (R1)</code></td>
+<td>EA = Contents of R1</td>
+</tr>
+<tr>
+<td><strong>Displacement</strong></td>
+<td>EA = Base register + Address field</td>
+<td><code>MOV A, 100(R1)</code></td>
+<td>EA = R1 + 100</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Detailed Examples:</strong></p>
+<p><strong>1. Immediate Addressing:</strong></p>
+<pre><code>Instruction: ADD A, #20H
+Operation: A ← A + 20H
+The value 20H is the operand itself.
+</code></pre>
+<p><strong>2. Direct Addressing:</strong></p>
+<pre><code>Instruction: LOAD A, 2000H
+Operation: A ← Memory[2000H]
+The address 2000H contains the operand.
+</code></pre>
+<p><strong>3. Indirect Addressing:</strong></p>
+<pre><code>Instruction: LOAD A, (2000H)
+Operation: EA = Memory[2000H]; A ← Memory[EA]
+The address 2000H contains the address of the operand.
+</code></pre>
+<p><strong>4. Register Addressing:</strong></p>
+<pre><code>Instruction: ADD A, B
+Operation: A ← A + B
+Operands are in registers A and B.
+</code></pre>
+<p><strong>5. Register Indirect Addressing:</strong></p>
+<pre><code>Instruction: LOAD A, (R1)
+Operation: EA = Contents of R1; A ← Memory[EA]
+Register R1 contains the memory address of the operand.
+</code></pre>
+<p><strong>6. Displacement (Indexed) Addressing:</strong></p>
+<pre><code>Instruction: LOAD A, 100(R1)
+Operation: EA = R1 + 100; A ← Memory[EA]
+Effective address = Register value + Displacement value.
+</code></pre>
+<h3>4.3 Addressing Modes Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Speed</th>
+<th>Flexibility</th>
+<th>Code Size</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td>Fastest</td>
+<td>Least</td>
+<td>Small</td>
+<td>Constants</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>Fast</td>
+<td>Moderate</td>
+<td>Small</td>
+<td>Frequently used data</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>Moderate</td>
+<td>Moderate</td>
+<td>Large</td>
+<td>Global variables</td>
+</tr>
+<tr>
+<td><strong>Indirect</strong></td>
+<td>Slow</td>
+<td>Flexible</td>
+<td>Large</td>
+<td>Pointers, dynamic data</td>
+</tr>
+<tr>
+<td><strong>Register Indirect</strong></td>
+<td>Moderate</td>
+<td>Flexible</td>
+<td>Small</td>
+<td>Arrays, stack operations</td>
+</tr>
+<tr>
+<td><strong>Displacement</strong></td>
+<td>Moderate</td>
+<td>Flexible</td>
+<td>Moderate</td>
+<td>Array elements, structures</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. Instruction Pipelining</h2>
+<h3>5.1 Introduction to Pipelining</h3>
+<p><strong>Pipelining</strong> is a technique where multiple instructions are overlapped in execution. Different stages of different instructions are executed simultaneously.</p>
+<p><strong>Analogy:</strong> An assembly line in a factory — each worker performs one specific task on a product as it moves down the line.</p>
+<h3>5.2 Pipeline Stages (5-Stage Pipeline)</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Name</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IF</strong></td>
+<td>Instruction Fetch</td>
+<td>Fetch instruction from memory</td>
+</tr>
+<tr>
+<td><strong>ID</strong></td>
+<td>Instruction Decode</td>
+<td>Decode the instruction, read operands</td>
+</tr>
+<tr>
+<td><strong>EX</strong></td>
+<td>Execute / ALU</td>
+<td>Perform arithmetic/logical operation</td>
+</tr>
+<tr>
+<td><strong>MEM</strong></td>
+<td>Memory Access</td>
+<td>Access memory if needed</td>
+</tr>
+<tr>
+<td><strong>WB</strong></td>
+<td>Write Back</td>
+<td>Write result back to register</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Clock Cycle:    1    2    3    4    5    6    7    8    9   10
+               ──────────────────────────────────────────────
+Instr 1:    [ IF → ID → EX → MEM → WB ]
+Instr 2:           [ IF → ID → EX → MEM → WB ]
+Instr 3:                [ IF → ID → EX → MEM → WB ]
+Instr 4:                     [ IF → ID → EX → MEM → WB ]
+
+Without pipeline (5 cycles per instr × 4 instrs = 20 cycles)
+With pipeline:  9 cycles for 4 instructions
+Speedup: ~2.2x
+</code></pre>
+<h3>5.3 Ideal Speedup</h3>
+<pre><code>Without pipeline: T = n × k × τ  (n instructions, k stages, τ per stage)
+With pipeline:    T = (k + n - 1) × τ
+
+Speedup = (n × k) / (k + n - 1)
+
+For large n: Speedup ≈ k (number of pipeline stages)
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>k = 5 stages, n = 10 instructions
+
+Without pipeline: T = 10 × 5 × τ = 50τ
+With pipeline:    T = (5 + 10 - 1) × τ = 14τ
+
+Speedup = 50τ / 14τ = 3.57x
+</code></pre>
+<h3>5.4 Pipeline Hazards</h3>
+<p>A <strong>pipeline hazard</strong> is a situation where the next instruction cannot execute in the next clock cycle, causing a stall.</p>
+<table>
+<thead>
+<tr>
+<th>Type of Hazard</th>
+<th>Description</th>
+<th>Cause</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Structural</strong></td>
+<td>Hardware resource conflict</td>
+<td>Two instructions need same hardware</td>
+<td>Resource duplication, pipeline interlocking</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>Instruction depends on result of previous</td>
+<td>Read-After-Write (RAW), Write-After-Read (WAR), Write-After-Write (WAW)</td>
+<td>Data forwarding, pipeline stalls, instruction scheduling</td>
+</tr>
+<tr>
+<td><strong>Control</strong></td>
+<td>Branch/jump changes execution flow</td>
+<td>Branch instructions flush the pipeline</td>
+<td>Branch prediction, delay slots, speculative execution</td>
+</tr>
+</tbody>
+</table>
+<h3>5.5 Data Hazards</h3>
+<p><strong>Types of Data Hazards:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hazard</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAW</strong> (Read After Write)</td>
+<td>True dependency</td>
+<td>Instruction reads a value before it's written</td>
+</tr>
+<tr>
+<td><strong>WAR</strong> (Write After Read)</td>
+<td>Anti-dependency</td>
+<td>Instruction writes a value before it's read</td>
+</tr>
+<tr>
+<td><strong>WAW</strong> (Write After Write)</td>
+<td>Output dependency</td>
+<td>Two instructions write to the same register</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Resolution Techniques:</strong></p>
+<p><strong>1. Forwarding (Bypassing):</strong></p>
+<pre><code>Instruction 1: ADD R1, R2, R3    (R1 ← R2 + R3)
+Instruction 2: SUB R4, R1, R5    (R4 ← R1 - R5)  ← needs R1
+
+Without forwarding: Stall until R1 is written back
+With forwarding: Pass the result directly from EX/MEM or MEM/WB pipeline registers
+</code></pre>
+<p><strong>2. Pipeline Stalling (Bubbles):</strong></p>
+<pre><code>Instruction 1: LOAD R1, 100      (R1 ← Memory[100])
+Instruction 2: ADD R2, R1, R3    (R2 ← R1 + R3)  ← depends on R1
+
+Insert bubble (NOP):
+LOAD  R1, 100     [IF ID EX MEM WB]
+NOP               [IF ID bubble bubble bubble]
+ADD   R2, R1, R3  [IF ID EX MEM WB]
+</code></pre>
+<p><strong>3. Instruction Scheduling (Compiler):</strong></p>
+<pre><code>Without scheduling:
+LOAD  R1, 100
+ADD   R2, R1, R3   ← depends on R1
+SUB   R4, R5, R6   ← independent, could go earlier
+MUL   R7, R8, R9   ← independent, could go earlier
+
+With scheduling:
+LOAD  R1, 100
+SUB   R4, R5, R6   ← independent instruction moved up
+MUL   R7, R8, R9   ← independent instruction moved up
+ADD   R2, R1, R3   ← depends on R1, placed after load completes
+</code></pre>
+<h3>5.6 Control Hazards</h3>
+<p><strong>Caused by:</strong> Branch instructions (if-else, loops, jumps)</p>
+<pre><code>Instruction sequence:
+IF ZF=0: jump to label
+
+Current pipeline:
+[IF: LOAD R1, 100] [ID: ADD R2, R1, R3] [EX: ADD R2, R1, R3] [MEM: ADD R2, R1, R3] [WB: ADD R2, R1, R3]
+[IF: LOAD R4, 200] [ID: BRANCH ZF=0]
+
+When BRANCH is decoded, IF for next instruction has already started.
+If branch is taken, the prefetched instruction must be discarded (flushed).
+</code></pre>
+<p><strong>Solutions:</strong>
+| Solution | Description |
+|----------|-------------|
+| <strong>Branch Prediction</strong> | Predict whether branch will be taken |
+| <strong>Delay Slots</strong> | Fill branch delay slot with useful instruction |
+| <strong>Speculative Execution</strong> | Execute instructions before branch is resolved |
+| <strong>Static Prediction</strong> | Always predict same outcome (e.g., not taken) |
+| <strong>Dynamic Prediction</strong> | Use branch history (not taken most common pattern) |</p>
+<hr>
+<h2>6. Memory Hierarchy</h2>
+<h3>6.1 Overview</h3>
+<p>The <strong>memory hierarchy</strong> organizes storage systems by speed, cost, and capacity, from fastest/most expensive to slowest/cheapest.</p>
+<pre><code>                    FASTEST, SMALLEST, MOST EXPENSIVE per byte
+                    ┌────────────────────────────────────────┐
+                    │   CPU Registers (1 cycle)              │
+                    └────────────────────────────────────────┘
+                                      │
+                    ┌────────────────────────────────────────┐
+                    │   L1 Cache (3-4 cycles)                │
+                    │   ┌──────────────┐  ┌──────────────┐   │
+                    │   │ L1 Instruction│  │ L1 Data       │   │
+                    │   └──────────────┘  └──────────────┘   │
+                    └────────────────────────────────────────┘
+                                      │
+                    ┌────────────────────────────────────────┐
+                    │   L2 Cache (10-20 cycles)              │
+                    └────────────────────────────────────────┘
+                                      │
+                    ┌────────────────────────────────────────┐
+                    │   L3 Cache (30-50 cycles)              │
+                    └────────────────────────────────────────┘
+                                      │
+                    ┌────────────────────────────────────────┐
+                    │   Main Memory (RAM) (100-200 cycles)   │
+                    └────────────────────────────────────────┘
+                                      │
+                    ┌────────────────────────────────────────┐
+                    │   Secondary Storage (SSD/HDD)          │
+                    └────────────────────────────────────────┘
+                    ┌────────────────────────────────────────┐
+                    │   Offline Storage (Tape, Cloud)        │
+                    └────────────────────────────────────────┘
+                    SLOWEST, LARGEST, CHEAPEST per byte
+</code></pre>
+<h3>6.2 Cache Memory</h3>
+<p><strong>Cache</strong> is a small, fast memory that stores frequently accessed data and instructions from main memory.</p>
+<p><strong>Key Parameters:</strong>
+- <strong>Cache Size:</strong> Total capacity of cache (e.g., 32 KB, 256 KB, 8 MB)
+- <strong>Block/Line Size:</strong> Amount of data transferred between cache and main memory (e.g., 64 bytes)
+- <strong>Associativity:</strong> How a memory block can be placed in cache
+- <strong>Hit Rate:</strong> Percentage of accesses found in cache
+- <strong>Hit Time:</strong> Time to access cache
+- <strong>Miss Penalty:</strong> Extra time to fetch from lower level on cache miss</p>
+<h3>6.3 Cache Mapping Techniques</h3>
+<p><strong>1. Direct Mapping</strong></p>
+<p>Each block of main memory can go to only <strong>one specific</strong> cache line.</p>
+<pre><code>Address Format (for 4KB block, 64 lines):
+┌──────┬──────────┬──────┐
+│ Tag  │ Index    │ Offset│
+│ 6 bit│ 6 bit    │ 12 bit│
+└──────┴──────────┴──────┘
+
+Block j of memory maps to cache line: j mod 64
+</code></pre>
+<p><strong>Advantages:</strong> Simple, fast lookup<br>
+<strong>Disadvantages:</strong> Low hit rate, conflict misses</p>
+<p><strong>2. Fully Associative Mapping</strong></p>
+<p>A block can go to <strong>any</strong> cache line.</p>
+<pre><code>Address Format:
+┌──────┬──────┐
+│ Tag  │ Offset│
+└──────┴──────┘
+</code></pre>
+<p><strong>Advantages:</strong> Best hit rate, no conflict misses<br>
+<strong>Disadvantages:</strong> Complex, slow, expensive (needs content-addressable memory)</p>
+<p><strong>3. Set-Associative Mapping</strong></p>
+<p>A compromise between direct and fully associative. Cache is divided into <strong>sets</strong>, and each block maps to any line within a specific set.</p>
+<p><strong>n-way set-associative:</strong> Each set has n lines.</p>
+<pre><code>Address Format (2-way set-associative, 4KB block, 128 lines = 64 sets):
+┌──────┬───────┬──────┐
+│ Tag  │ Set   │ Offset│
+│ 6 bit│ 6 bit │ 12 bit│
+└──────┴───────┴──────┘
+
+Block j maps to set: j mod 64
+Within the set, can go to any of 2 lines
+</code></pre>
+<p><strong>n-way set-associative Address Format:</strong></p>
+<pre><code>┌─────────┬────────┬──────┐
+│   Tag   │ Set    │ Offset│
+└─────────┴────────┴──────┘
+</code></pre>
+<h3>6.4 Cache Replacement Policies</h3>
+<p>When a cache line is full and a new block needs to be loaded:</p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LRU (Least Recently Used)</strong></td>
+<td>Replace the line not used for the longest time</td>
+</tr>
+<tr>
+<td><strong>FIFO (First In, First Out)</strong></td>
+<td>Replace the oldest block loaded</td>
+</tr>
+<tr>
+<td><strong>LFU (Least Frequently Used)</strong></td>
+<td>Replace the block with the lowest access count</td>
+</tr>
+<tr>
+<td><strong>Random</strong></td>
+<td>Replace a random block</td>
+</tr>
+</tbody>
+</table>
+<h3>6.5 Cache Write Policies</h3>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Write-Through</strong></td>
+<td>Write to both cache and main memory (consistent but slow)</td>
+</tr>
+<tr>
+<td><strong>Write-Back</strong></td>
+<td>Write only to cache; main memory updated only when block is evicted (faster)</td>
+</tr>
+<tr>
+<td><strong>Write-Allocate</strong></td>
+<td>On write miss, load the block into cache first, then write</td>
+</tr>
+<tr>
+<td><strong>No-Write-Allocate</strong></td>
+<td>On write miss, write directly to memory, don't load into cache</td>
+</tr>
+</tbody>
+</table>
+<h3>6.6 Cache Performance</h3>
+<pre><code>Average Access Time (AAT) = Hit Time + Miss Rate × Miss Penalty
+
+Hit Rate = (Number of hits) / (Total accesses) × 100%
+Miss Rate = 1 - Hit Rate
+</code></pre>
+<p><strong>Example:</strong></p>
+<pre><code>Cache hit time = 10 ns
+Memory access time = 100 ns
+Miss rate = 5% = 0.05
+Miss penalty = 100 - 10 = 90 ns (extra time)
+
+AAT = 10 + 0.05 × 100 = 10 + 5 = 15 ns
+Effective speedup = 100/15 = 6.67x
+</code></pre>
+<h3>6.7 Main Memory</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SRAM</strong> (Static RAM)</td>
+<td>Flip-flop based, used for cache</td>
+<td>Fast, expensive, low density</td>
+</tr>
+<tr>
+<td><strong>DRAM</strong> (Dynamic RAM)</td>
+<td>Capacitor-based, used for main memory</td>
+<td>Slower, cheaper, needs refresh</td>
+</tr>
+<tr>
+<td><strong>ROM</strong> (Read-Only Memory)</td>
+<td>Non-volatile, stores firmware</td>
+<td>Cannot be modified (easily)</td>
+</tr>
+<tr>
+<td><strong>PROM</strong></td>
+<td>Programmable ROM</td>
+<td>Written once by user</td>
+</tr>
+<tr>
+<td><strong>EPROM</strong></td>
+<td>Erasable PROM</td>
+<td>Erased with UV light</td>
+</tr>
+<tr>
+<td><strong>EEPROM</strong></td>
+<td>Electrically erasable PROM</td>
+<td>Byte-level erasure</td>
+</tr>
+<tr>
+<td><strong>Flash Memory</strong></td>
+<td>EEPROM variant</td>
+<td>Block-level erasure, used in SSDs, USB drives</td>
+</tr>
+</tbody>
+</table>
+<h3>6.8 Secondary Storage</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Capacity</th>
+<th>Access Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>HDD</strong></td>
+<td>Magnetic disk storage</td>
+<td>500 GB - 20+ TB</td>
+<td>5-15 ms</td>
+</tr>
+<tr>
+<td><strong>SSD</strong></td>
+<td>Flash-based storage</td>
+<td>128 GB - 100+ TB</td>
+<td>0.1 ms</td>
+</tr>
+<tr>
+<td><strong>Magnetic Tape</strong></td>
+<td>Tape-based storage</td>
+<td>Terabytes - Petabytes</td>
+<td>10-100 seconds</td>
+</tr>
+<tr>
+<td><strong>Optical Disc</strong></td>
+<td>CD, DVD, Blu-ray</td>
+<td>700 MB - 128 GB</td>
+<td>20-100 ms</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. I/O Interface</h2>
+<h3>7.1 I/O Methods</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Description</th>
+<th>CPU Involvement</th>
+<th>Efficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Programmed I/O</strong></td>
+<td>CPU polls I/O device status</td>
+<td>High — CPU waits</td>
+<td>Low</td>
+</tr>
+<tr>
+<td><strong>Interrupt-driven I/O</strong></td>
+<td>I/O device interrupts CPU when ready</td>
+<td>Medium — CPU free until interrupt</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>DMA (Direct Memory Access)</strong></td>
+<td>Dedicated controller transfers data</td>
+<td>Low — CPU only for start/end</td>
+<td>High</td>
+</tr>
+</tbody>
+</table>
+<h3>7.2 Programmed I/O (Polling)</h3>
+<pre><code>CPU continuously checks I/O device status:
+
+Loop:
+    Read I/O status register
+    If device ready:
+        Transfer data
+    Else:
+        Continue polling
+</code></pre>
+<p><strong>Disadvantage:</strong> Wastes CPU cycles waiting.</p>
+<h3>7.3 Interrupt-Driven I/O</h3>
+<pre><code>CPU performs other tasks until I/O device raises an interrupt:
+
+1. CPU sends I/O command
+2. I/O device prepares data (CPU free)
+3. I/O device raises interrupt when ready
+4. CPU handles interrupt, transfers data
+5. CPU resumes previous task
+</code></pre>
+<p><strong>Advantage:</strong> CPU is not wasted waiting.</p>
+<h3>7.4 DMA (Direct Memory Access)</h3>
+<p>A <strong>DMA controller</strong> transfers data directly between I/O devices and memory without CPU intervention.</p>
+<p><strong>DMA Operation:</strong></p>
+<pre><code>1. CPU initializes DMA controller (address, count, direction)
+2. CPU continues executing other tasks
+3. DMA controller sends read/write signals to memory
+4. DMA controller increments address and decrements count
+5. DMA controller raises interrupt when transfer is complete
+6. CPU resumes normal operation
+</code></pre>
+<p><strong>DMA vs Interrupt:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Interrupt-driven I/O</th>
+<th>DMA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data transfer unit</strong></td>
+<td>Word/byte</td>
+<td>Block of data</td>
+</tr>
+<tr>
+<td><strong>CPU involvement</strong></td>
+<td>Per transfer</td>
+<td>Only at start/end</td>
+</tr>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Slower</td>
+<td>Faster</td>
+</tr>
+<tr>
+<td><strong>Use case</strong></td>
+<td>Small data transfers</td>
+<td>Large data transfers (disk, network)</td>
+</tr>
+</tbody>
+</table>
+<h3>7.5 Interrupt Operation</h3>
+<p><strong>Types of Interrupts:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Source</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware Interrupt</strong></td>
+<td>External device (keyboard, timer, disk)</td>
+<td>Varies</td>
+</tr>
+<tr>
+<td><strong>Software Interrupt (Trap)</strong></td>
+<td>Instruction execution (system call, exception)</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Maskable Interrupt</strong></td>
+<td>Can be disabled by software</td>
+<td>Low/Medium</td>
+</tr>
+<tr>
+<td><strong>Non-maskable Interrupt (NMI)</strong></td>
+<td>Cannot be disabled (power failure)</td>
+<td>Highest</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Interrupt Handling Process:</strong></p>
+<pre><code>1. Interrupt signal received
+2. CPU completes current instruction
+3. CPU saves context (registers, PC) on stack
+4. CPU loads Interrupt Vector (address of Interrupt Service Routine)
+5. CPU executes ISR (Interrupt Service Routine)
+6. ISR restores context
+7. CPU resumes interrupted program
+</code></pre>
+<p><strong>Interrupt Vector Table:</strong></p>
+<pre><code>Address → ISR Address
+0000H  → Reset ISR
+0008H  → Timer ISR
+0010H  → Keyboard ISR
+0018H  → Disk ISR
+...
+</code></pre>
+<hr>
+<h2>8. Solved Examples</h2>
+<p><strong>Example 1:</strong> Calculate the effective address for indirect addressing mode given: (R1) = 2000H, Memory[2000H] = 3000H.</p>
+<p><strong>Solution:</strong></p>
+<pre><code>Given: Register R1 contains = 2000H
+       Memory[2000H] = 3000H
+
+Indirect addressing: EA = Content of (R1) = 2000H
+                    Operand address = Memory[2000H] = 3000H
+
+Effective Address = 3000H (address of the actual operand)
+</code></pre>
+<p><strong>Example 2:</strong> A 5-stage pipeline executes 100 instructions. Each stage takes 1 ns. Calculate the time taken with and without pipelining.</p>
+<p><strong>Solution:</strong></p>
+<pre><code>Without pipelining:
+T = n × k × τ = 100 × 5 × 1 ns = 500 ns
+
+With pipelining:
+T = (k + n - 1) × τ = (5 + 100 - 1) × 1 ns = 104 ns
+
+Speedup = 500/104 = 4.81x
+</code></pre>
+<p><strong>Example 3:</strong> A cache has a hit rate of 90%. Access time for cache is 10 ns and main memory is 100 ns. Calculate the average access time.</p>
+<p><strong>Solution:</strong></p>
+<pre><code>Hit rate = 0.90
+Miss rate = 0.10
+Cache access time = 10 ns
+Main memory access time = 100 ns
+
+AAT = Hit time + Miss rate × Miss penalty
+AAT = 10 + 0.10 × 100
+AAT = 10 + 10
+AAT = 20 ns
+
+Effective speedup = 100/20 = 5x
+</code></pre>
+<p><strong>Example 4:</strong> Explain the difference between direct and set-associative mapping with examples.</p>
+<p><strong>Solution:</strong></p>
+<p><strong>Direct Mapping (8-line cache, 4KB blocks):</strong>
+- 64-byte blocks → 12-bit offset
+- 8 lines → 3-bit index
+- Address: [Tag | Index | Offset]
+- Each memory block maps to exactly one line (block# mod 8)</p>
+<p><strong>2-way Set-Associative (16 lines = 8 sets, 4KB blocks):</strong>
+- 64-byte blocks → 12-bit offset
+- 8 sets → 3-bit set
+- Address: [Tag | Set | Offset]
+- Each memory block maps to any line within its specific set
+- Reduces conflict misses compared to direct mapping</p>
+<hr>
+<h2>9. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>ALU and Control Unit</strong> — Functions, hardwired vs microprogrammed
+2. <strong>Addressing modes</strong> — All 6 modes with examples (guaranteed question)
+3. <strong>Pipelining</strong> — Stages, speedup, hazards (very frequently asked)
+4. <strong>Cache memory</strong> — Mapping techniques, hit rate, replacement policies
+5. <strong>I/O methods</strong> — Programmed I/O, Interrupt, DMA
+6. <strong>Interrupt handling</strong> — Process, types, vector table</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define ALU; What is pipelining?; Define cache hit rate
+- <strong>5 marks:</strong> Explain addressing modes; Differentiate hardwired and microprogrammed control; Explain DMA operation
+- <strong>10 marks:</strong> Explain instruction pipelining with diagram; Explain cache memory and mapping techniques; Describe interrupt handling in detail</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Confusing data hazards (RAW, WAR, WAW)
+- ❌ Not showing the address format for cache mapping
+- ❌ Forgetting that indirect addressing accesses memory twice
+- ❌ Confusing cache write-through vs write-back policies
+- ❌ Forgetting to mention all three I/O methods
+- ❌ Not understanding that DMA is for block transfer</p>
+<hr>
+<h2>10. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain all components of a computer system?</li>
+<li>[ ] Can I describe bus architecture and types of buses?</li>
+<li>[ ] Can I explain ALU operations and flag register?</li>
+<li>[ ] Can I differentiate between hardwired and microprogrammed control?</li>
+<li>[ ] Can I explain all 6 addressing modes with examples?</li>
+<li>[ ] Can I calculate effective addresses for each addressing mode?</li>
+<li>[ ] Can I explain pipelining and its stages?</li>
+<li>[ ] Can I calculate pipeline speedup?</li>
+<li>[ ] Can I explain all types of pipeline hazards?</li>
+<li>[ ] Can I explain data hazard resolution techniques?</li>
+<li>[ ] Can I explain control hazards and solutions?</li>
+<li>[ ] Can I draw and explain the memory hierarchy?</li>
+<li>[ ] Can I explain cache mapping techniques (direct, fully associative, set-associative)?</li>
+<li>[ ] Can I explain cache replacement and write policies?</li>
+<li>[ ] Can I calculate cache average access time?</li>
+<li>[ ] Can I explain all three I/O methods (programmed, interrupt, DMA)?</li>
+<li>[ ] Can I explain interrupt handling process?</li>
+<li>[ ] Can I differentiate between DMA and interrupt-driven I/O?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

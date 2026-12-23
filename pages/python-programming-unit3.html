@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: Functions, Modules, and Regular Expression, Computer Programming with Python</title>
+<meta name="description" content="Functions, Modules, and Regular Expression notes for Computer Programming with Python">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../python-programming.html">Back to Computer Programming with Python</a></p><div class="prose"><h1>Unit 3: Functions, Modules, Regular Expression</h1>
+<p><strong>Course:</strong> Computer Programming with Python (CTBL-PCC-303)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 09 Hours (30.0% of total)</p>
+<hr>
+<h2>1. Functions in Python</h2>
+<h3>1.1 Introduction</h3>
+<p>A <strong>function</strong> is a reusable block of code that performs a specific task. Functions help in organizing code, reducing redundancy, and improving readability.</p>
+<p><strong>Why use functions?</strong>
+- <strong>Reusability:</strong> Write once, use multiple times
+- <strong>Modularity:</strong> Break complex problems into smaller parts
+- <strong>Readability:</strong> Clear structure and naming
+- <strong>Maintainability:</strong> Easier to debug and update</p>
+<h3>1.2 Function Definition and Calling</h3>
+<pre><code class="language-python"># Basic function definition
+def greet():
+    &quot;&quot;&quot;This function greets the user.&quot;&quot;&quot;
+    print(&quot;Hello, World!&quot;)
+
+# Calling the function
+greet()  # Output: Hello, World!
+</code></pre>
+<h3>1.3 Function Parameters and Arguments</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Required/Positional</strong></td>
+<td>Must be provided in correct order</td>
+<td><code>def add(a, b): add(3, 5)</code></td>
+</tr>
+<tr>
+<td><strong>Default</strong></td>
+<td>Have default values if not provided</td>
+<td><code>def greet(name="User"): greet()</code></td>
+</tr>
+<tr>
+<td><strong>Keyword</strong></td>
+<td>Passed with parameter names</td>
+<td><code>add(b=5, a=3)</code></td>
+</tr>
+<tr>
+<td>*<em>Variable-length (<em>args)</em></em></td>
+<td>Accept any number of positional args</td>
+<td><code>def func(*args): func(1, 2, 3)</code></td>
+</tr>
+<tr>
+<td><strong>Variable-length (</strong>kwargs)**</td>
+<td>Accept any number of keyword args</td>
+<td><code>def func(**kwargs): func(a=1, b=2)</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># Required positional arguments
+def add(a, b):
+    return a + b
+
+print(add(3, 5))  # 8
+
+# Default arguments (must be at the end)
+def greet(name=&quot;User&quot;, greeting=&quot;Hello&quot;):
+    print(f&quot;{greeting}, {name}!&quot;)
+
+greet()              # Hello, User!
+greet(&quot;Alice&quot;)       # Hello, Alice!
+greet(&quot;Bob&quot;, &quot;Hi&quot;)   # Hi, Bob!
+
+# Keyword arguments
+print(add(b=5, a=3))  # 8 (order doesn't matter)
+
+# Variable-length positional arguments (*args)
+def sum_all(*args):
+    return sum(args)
+
+print(sum_all(1, 2, 3, 4, 5))  # 15
+
+# Variable-length keyword arguments (**kwargs)
+def print_info(**kwargs):
+    for key, value in kwargs.items():
+        print(f&quot;{key}: {value}&quot;)
+
+print_info(name=&quot;Alice&quot;, age=25, city=&quot;Mumbai&quot;)
+# name: Alice
+# age: 25
+# city: Mumbai
+
+# Combining all parameter types
+def func(a, b, *args, c=10, **kwargs):
+    print(f&quot;a={a}, b={b}&quot;)
+    print(f&quot;args={args}&quot;)
+    print(f&quot;c={c}&quot;)
+    print(f&quot;kwargs={kwargs}&quot;)
+
+func(1, 2, 3, 4, 5, c=20, d=6, e=7)
+# a=1, b=2
+# args=(3, 4, 5)
+# c=20
+# kwargs={'d': 6, 'e': 7}
+</code></pre>
+<h3>1.4 Return Statements</h3>
+<pre><code class="language-python"># Return a single value
+def square(x):
+    return x ** 2
+
+print(square(5))  # 25
+
+# Return multiple values (as tuple)
+def get_stats(numbers):
+    return min(numbers), max(numbers), sum(numbers) / len(numbers)
+
+minimum, maximum, average = get_stats([1, 2, 3, 4, 5])
+print(f&quot;Min: {minimum}, Max: {maximum}, Avg: {average}&quot;)
+
+# Return None if no return statement
+def no_return():
+    print(&quot;This function returns None&quot;)
+
+result = no_return()
+print(result)  # None
+
+# Conditional return
+def divide(a, b):
+    if b == 0:
+        return None
+    return a / b
+</code></pre>
+<h3>1.5 Pass by Object Reference</h3>
+<p>Python uses <strong>pass by object reference</strong> (also called "pass by assignment").</p>
+<pre><code class="language-python"># Mutable objects (lists, dicts) — changes affect original
+def modify_list(lst):
+    lst.append(4)
+    lst[0] = 100
+
+my_list = [1, 2, 3]
+modify_list(my_list)
+print(my_list)  # [100, 2, 3, 4] (modified!)
+
+# Immutable objects (int, str, tuple) — no changes to original
+def modify_value(x):
+    x = 100
+
+my_num = 10
+modify_value(my_num)
+print(my_num)  # 10 (unchanged)
+
+# Mutable objects in function with local modification
+def modify_with_local(lst):
+    lst = [99, 98, 97]  # Creates a new list
+
+my_list = [1, 2, 3]
+modify_with_local(my_list)
+print(my_list)  # [1, 2, 3] (unchanged — new local list)
+</code></pre>
+<h3>1.6 Scope of Variables</h3>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Local</strong></td>
+<td>Defined inside a function</td>
+<td>Variables inside function body</td>
+</tr>
+<tr>
+<td><strong>Global</strong></td>
+<td>Defined outside all functions</td>
+<td>Variables at module level</td>
+</tr>
+<tr>
+<td><strong>Enclosing</strong></td>
+<td>In enclosing (outer) functions</td>
+<td>Nested function scenarios</td>
+</tr>
+<tr>
+<td><strong>Built-in</strong></td>
+<td>Python's built-in names</td>
+<td><code>len()</code>, <code>print()</code>, <code>range()</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python">x = 10  # Global variable
+
+def my_func():
+    y = 20  # Local variable
+    print(x)  # Access global (read-only)
+    print(y)  # Access local
+
+my_func()
+# print(y)  # NameError: y is not defined outside function
+
+# Using global keyword
+z = 5
+
+def modify_global():
+    global z
+    z = 100  # Modifies global variable
+
+modify_global()
+print(z)  # 100
+</code></pre>
+<h3>1.7 Lambda Functions</h3>
+<p><strong>Lambda functions</strong> are small, anonymous functions defined with the <code>lambda</code> keyword.</p>
+<pre><code class="language-python"># Syntax: lambda arguments: expression
+
+# Basic lambda
+square = lambda x: x ** 2
+print(square(5))  # 25
+
+# Lambda with multiple arguments
+add = lambda a, b: a + b
+print(add(3, 5))  # 8
+
+# Lambda with conditional
+max_val = lambda a, b: a if a &gt; b else b
+print(max_val(10, 20))  # 20
+
+# Lambda in sorting
+pairs = [(1, 'one'), (3, 'three'), (2, 'two')]
+pairs_sorted = sorted(pairs, key=lambda x: x[1])
+print(pairs_sorted)  # [(1, 'one'), (3, 'three'), (2, 'two')]
+
+# Lambda with map, filter, reduce
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+# Square all numbers
+squares = list(map(lambda x: x ** 2, numbers))
+# [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
+# Filter even numbers
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+# [2, 4, 6, 8, 10]
+
+# Sum all numbers (requires import)
+from functools import reduce
+total = reduce(lambda x, y: x + y, numbers)
+# 55
+</code></pre>
+<h3>1.8 Higher-Order Functions</h3>
+<p>Functions that take other functions as arguments or return functions.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>map()</strong></td>
+<td>Apply function to each element</td>
+<td><code>map(func, iterable)</code></td>
+</tr>
+<tr>
+<td><strong>filter()</strong></td>
+<td>Filter elements by condition</td>
+<td><code>filter(func, iterable)</code></td>
+</tr>
+<tr>
+<td><strong>reduce()</strong></td>
+<td>Reduce to single value</td>
+<td><code>reduce(func, iterable)</code></td>
+</tr>
+<tr>
+<td><strong>sorted()</strong></td>
+<td>Sort with custom key</td>
+<td><code>sorted(iterable, key=func)</code></td>
+</tr>
+<tr>
+<td><strong>zip()</strong></td>
+<td>Pair elements from iterables</td>
+<td><code>zip(iter1, iter2)</code></td>
+</tr>
+<tr>
+<td><strong>enumerate()</strong></td>
+<td>Index-value pairs</td>
+<td><code>enumerate(iterable)</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"># map() - Apply function to each element
+numbers = [1, 2, 3, 4, 5]
+squares = list(map(lambda x: x ** 2, numbers))
+# [1, 4, 9, 16, 25]
+
+# filter() - Filter elements by condition
+evens = list(filter(lambda x: x % 2 == 0, numbers))
+# [2, 4]
+
+# reduce() - Cumulative application
+from functools import reduce
+product = reduce(lambda x, y: x * y, numbers)
+# 120 (1*2*3*4*5)
+
+# sorted() - Sort with custom key
+students = [(&quot;Alice&quot;, 85), (&quot;Bob&quot;, 92), (&quot;Charlie&quot;, 78)]
+sorted_by_score = sorted(students, key=lambda x: x[1], reverse=True)
+# [(&quot;Bob&quot;, 92), (&quot;Alice&quot;, 85), (&quot;Charlie&quot;, 78)]
+
+# zip() - Combine iterables
+names = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Charlie&quot;]
+ages = [25, 30, 35]
+combined = dict(zip(names, ages))
+# {&quot;Alice&quot;: 25, &quot;Bob&quot;: 30, &quot;Charlie&quot;: 35}
+
+# enumerate() - Index-value pairs
+for i, name in enumerate(names):
+    print(f&quot;{i}: {name}&quot;)
+# 0: Alice
+# 1: Bob
+# 2: Charlie
+</code></pre>
+<h3>1.9 Recursive Functions</h3>
+<p>A function that calls itself.</p>
+<pre><code class="language-python"># Factorial using recursion
+def factorial(n):
+    if n == 0 or n == 1:
+        return 1
+    return n * factorial(n - 1)
+
+print(factorial(5))  # 120
+
+# Fibonacci using recursion
+def fibonacci(n):
+    if n &lt;= 1:
+        return n
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+print(fibonacci(10))  # 55
+
+# Binary search using recursion
+def binary_search(arr, target, low, high):
+    if low &gt; high:
+        return -1
+    mid = (low + high) // 2
+    if arr[mid] == target:
+        return mid
+    elif arr[mid] &lt; target:
+        return binary_search(arr, target, mid + 1, high)
+    else:
+        return binary_search(arr, target, low, mid - 1)
+
+arr = [1, 3, 5, 7, 9, 11, 13]
+print(binary_search(arr, 7, 0, len(arr) - 1))  # 3
+
+# Recursion limit
+import sys
+print(sys.getrecursionlimit())  # Typically 1000
+</code></pre>
+<h3>1.10 Generators</h3>
+<p><strong>Generators</strong> are functions that yield values one at a time, using <code>yield</code> instead of <code>return</code>.</p>
+<pre><code class="language-python"># Simple generator
+def count_up_to(n):
+    count = 1
+    while count &lt;= n:
+        yield count
+        count += 1
+
+counter = count_up_to(5)
+print(next(counter))  # 1
+print(next(counter))  # 2
+print(next(counter))  # 3
+
+# Using in a loop
+for num in count_up_to(5):
+    print(num)  # 1, 2, 3, 4, 5
+
+# Generator for Fibonacci
+def fibonacci_gen():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+
+fib = fibonacci_gen()
+for _ in range(10):
+    print(next(fib), end=&quot; &quot;)  # 0, 1, 1, 2, 3, 5, 8, 13, 21, 34
+
+# Generator expression (like list comprehension but lazy)
+gen_exp = (x ** 2 for x in range(10))
+print(next(gen_exp))  # 0
+print(next(gen_exp))  # 1
+
+# When to use generators:
+# - Memory efficiency (lazy evaluation)
+# - Infinite sequences
+# - Large datasets (process one item at a time)
+</code></pre>
+<hr>
+<h2>2. Modules in Python</h2>
+<h3>2.1 Introduction</h3>
+<p>A <strong>module</strong> is a Python file containing functions, classes, and variables. Modules help organize code into reusable components.</p>
+<h3>2.2 Importing Modules</h3>
+<pre><code class="language-python"># Method 1: Import entire module
+import math
+print(math.sqrt(16))   # 4.0
+print(math.pi)         # 3.14159...
+print(math.e)          # 2.71828...
+
+# Method 2: Import specific items
+from math import sqrt, pi
+print(sqrt(16))   # 4.0
+print(pi)         # 3.14159...
+
+# Method 3: Import with alias
+import math as m
+print(m.sqrt(16))  # 4.0
+
+# Method 4: Import everything (not recommended)
+from math import *
+print(sqrt(16))  # 4.0
+</code></pre>
+<h3>2.3 Common Built-in Modules</h3>
+<p><strong>math Module:</strong></p>
+<pre><code class="language-python">import math
+
+# Constants
+print(math.pi)       # 3.141592653589793
+print(math.e)        # 2.718281828459045
+
+# Trigonometric functions (arguments in radians)
+print(math.sin(math.pi / 2))   # 1.0
+print(math.cos(0))             # 1.0
+print(math.tan(math.pi / 4))   # 1.0
+
+# Other functions
+print(math.sqrt(16))      # 4.0
+print(math.pow(2, 3))     # 8.0
+print(math.factorial(5))  # 120
+print(math.ceil(3.2))     # 4
+print(math.floor(3.7))    # 3
+print(math.fabs(-5.5))    # 5.5
+print(math.gcd(12, 18))   # 6
+print(math.log(100, 10))  # 2.0 (log base 10)
+print(math.log(100))      # 4.605... (natural log)
+</code></pre>
+<p><strong>random Module:</strong></p>
+<pre><code class="language-python">import random
+
+# Random float
+print(random.random())        # Random float in [0.0, 1.0)
+print(random.uniform(1, 10))  # Random float in [1.0, 10.0]
+
+# Random integer
+print(random.randint(1, 10))  # Random int in [1, 10] (inclusive)
+print(random.randrange(1, 10, 2))  # Random from [1, 3, 5, 7, 9]
+
+# Random choice
+print(random.choice([1, 2, 3, 4, 5]))  # Random element
+print(random.choices([1, 2, 3], k=3))   # Random sample with replacement
+
+# Shuffle and sample
+cards = list(range(1, 53))
+random.shuffle(cards)  # Shuffle in place
+print(random.sample(cards, 5))  # 5 random cards without replacement
+
+# Set seed for reproducibility
+random.seed(42)
+print(random.random())  # Always the same with same seed
+</code></pre>
+<p><strong>os Module:</strong></p>
+<pre><code class="language-python">import os
+
+# Current directory
+print(os.getcwd())  # Current working directory
+
+# List directory contents
+print(os.listdir('.'))
+
+# Join paths
+path = os.path.join(&quot;home&quot;, &quot;user&quot;, &quot;file.txt&quot;)
+print(path)  # &quot;home/user/file.txt&quot; (OS-aware)
+
+# Check if file/directory exists
+print(os.path.exists(&quot;file.txt&quot;))
+print(os.path.isfile(&quot;file.txt&quot;))
+print(os.path.isdir(&quot;.&quot;))
+
+# Get file/folder info
+print(os.path.getsize(&quot;file.txt&quot;))
+print(os.path.getmtime(&quot;file.txt&quot;))
+
+# Create/remove directories
+os.makedirs(&quot;path/to/dir&quot;, exist_ok=True)
+os.rmdir(&quot;empty_dir&quot;)
+
+# Rename and remove files
+os.rename(&quot;old.txt&quot;, &quot;new.txt&quot;)
+os.remove(&quot;file.txt&quot;)
+</code></pre>
+<p><strong>sys Module:</strong></p>
+<pre><code class="language-python">import sys
+
+# Python version
+print(sys.version)
+
+# Command-line arguments
+print(sys.argv)  # List of command-line arguments
+
+# Path separator
+print(sys.path)  # Module search paths
+
+# Standard output
+sys.stdout.write(&quot;Direct output\n&quot;)
+
+# Exit Python
+# sys.exit()  # Terminate the program
+</code></pre>
+<h3>2.4 Creating Custom Modules</h3>
+<p><strong>File: mymodule.py</strong></p>
+<pre><code class="language-python">&quot;&quot;&quot;This is a custom module.&quot;&quot;&quot;
+
+def greet(name):
+    &quot;&quot;&quot;Greet a person.&quot;&quot;&quot;
+    return f&quot;Hello, {name}!&quot;
+
+def add(a, b):
+    &quot;&quot;&quot;Add two numbers.&quot;&quot;&quot;
+    return a + b
+
+class Calculator:
+    &quot;&quot;&quot;Simple calculator class.&quot;&quot;&quot;
+    @staticmethod
+    def multiply(a, b):
+        return a * b
+
+    @staticmethod
+    def divide(a, b):
+        if b == 0:
+            return &quot;Error: Division by zero&quot;
+        return a / b
+
+# Module-level variable
+PI = 3.14159
+
+# Main guard (runs only when module is executed directly)
+if __name__ == &quot;__main__&quot;:
+    print(&quot;This runs only when executed directly&quot;)
+    print(greet(&quot;World&quot;))
+</code></pre>
+<p><strong>File: main.py</strong></p>
+<pre><code class="language-python"># Import the custom module
+import mymodule
+print(mymodule.greet(&quot;Alice&quot;))  # Hello, Alice!
+print(mymodule.add(3, 5))       # 8
+
+# Import specific items
+from mymodule import Calculator, PI
+print(Calculator.multiply(4, 5))  # 20
+print(PI)                          # 3.14159
+
+# Import with alias
+import mymodule as mm
+print(mm.greet(&quot;Bob&quot;))  # Hello, Bob!
+</code></pre>
+<hr>
+<h2>3. Regular Expressions</h2>
+<h3>3.1 Introduction</h3>
+<p><strong>Regular expressions (regex)</strong> are sequences of characters that define search patterns. Python's <code>re</code> module provides support for regex operations.</p>
+<p><strong>Uses of Regex:</strong>
+- Input validation (emails, phone numbers, passwords)
+- Text extraction and searching
+- Data cleaning and transformation
+- Log analysis
+- Web scraping</p>
+<h3>3.2 re Module Functions</h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>match()</strong></td>
+<td>Match from the beginning of string</td>
+<td><code>re.match()</code></td>
+</tr>
+<tr>
+<td><strong>search()</strong></td>
+<td>Search anywhere in the string</td>
+<td><code>re.search()</code></td>
+</tr>
+<tr>
+<td><strong>findall()</strong></td>
+<td>Find all matches</td>
+<td><code>re.findall()</code></td>
+</tr>
+<tr>
+<td><strong>finditer()</strong></td>
+<td>Find all matches as iterator</td>
+<td><code>re.finditer()</code></td>
+</tr>
+<tr>
+<td><strong>sub()</strong></td>
+<td>Substitute matches</td>
+<td><code>re.sub()</code></td>
+</tr>
+<tr>
+<td><strong>split()</strong></td>
+<td>Split string by pattern</td>
+<td><code>re.split()</code></td>
+</tr>
+<tr>
+<td><strong>compile()</strong></td>
+<td>Compile regex pattern</td>
+<td><code>re.compile()</code></td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Regex Meta Characters</h3>
+<table>
+<thead>
+<tr>
+<th>Character</th>
+<th>Description</th>
+<th>Example</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>Any character (except newline)</td>
+<td><code>a.c</code></td>
+<td>abc, a2c, a-c</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Start of string</td>
+<td><code>^Hello</code></td>
+<td>"Hello World"</td>
+</tr>
+<tr>
+<td><code>&lt;span class="math-src" data-math="0"&gt;&lt;/span&gt;</code></td>
+<td>"Hello World"</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Zero or more of preceding</td>
+<td><code>ab*c</code></td>
+<td>ac, abc, abbc</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>One or more of preceding</td>
+<td><code>ab+c</code></td>
+<td>abc, abbc (not ac)</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Zero or one of preceding</td>
+<td><code>ab?c</code></td>
+<td>ac, abc</td>
+</tr>
+<tr>
+<td><code>{n}</code></td>
+<td>Exactly n occurrences</td>
+<td><code>a{3}</code></td>
+<td>aaa</td>
+</tr>
+<tr>
+<td><code>{n,m}</code></td>
+<td>Between n and m occurrences</td>
+<td><code>a{2,4}</code></td>
+<td>aa, aaa, aaaa</td>
+</tr>
+<tr>
+<td><code>[]</code></td>
+<td>Character class</td>
+<td><code>[aeiou]</code></td>
+<td>any vowel</td>
+</tr>
+<tr>
+<td><code>[^]</code></td>
+<td>Negated character class</td>
+<td><code>[^aeiou]</code></td>
+<td>any non-vowel</td>
+</tr>
+<tr>
+<td><code>\\|</code></td>
+<td>Escape character</td>
+<td><code>a\</code>b<code>| a</code>b</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Regex Special Sequences</h3>
+<table>
+<thead>
+<tr>
+<th>Sequence</th>
+<th>Description</th>
+<th>Example</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d</code></td>
+<td>Digit [0-9]</td>
+<td><code>\d{3}</code></td>
+<td>123</td>
+</tr>
+<tr>
+<td><code>\D</code></td>
+<td>Non-digit [^0-9]</td>
+<td><code>\D+</code></td>
+<td>abc</td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>Word character [a-zA-Z0-9_]</td>
+<td><code>\w+</code></td>
+<td>hello123</td>
+</tr>
+<tr>
+<td><code>\W</code></td>
+<td>Non-word character [^a-zA-Z0-9_]</td>
+<td><code>\W+</code></td>
+<td>!@#</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>Whitespace [ \t\n\r\f\v]</td>
+<td><code>\s+</code></td>
+<td>" "</td>
+</tr>
+<tr>
+<td><code>\S</code></td>
+<td>Non-whitespace</td>
+<td><code>\S+</code></td>
+<td>hello</td>
+</tr>
+<tr>
+<td><code>\b</code></td>
+<td>Word boundary</td>
+<td><code>\bthe\b</code></td>
+<td>"the end"</td>
+</tr>
+<tr>
+<td><code>\B</code></td>
+<td>Non-word boundary</td>
+<td><code>\Bthe\B</code></td>
+<td>"other"</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Using re Functions</h3>
+<pre><code class="language-python">import re
+
+# match() - Match from the beginning
+result = re.match(r'\d+', '123abc')
+print(result.group())  # &quot;123&quot;
+
+result = re.match(r'\d+', 'abc123')
+print(result)  # None (doesn't match from start)
+
+# search() - Search anywhere in string
+result = re.search(r'\d+', 'abc123def')
+print(result.group())  # &quot;123&quot;
+
+# findall() - Find all matches
+result = re.findall(r'\d+', 'abc123def456ghi789')
+print(result)  # ['123', '456', '789']
+
+# finditer() - Iterator of match objects
+result = re.finditer(r'\d+', 'abc123def456')
+for match in result:
+    print(f&quot;Found {match.group()} at position {match.start()}-{match.end()}&quot;)
+
+# sub() - Substitute
+result = re.sub(r'\d+', 'NUM', 'abc123def456')
+print(result)  # &quot;abcNUMdefNUM&quot;
+
+# split() - Split by pattern
+result = re.split(r'[,\s;]+', 'apple, banana; orange')
+print(result)  # ['apple', 'banana', 'orange']
+
+# compile() - Pre-compile pattern (efficient for repeated use)
+pattern = re.compile(r'\d+')
+result = pattern.findall('abc123def456')
+print(result)  # ['123', '456']
+</code></pre>
+<h3>3.6 Practical Regex Examples</h3>
+<pre><code class="language-python">import re
+
+# Email validation
+email_pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+print(re.match(email_pattern, &quot;user@example.com&quot;))  # Match
+print(re.match(email_pattern, &quot;invalid-email&quot;))     # None
+
+# Phone number validation (Indian format)
+phone_pattern = r'^(\+91[\s\-]?)?[6-9]\d{9}$'
+print(re.match(phone_pattern, &quot;+91 9876543210&quot;))   # Match
+print(re.match(phone_pattern, &quot;9876543210&quot;))         # Match
+print(re.match(phone_pattern, &quot;1234567890&quot;))         # None (starts with non-6/7/8/9)
+
+# Password strength check
+password_pattern = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@&lt;span class=&quot;math-src&quot; data-math=&quot;1&quot;&gt;&lt;/span&gt;!%*?&amp;]{8,}$'
+print(re.match(password_pattern, &quot;MyPass123!&quot;))  # Match (has lowercase, uppercase, digit, special char)
+
+# Extract URLs from text
+text = &quot;Visit https://example.com or http://test.org for more&quot;
+url_pattern = r'https?://[^\s]+'
+print(re.findall(url_pattern, text))  # ['https://example.com', 'http://test.org']
+
+# Extract dates
+text = &quot;Events on 2025-01-15 and 2025-12-31&quot;
+date_pattern = r'\d{4}-\d{2}-\d{2}'
+print(re.findall(date_pattern, text))  # ['2025-01-15', '2025-12-31']
+
+# Word boundaries
+text = &quot;The cat sat on the mat&quot;
+print(re.findall(r'\bthe\b', text, re.IGNORECASE))  # ['The', 'the']
+print(re.findall(r'\bthe\b', text))                   # ['the']
+
+# Case-insensitive search
+text = &quot;Hello HELLO hello&quot;
+print(re.findall(r'hello', text))                      # ['Hello', 'hello'] (lowercase only)
+print(re.findall(r'hello', text, re.IGNORECASE))       # ['Hello', 'HELLO', 'hello']
+print(re.findall(r'hello', text, re.I))                 # Same as IGNORECASE
+</code></pre>
+<h3>3.7 Regex Compilation Flags</h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>re.IGNORECASE</code> / <code>re.I</code></td>
+<td>Case-insensitive matching</td>
+</tr>
+<tr>
+<td><code>re.MULTILINE</code> / <code>re.M</code></td>
+<td>^ and $ match at line boundaries</td>
+</tr>
+<tr>
+<td><code>re.DOTALL</code> / <code>re.S</code></td>
+<td>. matches any character including newline</td>
+</tr>
+<tr>
+<td><code>re.VERBOSE</code> / <code>re.X</code></td>
+<td>Allow comments and whitespace in pattern</td>
+</tr>
+<tr>
+<td><code>re.ASCII</code> / <code>re.A</code></td>
+<td>Make \w, \b, \s match ASCII only</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write a Python function to check if a string is a valid email address.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">import re
+
+def is_valid_email(email):
+    pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+    return re.match(pattern, email) is not None
+
+print(is_valid_email(&quot;user@example.com&quot;))  # True
+print(is_valid_email(&quot;invalid-email&quot;))      # False
+</code></pre>
+<p><strong>Example 2:</strong> Write a generator function to produce Fibonacci numbers.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">def fibonacci_gen(n):
+    &quot;&quot;&quot;Generate first n Fibonacci numbers.&quot;&quot;&quot;
+    a, b = 0, 1
+    for _ in range(n):
+        yield a
+        a, b = b, a + b
+
+# Use the generator
+fib = fibonacci_gen(10)
+for num in fib:
+    print(num, end=&quot; &quot;)  # 0 1 1 2 3 5 8 13 21 34
+</code></pre>
+<p><strong>Example 3:</strong> Write a function to count word frequency in a string.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">def word_frequency(text):
+    import re
+    words = re.findall(r'\b\w+\b', text.lower())
+    freq = {}
+    for word in words:
+        freq[word] = freq.get(word, 0) + 1
+    return freq
+
+text = &quot;The cat sat on the mat the cat also sat&quot;
+print(word_frequency(text))
+# {'the': 3, 'cat': 2, 'sat': 2, 'on': 1, 'mat': 1, 'also': 1}
+</code></pre>
+<p><strong>Example 4:</strong> Write a decorator that measures execution time of a function.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">import time
+import functools
+
+def timer(func):
+    &quot;&quot;&quot;Decorator to measure execution time.&quot;&quot;&quot;
+    @functools.wraps(func)
+    def wrapper(*args, **kwargs):
+        start = time.time()
+        result = func(*args, **kwargs)
+        end = time.time()
+        print(f&quot;{func.__name__} took {end - start:.4f} seconds&quot;)
+        return result
+    return wrapper
+
+@timer
+def slow_function():
+    time.sleep(2)
+    return &quot;Done!&quot;
+
+slow_function()  # slow_function took 2.0003 seconds
+</code></pre>
+<p><strong>Example 5:</strong> Write a regex to extract all phone numbers from a text.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">import re
+
+text = &quot;Contact us at 9876543210 or +91 91234 56789 or call 8765432100&quot;
+
+# Pattern for Indian phone numbers
+phone_pattern = r'\+?\d{1,4}[-\s]?\d{5}[-\s]?\d{5}'
+phones = re.findall(phone_pattern, text)
+print(phones)  # ['9876543210', '+91 91234 56789', '8765432100']
+</code></pre>
+<hr>
+<h2>5. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Function parameter types</strong> — Default, keyword, *args, **kwargs
+2. <strong>Lambda functions</strong> — Usage with map, filter, reduce
+3. <strong>Generators</strong> — yield keyword, advantages
+4. <strong>Module imports</strong> — import, from...import, alias
+5. <strong>Regex patterns</strong> — Meta characters, special sequences, practical examples
+6. <strong>Decorators</strong> — @syntax, use cases</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> What is a lambda function?; What is a generator?; Define regex
+- <strong>5 marks:</strong> Explain *args and **kwargs; Explain re module functions; Explain decorators
+- <strong>10 marks:</strong> Explain all types of function arguments with examples; Explain regular expressions with practical examples</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting that default arguments must come after required arguments
+- ❌ Modifying mutable default arguments (e.g., <code>def func(lst=[])</code>)
+- ❌ Forgetting <code>import functools</code> for decorators with <code>@functools.wraps</code>
+- ❌ Confusing <code>match()</code> (from start) with <code>search()</code> (anywhere)
+- ❌ Not using raw strings (r'...') for regex patterns
+- ❌ Forgetting that <code>yield</code> returns a generator, not a list</p>
+<hr>
+<h2>6. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I define and call functions with all parameter types?</li>
+<li>[ ] Can I explain pass by object reference?</li>
+<li>[ ] Can I explain local vs global scope with examples?</li>
+<li>[ ] Can I write lambda functions with map, filter, reduce?</li>
+<li>[ ] Can I write recursive functions?</li>
+<li>[ ] Can I write generators using yield?</li>
+<li>[ ] Can I explain decorators and write a simple one?</li>
+<li>[ ] Can I import modules using all methods (import, from...import, alias)?</li>
+<li>[ ] Can I use math, random, os, and sys modules?</li>
+<li>[ ] Can I create a custom module?</li>
+<li>[ ] Can I explain all regex meta characters?</li>
+<li>[ ] Can I explain all regex special sequences?</li>
+<li>[ ] Can I use re.match(), re.search(), re.findall(), re.sub(), re.split()?</li>
+<li>[ ] Can I write regex for email, phone number, and password validation?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

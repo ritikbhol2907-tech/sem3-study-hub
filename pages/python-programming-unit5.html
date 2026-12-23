@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5: Object-Oriented Programming, Computer Programming with Python</title>
+<meta name="description" content="Object-Oriented Programming notes for Computer Programming with Python">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../python-programming.html">Back to Computer Programming with Python</a></p><div class="prose"><h1>Unit 5: Object-Oriented Programming using Python</h1>
+<p><strong>Course:</strong> Computer Programming with Python (CTBL-PCC-303)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 08 Hours (26.7% of total)</p>
+<hr>
+<h2>1. Introduction to OOP</h2>
+<h3>1.1 What is OOP?</h3>
+<p><strong>Object-Oriented Programming (OOP)</strong> is a programming paradigm that organizes code around <strong>objects</strong> (instances of <strong>classes</strong>) rather than functions and logic. Objects bundle data (attributes) and behavior (methods) together.</p>
+<h3>1.2 Core OOP Principles</h3>
+<table>
+<thead>
+<tr>
+<th>Principle</th>
+<th>Description</th>
+<th>Python Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td>Bundling data and methods, hiding internals</td>
+<td>Private variables with <code>_</code> or <code>__</code> prefix</td>
+</tr>
+<tr>
+<td><strong>Inheritance</strong></td>
+<td>Creating new classes from existing classes</td>
+<td><code>class Child(Parent):</code></td>
+</tr>
+<tr>
+<td><strong>Polymorphism</strong></td>
+<td>Same interface, different implementations</td>
+<td>Method overriding, operator overloading</td>
+</tr>
+<tr>
+<td><strong>Abstraction</strong></td>
+<td>Hiding implementation details, showing only essentials</td>
+<td>Abstract base classes (abc module)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 Procedural vs Object-Oriented Programming</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Procedural</th>
+<th>Object-Oriented</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Focus</strong></td>
+<td>Functions and logic</td>
+<td>Objects and data</td>
+</tr>
+<tr>
+<td><strong>Data Access</strong></td>
+<td>Global data access</td>
+<td>Encapsulated data</td>
+</tr>
+<tr>
+<td><strong>Reusability</strong></td>
+<td>Limited</td>
+<td>High (inheritance)</td>
+</tr>
+<tr>
+<td><strong>Flexibility</strong></td>
+<td>Rigid</td>
+<td>Flexible</td>
+</tr>
+<tr>
+<td><strong>Real-world modeling</strong></td>
+<td>Difficult</td>
+<td>Natural</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. Classes and Objects</h2>
+<h3>2.1 Class Definition</h3>
+<pre><code class="language-python"># Basic class definition
+class Student:
+    &quot;&quot;&quot;A class to represent a student.&quot;&quot;&quot;
+
+    # Class variable (shared by all instances)
+    university = &quot;NFSU&quot;
+
+    # Constructor (initializer)
+    def __init__(self, name, roll_number, age):
+        # Instance variables (unique to each object)
+        self.name = name
+        self.roll_number = roll_number
+        self.age = age
+        self.grades = []
+
+    # Instance methods
+    def add_grade(self, subject, grade):
+        self.grades.append({&quot;subject&quot;: subject, &quot;grade&quot;: grade})
+
+    def get_gpa(self):
+        if not self.grades:
+            return 0
+        total = sum(g[&quot;grade&quot;] for g in self.grades)
+        return total / len(self.grades)
+
+    def display(self):
+        print(f&quot;Name: {self.name}&quot;)
+        print(f&quot;Roll No: {self.roll_number}&quot;)
+        print(f&quot;Age: {self.age}&quot;)
+        print(f&quot;University: {Student.university}&quot;)  # Access class variable
+        print(f&quot;GPA: {self.get_gpa():.2f}&quot;)
+
+    # String representation
+    def __str__(self):
+        return f&quot;Student({self.name}, {self.roll_number})&quot;
+
+# Creating objects (instances)
+student1 = Student(&quot;Alice&quot;, &quot;CS2025001&quot;, 20)
+student2 = Student(&quot;Bob&quot;, &quot;CS2025002&quot;, 21)
+
+# Accessing attributes
+print(student1.name)          # Alice
+print(student1.roll_number)   # CS2025001
+print(student1.university)    # NFSU (class variable)
+
+# Calling methods
+student1.add_grade(&quot;Math&quot;, 90)
+student1.add_grade(&quot;Physics&quot;, 85)
+student1.display()
+
+print(student1)               # Student(Alice, CS2025001)
+</code></pre>
+<h3>2.2 Types of Attributes</h3>
+<pre><code class="language-python">class Person:
+    # Class attributes (defined at class level)
+    species = &quot;Human&quot;
+    population = 0
+
+    def __init__(self, name, age):
+        self.name = name           # Instance attribute (public)
+        self._age = age            # Protected attribute (convention)
+        self.__ssn = &quot;123456&quot;      # Private attribute (name mangling)
+
+        # Increment class attribute
+        Person.population += 1
+
+    def get_age(self):
+        return self._age
+
+    def set_age(self, age):
+        if 0 &lt;= age &lt;= 150:
+            self._age = age
+
+    # Property decorator for getter/setter
+    @property
+    def age(self):
+        return self._age
+
+    @age.setter
+    def age(self, value):
+        if 0 &lt;= value &lt;= 150:
+            self._age = value
+        else:
+            raise ValueError(&quot;Age must be between 0 and 150&quot;)
+
+    def __get_ssn(self):
+        return self.__ssn
+
+    def get_ssn(self):
+        return self.__get_ssn()
+
+person = Person(&quot;Alice&quot;, 25)
+print(person.name)        # Alice (public)
+print(person._age)        # 25 (protected — by convention)
+# print(person.__ssn)     # AttributeError (private)
+print(person.get_ssn())   # 123456
+print(person.age)         # 25 (via property getter)
+person.age = 30           # 30 (via property setter)
+</code></pre>
+<h3>2.3 Special (Dunder/Magic) Methods</h3>
+<pre><code class="language-python">class Vector:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __repr__(self):
+        return f&quot;Vector({self.x}, {self.y})&quot;
+
+    def __str__(self):
+        return f&quot;({self.x}, {self.y})&quot;
+
+    def __len__(self):
+        return 2
+
+    def __getitem__(self, index):
+        if index == 0:
+            return self.x
+        elif index == 1:
+            return self.y
+        raise IndexError(&quot;Index out of range&quot;)
+
+    def __setitem__(self, index, value):
+        if index == 0:
+            self.x = value
+        elif index == 1:
+            self.y = value
+        else:
+            raise IndexError(&quot;Index out of range&quot;)
+
+    def __add__(self, other):
+        return Vector(self.x + other.x, self.y + other.y)
+
+    def __sub__(self, other):
+        return Vector(self.x - other.x, self.y - other.y)
+
+    def __mul__(self, scalar):
+        return Vector(self.x * scalar, self.y * scalar)
+
+    def __eq__(self, other):
+        return self.x == other.x and self.y == other.y
+
+    def __abs__(self):
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+    def __bool__(self):
+        return self.x != 0 or self.y != 0
+
+v1 = Vector(1, 2)
+v2 = Vector(3, 4)
+
+print(repr(v1))         # Vector(1, 2)
+print(str(v1))          # (1, 2)
+print(len(v1))          # 2
+print(v1[0])            # 1
+print(v1 + v2)          # (4, 6)
+print(v1 - v2)          # (-2, -2)
+print(v1 * 3)           # (3, 6)
+print(v1 == v2)         # False
+print(abs(v1))          # 2.236...
+print(bool(v1))         # True
+</code></pre>
+<hr>
+<h2>3. Inheritance</h2>
+<h3>3.1 Types of Inheritance</h3>
+<h4>3.1.1 Single Inheritance</h4>
+<pre><code class="language-python">class Animal:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def speak(self):
+        return &quot;...&quot;
+
+    def display(self):
+        print(f&quot;Name: {self.name}, Age: {self.age}&quot;)
+
+class Dog(Animal):  # Single inheritance
+    def __init__(self, name, age, breed):
+        super().__init__(name, age)  # Call parent constructor
+        self.breed = breed
+
+    def speak(self):  # Method overriding
+        return &quot;Woof!&quot;
+
+    def fetch(self):
+        return f&quot;{self.name} fetches the ball&quot;
+
+dog = Dog(&quot;Buddy&quot;, 3, &quot;Golden Retriever&quot;)
+dog.display()       # Name: Buddy, Age: 3
+print(dog.speak())  # Woof!
+print(dog.fetch())  # Buddy fetches the ball
+</code></pre>
+<h4>3.1.2 Multi-level Inheritance</h4>
+<pre><code class="language-python">class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        return &quot;...&quot;
+
+class Mammal(Animal):  # Level 1
+    def __init__(self, name, has_fur):
+        super().__init__(name)
+        self.has_fur = has_fur
+
+    def breathe(self):
+        return &quot;Breathing...&quot;
+
+class Dog(Mammal):  # Level 2 (multi-level)
+    def __init__(self, name, breed):
+        super().__init__(name, True)
+        self.breed = breed
+
+    def speak(self):
+        return &quot;Woof!&quot;
+
+dog = Dog(&quot;Buddy&quot;, &quot;Labrador&quot;)
+print(dog.name)       # Buddy (from Animal)
+print(dog.has_fur)    # True (from Mammal)
+print(dog.breed)      # Labrador (from Dog)
+print(dog.speak())    # Woof! (overridden in Dog)
+print(dog.breathe())  # Breathing... (from Mammal)
+</code></pre>
+<h4>3.1.3 Hierarchical Inheritance</h4>
+<pre><code class="language-python">class Vehicle:
+    def __init__(self, brand):
+        self.brand = brand
+
+    def start(self):
+        return f&quot;{self.brand} starting...&quot;
+
+# Hierarchical: multiple children from one parent
+class Car(Vehicle):
+    def __init__(self, brand, model):
+        super().__init__(brand)
+        self.model = model
+
+    def drive(self):
+        return f&quot;Driving {self.brand} {self.model}&quot;
+
+class Motorcycle(Vehicle):
+    def __init__(self, brand, type_):
+        super().__init__(brand)
+        self.type_ = type_
+
+    def wheelie(self):
+        return f&quot;Doing a wheelie on {self.brand}&quot;
+
+class Truck(Vehicle):
+    def __init__(self, brand, capacity):
+        super().__init__(brand)
+        self.capacity = capacity
+
+    def haul(self):
+        return f&quot;Hauling {self.capacity} tons in {self.brand}&quot;
+
+car = Car(&quot;Toyota&quot;, &quot;Camry&quot;)
+bike = Motorcycle(&quot;Honda&quot;, &quot;Sport&quot;)
+truck = Truck(&quot;Ford&quot;, 20)
+
+print(car.start())       # Toyota starting...
+print(bike.start())      # Honda starting...
+print(truck.start())     # Ford starting...
+print(car.drive())       # Driving Toyota Camry
+print(bike.wheelie())    # Doing a wheelie on Honda
+print(truck.haul())      # Hauling 20 tons in Ford
+</code></pre>
+<h4>3.1.4 Multiple Inheritance</h4>
+<pre><code class="language-python">class Flyer:
+    def fly(self):
+        return &quot;Flying...&quot;
+
+class Swimmer:
+    def swim(self):
+        return &quot;Swimming...&quot;
+
+class Runner:
+    def run(self):
+        return &quot;Running...&quot;
+
+# Multiple inheritance (child inherits from multiple parents)
+class Duck(Flyer, Swimmer):
+    def quack(self):
+        return &quot;Quack!&quot;
+
+class AmphibiousCar(Flyer, Swimmer):
+    def drive(self):
+        return &quot;Driving...&quot;
+
+duck = Duck()
+print(duck.fly())      # Flying... (from Flyer)
+print(duck.swim())     # Swimming... (from Swimmer)
+print(duck.quack())    # Quack! (from Duck)
+
+car = AmphibiousCar()
+print(car.fly())       # Flying... (from Flyer)
+print(car.swim())      # Swimming... (from Swimmer)
+print(car.drive())     # Driving... (from AmphibiousCar)
+</code></pre>
+<h3>3.2 Constructor in Inheritance</h3>
+<pre><code class="language-python">class Base:
+    def __init__(self, x):
+        self.x = x
+        print(&quot;Base constructor&quot;)
+
+class Derived1(Base):
+    def __init__(self, x, y):
+        super().__init__(x)  # Call parent constructor
+        self.y = y
+        print(&quot;Derived1 constructor&quot;)
+
+class Derived2(Derived1):
+    def __init__(self, x, y, z):
+        super().__init__(x, y)  # Call grandparent
+        self.z = z
+        print(&quot;Derived2 constructor&quot;)
+
+obj = Derived2(1, 2, 3)
+# Output:
+# Base constructor
+# Derived1 constructor
+# Derived2 constructor
+</code></pre>
+<h3>3.3 Method Resolution Order (MRO)</h3>
+<p>Python uses <strong>C3 Linearization</strong> to determine the order in which base classes are searched.</p>
+<pre><code class="language-python">class A:
+    def greet(self):
+        return &quot;Hello from A&quot;
+
+class B(A):
+    pass
+
+class C(A):
+    def greet(self):
+        return &quot;Hello from C&quot;
+
+class D(B, C):
+    pass
+
+d = D()
+print(d.greet())  # Hello from C
+print(D.mro())    # [&lt;class 'D'&gt;, &lt;class 'B'&gt;, &lt;class 'C'&gt;, &lt;class 'A'&gt;, &lt;class 'object'&gt;]
+
+# MRO determines which method is called in multiple inheritance
+# Order: D → B → C → A → object
+</code></pre>
+<p><strong>super() Function:</strong></p>
+<pre><code class="language-python">class Parent:
+    def __init__(self):
+        print(&quot;Parent init&quot;)
+        self.parent_attr = &quot;I'm parent&quot;
+
+class Child(Parent):
+    def __init__(self):
+        super().__init__()  # Call parent's __init__
+        print(&quot;Child init&quot;)
+        self.child_attr = &quot;I'm child&quot;
+
+child = Child()
+# Parent init
+# Child init
+</code></pre>
+<hr>
+<h2>4. Polymorphism</h2>
+<h3>4.1 Method Overriding</h3>
+<pre><code class="language-python">class Shape:
+    def area(self):
+        raise NotImplementedError(&quot;Subclass must implement&quot;)
+
+    def perimeter(self):
+        raise NotImplementedError(&quot;Subclass must implement&quot;)
+
+    def display(self):
+        print(f&quot;Area: {self.area():.2f}, Perimeter: {self.perimeter():.2f}&quot;)
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+    def perimeter(self):
+        return 2 * 3.14159 * self.radius
+
+class Rectangle(Shape):
+    def __init__(self, length, width):
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+
+class Square(Rectangle):
+    def __init__(self, side):
+        super().__init__(side, side)
+
+shapes = [Circle(5), Rectangle(4, 6), Square(3)]
+for shape in shapes:
+    shape.display()
+    print()
+
+# Method overriding with same interface
+def print_area(shape):
+    print(f&quot;Area: {shape.area():.2f}&quot;)
+
+for shape in shapes:
+    print_area(shape)  # Polymorphism: same function, different behavior
+</code></pre>
+<h3>4.2 Duck Typing</h3>
+<p>Python follows the <strong>duck typing</strong> philosophy: "If it walks like a duck and quacks like a duck, it's a duck."</p>
+<pre><code class="language-python">class Dog:
+    def speak(self):
+        return &quot;Woof!&quot;
+
+class Cat:
+    def speak(self):
+        return &quot;Meow!&quot;
+
+class Robot:
+    def speak(self):
+        return &quot;Beep Boop!&quot;
+
+def make_it_speak(animal):
+    # No type checking — relies on duck typing
+    print(animal.speak())
+
+make_it_speak(Dog())    # Woof!
+make_it_speak(Cat())    # Meow!
+make_it_speak(Robot())  # Beep Boop!
+</code></pre>
+<h3>4.3 Operator Overloading</h3>
+<pre><code class="language-python">class Number:
+    def __init__(self, value):
+        self.value = value
+
+    def __add__(self, other):
+        if isinstance(other, Number):
+            return Number(self.value + other.value)
+        return Number(self.value + other)
+
+    def __sub__(self, other):
+        return Number(self.value - other.value)
+
+    def __mul__(self, other):
+        return Number(self.value * other.value)
+
+    def __eq__(self, other):
+        return self.value == other.value
+
+    def __lt__(self, other):
+        return self.value &lt; other.value
+
+    def __gt__(self, other):
+        return self.value &gt; other.value
+
+    def __le__(self, other):
+        return self.value &lt;= other.value
+
+    def __ge__(self, other):
+        return self.value &gt;= other.value
+
+    def __str__(self):
+        return str(self.value)
+
+    def __abs__(self):
+        return Number(abs(self.value))
+
+n1 = Number(10)
+n2 = Number(5)
+
+print(n1 + n2)    # 15
+print(n1 - n2)    # 5
+print(n1 * n2)    # 50
+print(n1 == n2)   # False
+print(n1 &gt; n2)    # True
+print(n1 &lt; n2)    # False
+print(abs(Number(-5)))  # 5
+</code></pre>
+<h3>4.4 Method Overloading (Simulated)</h3>
+<p>Python does not support true method overloading. Use <code>*args</code>, <code>**kwargs</code>, or <code>None</code> defaults.</p>
+<pre><code class="language-python">class Calculator:
+    def add(self, a=None, b=None, c=None):
+        if a is not None and b is not None and c is not None:
+            return a + b + c
+        elif a is not None and b is not None:
+            return a + b
+        elif a is not None:
+            return a
+        return 0
+
+calc = Calculator()
+print(calc.add(1, 2))         # 3
+print(calc.add(1, 2, 3))      # 6
+print(calc.add(5))            # 5
+</code></pre>
+<hr>
+<h2>5. Abstract Classes and Interfaces</h2>
+<h3>5.1 Introduction</h3>
+<p>An <strong>abstract class</strong> is a class that cannot be instantiated and may contain abstract methods (methods without implementation). Abstract classes are used to define a common interface for subclasses.</p>
+<p><strong>Python's <code>abc</code> module</strong> provides support for abstract base classes.</p>
+<h3>5.2 Abstract Methods and Classes</h3>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+# Abstract base class
+class Shape(ABC):
+    def __init__(self, color):
+        self.color = color
+
+    @abstractmethod
+    def area(self):
+        &quot;&quot;&quot;Calculate area - must be implemented by subclasses.&quot;&quot;&quot;
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        &quot;&quot;&quot;Calculate perimeter - must be implemented by subclasses.&quot;&quot;&quot;
+        pass
+
+    def display(self):
+        &quot;&quot;&quot;Concrete method (has implementation).&quot;&quot;&quot;
+        print(f&quot;Shape({self.color}), Area: {self.area():.2f}, Perimeter: {self.perimeter():.2f}&quot;)
+
+    @abstractmethod
+    def describe(self):
+        &quot;&quot;&quot;Another abstract method.&quot;&quot;&quot;
+        pass
+
+# Concrete subclass (must implement all abstract methods)
+class Circle(Shape):
+    def __init__(self, color, radius):
+        super().__init__(color)
+        self.radius = radius
+
+    def area(self):
+        return 3.14159 * self.radius ** 2
+
+    def perimeter(self):
+        return 2 * 3.14159 * self.radius
+
+    def describe(self):
+        return f&quot;Circle with radius {self.radius}&quot;
+
+class Rectangle(Shape):
+    def __init__(self, color, length, width):
+        super().__init__(color)
+        self.length = length
+        self.width = width
+
+    def area(self):
+        return self.length * self.width
+
+    def perimeter(self):
+        return 2 * (self.length + self.width)
+
+    def describe(self):
+        return f&quot;Rectangle {self.length}x{self.width}&quot;
+
+# Abstract classes cannot be instantiated
+# shape = Shape(&quot;red&quot;)  # TypeError: Can't instantiate abstract class
+
+# Concrete objects can be created
+circle = Circle(&quot;blue&quot;, 5)
+rectangle = Rectangle(&quot;green&quot;, 4, 6)
+
+circle.display()      # Shape(blue), Area: 78.54, Perimeter: 31.42
+rectangle.display()   # Shape(green), Area: 24.00, Perimeter: 20.00
+print(circle.describe())  # Circle with radius 5
+</code></pre>
+<h3>5.3 Abstract Classes vs Interfaces</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Abstract Class</th>
+<th>Interface (ABC)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Implementation</strong></td>
+<td>Can have both abstract and concrete methods</td>
+<td>Only abstract methods (by convention)</td>
+</tr>
+<tr>
+<td><strong>Constructor</strong></td>
+<td>Can have <code>__init__</code></td>
+<td>Cannot have <code>__init__</code> (by convention)</td>
+</tr>
+<tr>
+<td><strong>Multiple inheritance</strong></td>
+<td>Python allows it for abstract classes</td>
+<td>Python allows it</td>
+</tr>
+<tr>
+<td><strong>Access modifiers</strong></td>
+<td>Can have private/protected members</td>
+<td>All methods are public</td>
+</tr>
+<tr>
+<td><strong>State</strong></td>
+<td>Can maintain state</td>
+<td>Cannot maintain state</td>
+</tr>
+<tr>
+<td><strong>Python</strong></td>
+<td><code>ABC</code> + <code>@abstractmethod</code></td>
+<td><code>ABC</code> with only <code>@abstractmethod</code> methods</td>
+</tr>
+</tbody>
+</table>
+<h3>5.4 Interface Implementation in Python</h3>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+# Interface-like abstract class
+class PaymentGateway(ABC):
+    @abstractmethod
+    def pay(self, amount):
+        pass
+
+    @abstractmethod
+    def refund(self, amount):
+        pass
+
+    @abstractmethod
+    def get_status(self, transaction_id):
+        pass
+
+class PayPalGateway(PaymentGateway):
+    def pay(self, amount):
+        return f&quot;PayPal: Paid ${amount}&quot;
+
+    def refund(self, amount):
+        return f&quot;PayPal: Refunded ${amount}&quot;
+
+    def get_status(self, transaction_id):
+        return f&quot;PayPal status for {transaction_id}: Completed&quot;
+
+class StripeGateway(PaymentGateway):
+    def pay(self, amount):
+        return f&quot;Stripe: Paid ${amount}&quot;
+
+    def refund(self, amount):
+        return f&quot;Stripe: Refunded ${amount}&quot;
+
+    def get_status(self, transaction_id):
+        return f&quot;Stripe status for {transaction_id}: Completed&quot;
+
+# Polymorphism with interfaces
+def process_payment(gateway, amount, txn_id):
+    print(gateway.pay(amount))
+    print(gateway.get_status(txn_id))
+    print(gateway.refund(amount))
+    print(&quot;---&quot;)
+
+process_payment(PayPalGateway(), 100, &quot;TXN001&quot;)
+process_payment(StripeGateway(), 200, &quot;TXN002&quot;)
+</code></pre>
+<h3>5.5 @abstractmethod and @abstractproperty</h3>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+class Vehicle(ABC):
+    @property
+    @abstractmethod
+    def num_wheels(self):
+        &quot;&quot;&quot;Number of wheels - implemented by subclasses.&quot;&quot;&quot;
+        pass
+
+    @abstractmethod
+    def start_engine(self):
+        pass
+
+    def display(self):
+        print(f&quot;Vehicle with {self.num_wheels} wheels&quot;)
+
+class Car(Vehicle):
+    @property
+    def num_wheels(self):
+        return 4
+
+    def start_engine(self):
+        return &quot;Car engine started&quot;
+
+class Bicycle(Vehicle):
+    @property
+    def num_wheels(self):
+        return 2
+
+    def start_engine(self):
+        return &quot;Bicycle (pedal started)&quot;
+
+car = Car()
+print(car.num_wheels)  # 4
+car.start_engine()     # Car engine started
+car.display()          # Vehicle with 4 wheels
+</code></pre>
+<hr>
+<h2>6. Solved Examples</h2>
+<p><strong>Example 1:</strong> Create a BankAccount class with deposit, withdraw, and transfer methods.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">class BankAccount:
+    def __init__(self, account_number, owner, balance=0):
+        self._account_number = account_number
+        self._owner = owner
+        self._balance = balance
+
+    @property
+    def balance(self):
+        return self._balance
+
+    def deposit(self, amount):
+        if amount &gt; 0:
+            self._balance += amount
+            return True
+        return False
+
+    def withdraw(self, amount):
+        if 0 &lt; amount &lt;= self._balance:
+            self._balance -= amount
+            return True
+        return False
+
+    def transfer(self, other_account, amount):
+        if self.withdraw(amount):
+            other_account.deposit(amount)
+            return True
+        return False
+
+    def __str__(self):
+        return f&quot;BankAccount({self._account_number}, {self._owner}, Balance: {self._balance})&quot;
+
+acc1 = BankAccount(&quot;12345&quot;, &quot;Alice&quot;, 1000)
+acc2 = BankAccount(&quot;67890&quot;, &quot;Bob&quot;, 500)
+acc1.transfer(acc2, 200)
+print(acc1)  # BankAccount(12345, Alice, Balance: 800)
+print(acc2)  # BankAccount(67890, Bob, Balance: 700)
+</code></pre>
+<p><strong>Example 2:</strong> Demonstrate method overloading in Python.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">class MathOps:
+    def calculate(self, *args):
+        if len(args) == 2:
+            return args[0] + args[1]
+        elif len(args) == 3:
+            return args[0] + args[1] + args[2]
+        elif len(args) == 0:
+            return 0
+        raise ValueError(&quot;Unsupported number of arguments&quot;)
+
+math = MathOps()
+print(math.calculate(2, 3))      # 5
+print(math.calculate(1, 2, 3))   # 6
+print(math.calculate())          # 0
+</code></pre>
+<p><strong>Example 3:</strong> Create an abstract class for shapes and demonstrate polymorphism.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Triangle(Shape):
+    def __init__(self, base, height):
+        self.base = base
+        self.height = height
+
+    def area(self):
+        return 0.5 * self.base * self.height
+
+class Trapezium(Shape):
+    def __init__(self, a, b, h):
+        self.a = a
+        self.b = b
+        self.h = h
+
+    def area(self):
+        return 0.5 * (self.a + self.b) * self.h
+
+shapes = [Triangle(4, 5), Trapezium(3, 5, 4)]
+for shape in shapes:
+    print(f&quot;Area: {shape.area():.2f}&quot;)
+</code></pre>
+<p><strong>Example 4:</strong> Demonstrate multiple inheritance and MRO.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-python">class A:
+    def greet(self):
+        return &quot;A&quot;
+
+class B(A):
+    def greet(self):
+        return &quot;B&quot;
+
+class C(A):
+    def greet(self):
+        return &quot;C&quot;
+
+class D(B, C):
+    pass
+
+d = D()
+print(d.greet())       # B
+print(D.__mro__)
+# (&lt;class 'D'&gt;, &lt;class 'B'&gt;, &lt;class 'C'&gt;, &lt;class 'A'&gt;, &lt;class 'object'&gt;)
+</code></pre>
+<hr>
+<h2>7. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>Classes and objects</strong> — Class vs instance variables, <code>__init__</code>, <code>self</code>
+2. <strong>Inheritance types</strong> — Single, multi-level, hierarchical, multiple
+3. <strong>super() and MRO</strong> — Method Resolution Order
+4. <strong>Method overriding</strong> — Polymorphism with examples
+5. <strong>Abstract classes</strong> — <code>abc</code> module, <code>@abstractmethod</code>, <code>@abstractproperty</code>
+6. <strong>Operator overloading</strong> — <code>__add__</code>, <code>__str__</code>, <code>__eq__</code>, etc.
+7. <strong>Duck typing</strong> — Philosophy and examples</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define class; What is inheritance?; Define polymorphism
+- <strong>5 marks:</strong> Explain inheritance types; Explain abstract classes; Explain duck typing
+- <strong>10 marks:</strong> Explain OOP principles with examples; Explain multiple inheritance with MRO; Create an abstract class with concrete implementations</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting <code>self</code> parameter in methods
+- ❌ Not calling <code>super().__init__()</code> in child constructors
+- ❌ Confusing class variables with instance variables
+- ❌ Forgetting that abstract classes cannot be instantiated
+- ❌ Not implementing all abstract methods in subclasses
+- ❌ Using <code>isinstance()</code> instead of duck typing in Python</p>
+<hr>
+<h2>8. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I define a class with constructor, methods, and attributes?</li>
+<li>[ ] Can I differentiate between class variables and instance variables?</li>
+<li>[ ] Can I explain access modifiers (public, protected, private) in Python?</li>
+<li>[ ] Can I use <code>@property</code> for getter/setter?</li>
+<li>[ ] Can I write special/dunder methods (<code>__str__</code>, <code>__repr__</code>, <code>__add__</code>, <code>__eq__</code>)?</li>
+<li>[ ] Can I explain all four types of inheritance with diagrams?</li>
+<li>[ ] Can I write constructors in inherited classes?</li>
+<li>[ ] Can I explain MRO and use <code>super()</code>?</li>
+<li>[ ] Can I demonstrate method overriding?</li>
+<li>[ ] Can I explain duck typing with examples?</li>
+<li>[ ] Can I write operator overloading programs?</li>
+<li>[ ] Can I simulate method overloading in Python?</li>
+<li>[ ] Can I create abstract classes using the <code>abc</code> module?</li>
+<li>[ ] Can I differentiate between abstract classes and interfaces?</li>
+<li>[ ] Can I create a complete OOP program (e.g., Bank, Student, Vehicle)?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

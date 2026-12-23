@@ -1,0 +1,1484 @@
+{
+  "subjects": [
+    {
+      "folder": "Data Structures & Algorithms",
+      "name": "Data Structure & Algorithms",
+      "code": "CTBL-PCC-301",
+      "slug": "data-structures-algorithms",
+      "short": "DSA",
+      "tag": "DSA",
+      "objectives": [
+        "To develop proficiency in the specification, representation, and implementation of Data Types and Data Structures",
+        "To be able to carry out the Analysis of various Algorithms for mainly Time and Space Complexity",
+        "To learn different types of linear and non-linear data structures and hashing techniques",
+        "To get a good understanding of applications of Data Structures",
+        "To develop a base for advanced computer science study"
+      ],
+      "cos": [
+        {
+          "co": "CO1",
+          "desc": "Able to learn different types of data structures, their implementation, and their applications"
+        },
+        {
+          "co": "CO2",
+          "desc": "Able to analyze the time and space complexity of different algorithms"
+        },
+        {
+          "co": "CO3",
+          "desc": "Able to use different data structures in Software Implementation"
+        },
+        {
+          "co": "CO4",
+          "desc": "Able to choose the suitable data structure for a given problem statement"
+        },
+        {
+          "co": "CO5",
+          "desc": "Able to understand the concept of hashing and its applications"
+        }
+      ],
+      "units": [
+        {
+          "num": 1,
+          "title": "Introduction to Data Structures",
+          "file": "pages/data-structures-algorithms-unit1.html",
+          "words": 2218,
+          "hours": 6,
+          "weightage": "6 Hours (12.0% of total contact hours)",
+          "difficulty": "⭐ (Easy - Foundation for the entire course)",
+          "importance": "⭐⭐⭐⭐⭐ (Critical - Asymptotic analysis is asked in every exam)",
+          "topics_html": "<ul>\n<li>Data Structures concepts</li>\n<li>Data types – primitive and non-primitive</li>\n<li><strong>Asymptotic Notations:</strong> O (Big-O), Ω (Omega), Θ (Theta), o (Little-o) with examples</li>\n<li>Time &amp; Space Analysis of Algorithms</li>\n<li>Concept of <strong>Iteration and Recursion</strong> (Types of iteration and recursion)</li>\n<li>Introduction to types of Data Structures – Linear &amp; Non-Linear Data Structures</li>\n</ul>"
+        },
+        {
+          "num": 2,
+          "title": "Sorting and Searching Algorithms",
+          "file": "pages/data-structures-algorithms-unit2.html",
+          "words": 3125,
+          "hours": 8,
+          "weightage": "8 Hours (16.0% of total contact hours)",
+          "difficulty": "⭐⭐ (Moderate - Algorithmic thinking required)",
+          "importance": "⭐⭐⭐⭐⭐ (Always has direct questions - sorting comparisons are frequent)",
+          "topics_html": "<ul>\n<li><strong>Sorting Algorithms and their complexity:</strong></li>\n<li>Selection Sort</li>\n<li>Bubble Sort</li>\n<li>Insertion Sort</li>\n<li>Merge Sort</li>\n<li>Quick Sort</li>\n<li>Shell Sort</li>\n<li><strong>Searching Algorithms and their complexity:</strong></li>\n<li>Sequential Search</li>\n<li>Binary Search</li>\n</ul>"
+        },
+        {
+          "num": 3,
+          "title": "Linear Data Structures",
+          "file": "pages/data-structures-algorithms-unit3.html",
+          "words": 3292,
+          "hours": 13,
+          "weightage": "13 Hours (26.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate to Hard - Core practical portion)",
+          "importance": "⭐⭐⭐⭐⭐ (Highest weightage unit - Most important for exams and coding)",
+          "topics_html": "<ul>\n<li><strong>Array:</strong></li>\n<li>Representation of arrays</li>\n<li>Types of array</li>\n<li>Dynamic array creation</li>\n<li>Applications of arrays</li>\n<li><strong>Stack:</strong></li>\n<li>Definitions &amp; Concepts</li>\n<li>Operations on Stacks</li>\n<li>Applications of Stack</li>\n<li>Polish Expression (Prefix)</li>\n<li>Reverse Polish Expression (Postfix) and their evaluation</li>\n<li>Evaluation of Expression</li>\n<li><strong>Queue:</strong></li>\n<li>Definitions &amp; Concepts</li>\n<li>Operations on Queue</li>\n<li>Types of Queue</li>\n<li>Applications of Queue</li>\n<li><strong>Linked List:</strong></li>\n<li>Definitions &amp; Concepts</li>\n<li>Types of Linked Lists (Singly, Doubly, Circular)</li>\n<li>Applications of each Linked List</li>\n<li>Linked implementation of Stack and Queue</li>\n</ul>"
+        },
+        {
+          "num": 4,
+          "title": "Non-Linear Data Structure Tree",
+          "file": "pages/data-structures-algorithms-unit4.html",
+          "words": 3029,
+          "hours": 9,
+          "weightage": "9 Hours (18.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Tree traversals and AVL rotations need practice)",
+          "importance": "⭐⭐⭐⭐⭐ (High-yield topic for interviews and university exams)",
+          "topics_html": "<ul>\n<li>Definitions and Concepts</li>\n<li>Representation of Binary Tree</li>\n<li><strong>Binary Tree Traversals:</strong></li>\n<li>In-order Traversal</li>\n<li>Post-order Traversal</li>\n<li>Pre-order Traversal</li>\n<li>Conversion of General Trees to Binary Trees</li>\n<li><strong>Binary Search Tree (BST)</strong> and its operations:</li>\n<li>Insert</li>\n<li>Delete</li>\n<li>Traversal</li>\n<li><strong>AVL Tree</strong> with its operations:</li>\n<li>Insert</li>\n<li>Delete</li>\n<li>Traversal</li>\n<li>Introduction to <strong>Threaded Binary Tree</strong></li>\n<li><strong>B-Tree</strong> and <strong>B+ Tree</strong></li>\n</ul>"
+        },
+        {
+          "num": 5,
+          "title": "Graphs and Hashing",
+          "file": "pages/data-structures-algorithms-unit5.html",
+          "words": 3605,
+          "hours": 9,
+          "weightage": "9 Hours (18.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Graph algorithms are conceptually heavy)",
+          "importance": "⭐⭐⭐⭐⭐ (Critical for both theory exams and coding interviews)",
+          "topics_html": "<ul>\n<li><strong>Graph:</strong></li>\n<li>Definition and concept of graph</li>\n<li>Different types of graph</li>\n<li>Representation of graph in computer memory (Adjacency Matrix, Adjacency List)</li>\n<li><strong>BFS</strong> (Breadth-First Search)</li>\n<li><strong>DFS</strong> (Depth-First Search)</li>\n<li><strong>Minimum Spanning Tree:</strong><ul>\n<li>Prim's Algorithm</li>\n<li>Kruskal's Algorithm</li>\n</ul>\n</li>\n<li>Concept of <strong>Shortest Path</strong></li>\n<li><strong>Hashing:</strong></li>\n<li>The Symbol Table</li>\n<li>Hashing Functions</li>\n<li><strong>Collision Resolution Techniques:</strong><ul>\n<li>Open Hashing (Chaining)</li>\n<li>Closed Hashing (Open Addressing)</li>\n</ul>\n</li>\n</ul>"
+        }
+      ],
+      "distribution": [
+        {
+          "roman": "I",
+          "topic": "Introduction to Data Structures",
+          "hours": 6,
+          "pct": "12.0%",
+          "stars": "⭐"
+        },
+        {
+          "roman": "II",
+          "topic": "Sorting & Searching Algorithms",
+          "hours": 8,
+          "pct": "16.0%",
+          "stars": "⭐⭐"
+        },
+        {
+          "roman": "III",
+          "topic": "Linear Data Structures",
+          "hours": 13,
+          "pct": "26.0%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "IV",
+          "topic": "Non-Linear Data Structure - Tree",
+          "hours": 9,
+          "pct": "18.0%",
+          "stars": "⭐⭐⭐⭐"
+        },
+        {
+          "roman": "V",
+          "topic": "Non-Linear Data Structure - Graph & Hashing",
+          "hours": 9,
+          "pct": "18.0%",
+          "stars": "⭐⭐⭐⭐"
+        }
+      ],
+      "books": [
+        {
+          "n": 1,
+          "title": "Data Structures & Algorithms",
+          "author": "Aho, Hopcroft & Ullman",
+          "publisher": "PHI Learning"
+        },
+        {
+          "n": 2,
+          "title": "Data Structures and Algorithms",
+          "author": "Aho, Ullman & Hopcroft",
+          "publisher": "Pearson"
+        },
+        {
+          "n": 3,
+          "title": "Data Structures by Schaum's Outline",
+          "author": "Seymour Lipschutz",
+          "publisher": "McGraw-Hill"
+        },
+        {
+          "n": 4,
+          "title": "Data Structures and Algorithms in C++",
+          "author": "Michael T. Goodrich",
+          "publisher": "Wiley"
+        },
+        {
+          "n": 5,
+          "title": "Data Structures and Algorithms",
+          "author": "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein (CLRS)",
+          "publisher": "PHI Publication"
+        },
+        {
+          "n": 6,
+          "title": "Data Structures using C and C++",
+          "author": "Yedidyah Langsam, Augenstein, Tenenbaum",
+          "publisher": "Pearson Education India"
+        },
+        {
+          "n": 7,
+          "title": "Design and Analysis of Algorithms",
+          "author": "S. Sridhar",
+          "publisher": "Oxford University Press"
+        }
+      ],
+      "checklist": {
+        "Must-Know Algorithms": [
+          "All 6 sorting algorithms with best/average/worst case complexity",
+          "Binary Search implementation",
+          "Stack operations: Push, Pop, Peek",
+          "Queue operations: Enqueue, Dequeue",
+          "Linked List: Insert, Delete, Traverse (Singly, Doubly, Circular)",
+          "Tree Traversals: Inorder, Preorder, Postorder",
+          "BST Insert & Delete operations",
+          "AVL Tree: LL, RR, LR, RL rotations",
+          "BFS & DFS traversal algorithms",
+          "Prim's & Kruskal's MST algorithms",
+          "Hashing Functions & Collision Resolution Techniques"
+        ],
+        "Must-Know Complexity Table": [],
+        "Practice Priorities": [
+          "Solve at least 10 problems on each sorting algorithm (trace/complexity)",
+          "Implement Stack, Queue, and all Linked List types in C/C++/Java",
+          "Practice tree traversals with 10+ different tree structures",
+          "Solve AVL tree insertion/deletion with 5+ cases",
+          "Trace BFS/DFS on 5+ different graphs",
+          "Implement MST algorithms on sample graphs",
+          "Solve hash table collision resolution with chaining and open addressing",
+          "Solve at least 5 previous year university questions per unit"
+        ]
+      },
+      "strategy_html": "<h3>Key Strengths of the Syllabus</h3>\n<ol>\n<li><strong>Well-structured progression</strong> - From basic concepts (asymptotic analysis) to advanced topics (graphs, hashing)</li>\n<li><strong>Balanced theory-practical</strong> - Includes hands-on practical component (1 hr/week)</li>\n<li><strong>Interview-friendly</strong> - Topics directly map to top technical interview questions (FAANG-level)</li>\n<li><strong>Foundation for advanced courses</strong> - Critical for DBMS, Operating Systems, Computer Networks, and AI/ML</li>\n</ol>\n<h3>Challenging Areas (Focus Areas)</h3>\n<ol>\n<li><strong>Unit 3 (Linear DS)</strong> - Longest unit, linked list implementations require coding practice</li>\n<li><strong>Unit 4 (Trees)</strong> - AVL tree rotations and B/B+ tree operations are complex</li>\n<li><strong>Unit 5 (Graphs &amp; Hashing)</strong> - BFS/DFS, MST algorithms, and collision resolution need thorough understanding</li>\n</ol>\n<h3>Exam Strategy</h3>\n<h4>High-Yield Topics (Expected 35-45 marks)</h4>\n<ul>\n<li><strong>Asymptotic Notations &amp; Recurrence Relations</strong> (Unit I) - Always has at least 1 question</li>\n<li><strong>Sorting Algorithms Comparison</strong> (Unit II) - Complexity table is a guaranteed question</li>\n<li><strong>Linear Data Structures - Stack/Queue/LL</strong> (Unit III) - Application-based questions are common</li>\n<li><strong>BST &amp; AVL Tree Operations</strong> (Unit IV) - Tree traversals and balancing algorithms</li>\n</ul>\n<h4>Moderate-Yield Topics (Expected 20-30 marks)</h4>\n<ul>\n<li><strong>Searching Algorithms</strong> (Unit II) - Binary search variations</li>\n<li><strong>Graph Traversals</strong> (Unit V) - BFS/DFS implementation</li>\n<li><strong>Hashing &amp; Collisions</strong> (Unit V) - Hash functions and collision techniques</li>\n<li><strong>MST Algorithms</strong> (Unit V) - Prim's and Kruskal's</li>\n</ul>\n<h4>Scoring Topics</h4>\n<ul>\n<li><strong>Polish/Reverse Polish Expressions</strong> - Algorithmic and straightforward</li>\n<li><strong>Array Operations</strong> - Basic and scoring</li>\n<li><strong>Linked List Operations</strong> - Diagram-based questions are easy to score</li>\n<li><strong>Tree Traversals</strong> (Inorder, Preorder, Postorder) - Always scoring</li>\n</ul>\n<h3>Suggested Study Timeline (12 Weeks)</h3>\n<table>\n<thead>\n<tr>\n<th>Weeks</th>\n<th>Focus</th>\n<th>Units</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Asymptotic Notations &amp; Recursion</td>\n<td>Unit I</td>\n</tr>\n<tr>\n<td>2-3</td>\n<td>Sorting &amp; Searching Algorithms</td>\n<td>Unit II</td>\n</tr>\n<tr>\n<td>4-6</td>\n<td>Arrays, Stack, Queue, Linked Lists</td>\n<td>Unit III</td>\n</tr>\n<tr>\n<td>7-8</td>\n<td>Binary Trees, BST, AVL Trees</td>\n<td>Unit IV</td>\n</tr>\n<tr>\n<td>9-10</td>\n<td>Graphs, Hashing</td>\n<td>Unit V</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Previous Year Papers</td>\n<td>All Units</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Revision &amp; Weak Areas</td>\n<td>All Units</td>\n</tr>\n</tbody>\n</table>\n<hr>",
+      "cross_html": "<table>\n<thead>\n<tr>\n<th>Related Subject</th>\n<th>Connection</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Database Management Systems</strong></td>\n<td>B+ Trees are the foundation of DB indexing</td>\n</tr>\n<tr>\n<td><strong>Operating Systems</strong></td>\n<td>Data structures used in process scheduling, memory management</td>\n</tr>\n<tr>\n<td><strong>Computer Networks</strong></td>\n<td>Graph algorithms used in routing protocols</td>\n</tr>\n<tr>\n<td><strong>Computer Programming with Python</strong></td>\n<td>Practical implementation of all data structures</td>\n</tr>\n<tr>\n<td><strong>Design and Analysis of Algorithms</strong></td>\n<td>Natural progression - DSA is the foundation</td>\n</tr>\n<tr>\n<td><strong>Cyber Security</strong></td>\n<td>Hashing techniques are core to cryptography and data integrity</td>\n</tr>\n</tbody>\n</table>\n<hr>"
+    },
+    {
+      "folder": "Python Programming",
+      "name": "Computer Programming with Python",
+      "code": "CTBL-PCC-303",
+      "slug": "python-programming",
+      "short": "Python",
+      "tag": "PY",
+      "objectives": [
+        "To introduce students to Python programming, including its execution modes, memory management, and control structures for problem-solving",
+        "To develop proficiency in handling Python's built-in data structures such as strings, lists, tuples, dictionaries, sets, and arrays",
+        "To enable students to implement modular programming using functions, modules, and regular expressions for efficient coding",
+        "To familiarize students with file handling, exception handling and networking concepts for real-world application development",
+        "To apply object-oriented programming principles in Python, including inheritance, polymorphism, and abstract classes for software design"
+      ],
+      "cos": [
+        {
+          "co": "CO1",
+          "desc": "Interpret the fundamental Python syntax and semantics and be fluent in the use of Python control flow statements"
+        },
+        {
+          "co": "CO2",
+          "desc": "Express proficiency in the handling of data structures and functions"
+        },
+        {
+          "co": "CO3",
+          "desc": "Determine the methods to create and manipulate Python programs by utilizing the data structures like lists, dictionaries, tuples and sets"
+        },
+        {
+          "co": "CO4",
+          "desc": "Identify the commonly used operations involving file systems and regular expressions"
+        },
+        {
+          "co": "CO5",
+          "desc": "Apply Python programming skills to solve real world cyber security problems"
+        }
+      ],
+      "units": [
+        {
+          "num": 1,
+          "title": "Introduction to Python",
+          "file": "pages/python-programming-unit1.html",
+          "words": 3190,
+          "hours": 9,
+          "weightage": "9 Hours (30.0% of total contact hours)",
+          "difficulty": "⭐ (Easy - Beginner-friendly, quick to grasp)",
+          "importance": "⭐⭐⭐⭐ (Foundation for all Python programming)",
+          "topics_html": "<ul>\n<li><strong>Features of Python:</strong> Interpreted, Dynamic typing, High-level, Open-source, Extensible</li>\n<li><strong>Execution Modes:</strong></li>\n<li>Script Mode (.py files)</li>\n<li>Shell/Interactive Mode (REPL)</li>\n<li><strong>Memory Management:</strong></li>\n<li>Memory management in Python (heap memory)</li>\n<li>Garbage collection (reference counting + cyclic GC)</li>\n<li><strong>Built-in Data Types:</strong></li>\n<li>Numbers (int, float, complex, bool)</li>\n<li>Strings, Lists, Tuples, Sets, Dictionaries</li>\n<li>Type conversion and type checking</li>\n<li><strong>Input and Output Statements:</strong> <code>input()</code>, <code>print()</code> with formatting</li>\n<li><strong>Operators:</strong> Arithmetic, Relational, Logical, Bitwise, Assignment, Ternary, Membership, Identity</li>\n<li><strong>Condition Statements:</strong></li>\n<li><code>if</code>, <code>if-else</code>, <code>nested if-else</code></li>\n<li><strong>Looping Statements:</strong></li>\n<li><code>for</code> loop (with <code>range()</code>)</li>\n<li><code>while</code> loop</li>\n<li>Nested loops</li>\n<li><strong>Control Structure:</strong></li>\n<li><code>break</code>, <code>continue</code>, <code>pass</code></li>\n<li><strong>Command-line arguments</strong> (<code>sys.argv</code>, <code>argparse</code>)</li>\n</ul>"
+        },
+        {
+          "num": 2,
+          "title": "Data Structures in Python",
+          "file": "pages/python-programming-unit2.html",
+          "words": 3103,
+          "hours": 10,
+          "weightage": "10 Hours (33.3% of total contact hours)",
+          "difficulty": "⭐⭐ (Easy to Moderate - Practice-based)",
+          "importance": "⭐⭐⭐⭐⭐ (Core Python, heavily tested in theory and practical)",
+          "topics_html": "<ul>\n<li><strong>Strings:</strong></li>\n<li>Creating strings and operations (concatenation, repetition, slicing)</li>\n<li>String methods (upper, lower, split, join, find, replace, strip, etc.)</li>\n<li><strong>Lists and Tuples:</strong></li>\n<li>Creating Lists and Tuples</li>\n<li>Operations on Lists and Tuples (append, extend, pop, remove, sort, reverse)</li>\n<li>List comprehensions</li>\n<li>Tuple unpacking</li>\n<li><strong>Dictionaries:</strong></li>\n<li>Operations on dictionaries</li>\n<li>Dictionary methods (keys(), values(), items(), get(), setdefault())</li>\n<li>Sorting elements</li>\n<li>Conversion of list and strings to dictionary</li>\n<li>Passing dictionaries to functions</li>\n<li><strong>Ordered Dictionary</strong> (from collections)</li>\n<li><strong>Sets in Python:</strong></li>\n<li>Creating and manipulating sets</li>\n<li>Set operations (union, intersection, difference, symmetric difference)</li>\n<li><strong>Arrays:</strong></li>\n<li>Types of arrays</li>\n<li>Operations on arrays</li>\n<li>Multi-dimensional arrays</li>\n<li>Introduction to <code>array</code> module and <code>numpy</code></li>\n</ul>"
+        },
+        {
+          "num": 3,
+          "title": "Functions, Modules, and Regular Expression",
+          "file": "pages/python-programming-unit3.html",
+          "words": 2924,
+          "hours": 9,
+          "weightage": "9 Hours (30.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate - Regular expressions need practice)",
+          "importance": "⭐⭐⭐⭐⭐ (Core for both theory exams and real-world Python usage)",
+          "topics_html": "<ul>\n<li><strong>Functions:</strong></li>\n<li>Defining and calling functions</li>\n<li>Returning results</li>\n<li>Pass by object reference (argument passing mechanism)</li>\n<li>Formal and actual arguments</li>\n<li>Default arguments</li>\n<li>Variable-length arguments (<code>*args</code>, <code>**kwargs</code>)</li>\n<li>Anonymous functions (<strong>Lambda functions</strong>)</li>\n<li><strong>Filter &amp; Reduce Functions</strong></li>\n<li>Functional decorators (<code>@decorator</code>)</li>\n<li>Generators (<code>yield</code>)</li>\n<li><strong>Modules:</strong></li>\n<li>Importing modules (<code>import</code>, <code>from...import</code>)</li>\n<li><strong>math module</strong> (sqrt, sin, cos, factorial, etc.)</li>\n<li><strong>random module</strong> (randint, choice, shuffle, etc.)</li>\n<li><strong>os module</strong> (file/directory operations)</li>\n<li><strong>sys module</strong> (system-specific parameters)</li>\n<li>Creating Custom Modules</li>\n<li><strong>Regular Expression:</strong></li>\n<li>re module</li>\n<li>RegEx functions (match, search, findall, sub, split)</li>\n<li>RegEx Meta Characters (<code>^</code>, <code>$</code>, <code>.</code>, <code>*</code>, <code>+</code>, <code>?</code>, <code>[]</code>, <code>{}</code>, <code>\\</code>)</li>\n<li>RegEx sequences (<code>\\d</code>, <code>\\w</code>, <code>\\s</code>, <code>\\D</code>, <code>\\W</code>, <code>\\S</code>)</li>\n</ul>"
+        },
+        {
+          "num": 4,
+          "title": "Exception Handling, File Handling, and Networking",
+          "file": "pages/python-programming-unit4.html",
+          "words": 2372,
+          "hours": 9,
+          "weightage": "9 Hours (30.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate - Networking concepts add complexity)",
+          "importance": "⭐⭐⭐⭐ (Critical for cyber security applications)",
+          "topics_html": "<ul>\n<li><strong>Exception Handling:</strong></li>\n<li>Types of Errors vs Exceptions</li>\n<li><code>try</code>, <code>except</code>, <code>else</code>, <code>finally</code> blocks</li>\n<li>Types of exceptions (ValueError, TypeError, IndexError, KeyError, etc.)</li>\n<li><code>assert</code> statement</li>\n<li><strong>User-defined exceptions</strong> (raising custom exceptions)</li>\n<li><strong>File Handling:</strong></li>\n<li>Types of files (text files, binary files)</li>\n<li>Working with text files (open, read, write, append modes)</li>\n<li>Working with binary files (pickle module)</li>\n<li>Random accessing of files (<code>seek()</code>, <code>tell()</code>)</li>\n<li>Zipping and unzipping files (<code>zipfile</code> module)</li>\n<li><strong>Networking:</strong></li>\n<li>Introduction to <strong>Sockets</strong></li>\n<li><strong>Client-Server Architecture</strong></li>\n<li>Understanding <strong>IP Addresses, Ports, and Protocols</strong> (TCP/UDP)</li>\n<li><strong>Socket Module</strong> (creating socket, bind, listen, accept, connect)</li>\n<li><strong>Requests Module</strong> (HTTP requests)</li>\n<li><strong>URLLib Module</strong> (urlretrieve, urlopen)</li>\n</ul>"
+        },
+        {
+          "num": 5,
+          "title": "Object-Oriented Programming",
+          "file": "pages/python-programming-unit5.html",
+          "words": 2688,
+          "hours": 8,
+          "weightage": "8 Hours (26.7% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate - OOP concepts need practice)",
+          "importance": "⭐⭐⭐⭐ (Essential for software design and advanced Python)",
+          "topics_html": "<ul>\n<li><strong>Classes and Objects:</strong></li>\n<li>Class definition, object creation</li>\n<li><strong>Constructors</strong> (<code>__init__</code>)</li>\n<li><strong>Inheritance &amp; Polymorphism:</strong></li>\n<li>Types of Inheritance (Single, Multi-level, Hierarchical, Multiple)</li>\n<li>Constructors in Inheritance</li>\n<li><strong>Overriding</strong> Class Constructors and Methods</li>\n<li><strong>Method Resolution Order (MRO)</strong> – <code>super()</code>, <code>__mro__</code></li>\n<li><strong>Duck Typing Philosophy</strong> of Python</li>\n<li><strong>Method Overloading</strong> (simulated in Python)</li>\n<li><strong>Method Overriding</strong></li>\n<li><strong>Operator Overloading</strong> (<code>__add__</code>, <code>__str__</code>, etc.)</li>\n<li><strong>Abstract Classes and Interfaces:</strong></li>\n<li><strong>Abstract Method</strong> and <strong>Abstract Class</strong> (using <code>abc</code> module)</li>\n<li><strong>Interfaces in Python</strong> (Duck typing vs ABC)</li>\n<li><strong>Abstract Classes vs Interfaces</strong></li>\n</ul>"
+        }
+      ],
+      "distribution": [
+        {
+          "roman": "I",
+          "topic": "Introduction to Python",
+          "hours": 9,
+          "pct": "30.0%",
+          "stars": "⭐"
+        },
+        {
+          "roman": "II",
+          "topic": "Data Structures in Python",
+          "hours": 10,
+          "pct": "33.3%",
+          "stars": "⭐⭐"
+        },
+        {
+          "roman": "III",
+          "topic": "Functions, Modules & RegEx",
+          "hours": 9,
+          "pct": "30.0%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "IV",
+          "topic": "Exception, File Handling & Networking",
+          "hours": 9,
+          "pct": "30.0%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "V",
+          "topic": "Object-Oriented Programming",
+          "hours": 8,
+          "pct": "26.7%",
+          "stars": "⭐⭐⭐"
+        }
+      ],
+      "books": [
+        {
+          "n": 1,
+          "title": "Core Python Applications Programming",
+          "author": "Wesley J. Chun",
+          "publisher": "Pearson Education India"
+        },
+        {
+          "n": 2,
+          "title": "Automate the Boring Stuff with Python",
+          "author": "Al Sweigart",
+          "publisher": "No Starch Press"
+        },
+        {
+          "n": 3,
+          "title": "Introduction to Computation and Programming Using Python",
+          "author": "John V. Guttag",
+          "publisher": "PHI Publication"
+        },
+        {
+          "n": 4,
+          "title": "Introduction to Computer Science Using Python",
+          "author": "Charles Dierbach",
+          "publisher": "Wiley India"
+        },
+        {
+          "n": 5,
+          "title": "Python Crash Course",
+          "author": "Eric Matthes",
+          "publisher": "No Starch Press"
+        }
+      ],
+      "checklist": {
+        "Must-Know Python Concepts": [
+          "Variable types and dynamic typing",
+          "Operators (all types)",
+          "if-else, for, while, nested structures",
+          "break, continue, pass",
+          "Command-line arguments"
+        ],
+        "Must-Know Data Structures": [
+          "String: slicing, methods, immutability",
+          "List: operations, list comprehensions, mutability",
+          "Tuple: unpacking, immutability, when to use",
+          "Dictionary: methods, sorting, ordered dict",
+          "Sets: operations, when to use vs list/dict"
+        ],
+        "Must-Know Functions & Modules": [
+          "*args and **kwargs",
+          "Lambda functions",
+          "map(), filter(), reduce()",
+          "Decorators (@symbol)",
+          "Generators (yield)",
+          "Built-in modules: math, random, os, sys",
+          "Creating custom modules"
+        ],
+        "Must-Know OOP Concepts": [
+          "Classes and Objects",
+          "__init__ constructor",
+          "Types of inheritance",
+          "super() and MRO",
+          "Operator overloading (__add__, __str__)",
+          "Abstract classes and methods (abc module)",
+          "Duck typing philosophy"
+        ],
+        "Practice Priorities": [
+          "Write 10+ programs using list comprehensions",
+          "Practice 5+ RegEx patterns for email/phone/URL matching",
+          "Write exception handling for file operations",
+          "Implement file compression (zip/unzip) in Python",
+          "Write a simple client-server socket program",
+          "Create 5+ OOP programs (Bank, Student, Vehicle, etc.)",
+          "Practice previous year code-based questions"
+        ]
+      },
+      "strategy_html": "<h3>Key Strengths of the Syllabus</h3>\n<ol>\n<li><strong>Beginner-friendly</strong> - Python is an excellent first programming language</li>\n<li><strong>Cyber Security Relevance</strong> - Networking, file handling, and scripting directly apply to security</li>\n<li><strong>Practical utility</strong> - Python is the #1 scripting language in cybersecurity (automation, analysis)</li>\n<li><strong>Well-balanced</strong> - Covers basics → OOP → practical applications</li>\n</ol>\n<h3>Challenging Areas (Focus Areas)</h3>\n<ol>\n<li><strong>Unit 3 (Regular Expressions)</strong> - Meta characters and sequences are confusing at first</li>\n<li><strong>Unit 4 (Networking)</strong> - Socket programming concepts are new for beginners</li>\n<li><strong>Unit 5 (OOP)</strong> - Multiple inheritance, MRO, and abstract classes need clear understanding</li>\n</ol>\n<h3>Exam Strategy</h3>\n<h4>High-Yield Topics (Expected 30-40 marks)</h4>\n<ul>\n<li><strong>Python Built-in Data Structures</strong> (Unit II) - Lists, Dicts, Tuples operations</li>\n<li><strong>Functions &amp; Lambda</strong> (Unit III) - Default args, *args, **kwargs, decorators</li>\n<li><strong>Exception Handling</strong> (Unit IV) - try-except-finally, custom exceptions</li>\n<li><strong>File Handling</strong> (Unit IV) - Read/write operations, text vs binary files</li>\n<li><strong>OOP Concepts</strong> (Unit V) - Inheritance types, constructors, MRO, abstract classes</li>\n</ul>\n<h4>Moderate-Yield Topics (Expected 20-25 marks)</h4>\n<ul>\n<li><strong>Control Structures</strong> (Unit I) - Loops, break/continue/pass</li>\n<li><strong>String Operations</strong> (Unit II) - Methods and slicing</li>\n<li><strong>Regular Expressions</strong> (Unit III) - Patterns and matching</li>\n<li><strong>Networking Basics</strong> (Unit IV) - Socket module, TCP/UDP</li>\n</ul>\n<h4>Scoring Topics</h4>\n<ul>\n<li><strong>Python Features</strong> - Interpreted, dynamically-typed, high-level</li>\n<li><strong>List Comprehensions</strong> - Compact and scoring</li>\n<li><strong>Decorators</strong> - Easy theory + simple code examples</li>\n<li><strong>Abstract Classes</strong> - Clear definitions with examples</li>\n</ul>\n<h3>Suggested Study Timeline (10 Weeks)</h3>\n<table>\n<thead>\n<tr>\n<th>Weeks</th>\n<th>Focus</th>\n<th>Units</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1-2</td>\n<td>Python Basics &amp; Control Structures</td>\n<td>Unit I</td>\n</tr>\n<tr>\n<td>2-3</td>\n<td>Data Structures (Strings, Lists, Dicts, Sets)</td>\n<td>Unit II</td>\n</tr>\n<tr>\n<td>4-5</td>\n<td>Functions, Modules, Lambda, RegEx</td>\n<td>Unit III</td>\n</tr>\n<tr>\n<td>6-7</td>\n<td>Exception Handling, File Handling, Networking</td>\n<td>Unit IV</td>\n</tr>\n<tr>\n<td>8-9</td>\n<td>Object-Oriented Programming</td>\n<td>Unit V</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Previous Year Papers + Practical</td>\n<td>All Units</td>\n</tr>\n</tbody>\n</table>\n<hr>",
+      "cross_html": "<table>\n<thead>\n<tr>\n<th>Related Subject</th>\n<th>Connection</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Data Structure &amp; Algorithms</strong></td>\n<td>Python implements all data structures natively</td>\n</tr>\n<tr>\n<td><strong>Database Management Systems</strong></td>\n<td>Python DB-API (sqlite3, pymysql, psycopg2) for database connectivity</td>\n</tr>\n<tr>\n<td><strong>Computer Programming with Python Lab</strong></td>\n<td>Practical implementation of all theoretical concepts</td>\n</tr>\n<tr>\n<td><strong>Essentials of Cyber Security</strong></td>\n<td>Python used for security scripting, packet analysis, automation</td>\n</tr>\n<tr>\n<td><strong>Web Application Development</strong></td>\n<td>Flask/Django frameworks use Python</td>\n</tr>\n</tbody>\n</table>\n<hr>"
+    },
+    {
+      "folder": "Database Management System",
+      "name": "Database Management Systems",
+      "code": "CTBL-PCC-302",
+      "slug": "database-management-system",
+      "short": "DBMS",
+      "tag": "DB",
+      "objectives": [
+        "To Understand basic concepts of database systems and its architecture",
+        "To Extrapolate types of data models and database systems normalization concept",
+        "To Distinguish between the DDL, DCL, TCL, DML, DQL. Extrapolate the restricting and sorting the data",
+        "To understand the concepts of joining grouping and subquery",
+        "To understand the concepts of PL/SQL"
+      ],
+      "cos": [
+        {
+          "co": "CO1",
+          "desc": "Understanding database schema and database instances"
+        },
+        {
+          "co": "CO2",
+          "desc": "Understanding the methodology of logical model and physical model"
+        },
+        {
+          "co": "CO3",
+          "desc": "Identify Structure Query Language statements used in creation and manipulation of database"
+        },
+        {
+          "co": "CO4",
+          "desc": "Write and execute complex queries in SQL to retrieve and manipulate data from a database"
+        },
+        {
+          "co": "CO5",
+          "desc": "Demonstrate proficiency in transaction management and PL/SQL programming"
+        }
+      ],
+      "units": [
+        {
+          "num": 1,
+          "title": "Basic Concepts and Database Architecture",
+          "file": "pages/database-management-system-unit1.html",
+          "words": 3755,
+          "hours": 9,
+          "weightage": "9 Hours (22.5% of total contact hours)",
+          "difficulty": "⭐⭐ (Moderate - Foundation concepts, mostly theory)",
+          "importance": "⭐⭐⭐⭐⭐ (Core theory portion, high-yield for exams)",
+          "topics_html": "<ul>\n<li>Introduction to Data, Information, Data Item or Field, Database and Database Systems</li>\n<li>Records, Files, Metadata, System Catalogue</li>\n<li>Data Warehouse, Data dictionary</li>\n<li>DBA (Database Administrator)</li>\n<li>File oriented System vs Database System</li>\n<li><strong>Database System Architecture:</strong> Schemas, Sub-Schemas, Instances</li>\n<li><strong>Three-Level ANSI-SPARC Database Architecture:</strong></li>\n<li>Internal Level (Physical Level)</li>\n<li>Conceptual Level (Logical Level)</li>\n<li>External Level (View Level)</li>\n<li>Advantages of Three-Tier Architecture</li>\n<li>Functions of DBMS</li>\n<li><strong>Types of Data Models:</strong></li>\n<li>Physical Data Models</li>\n<li>Hierarchical Data Model</li>\n<li>Network Data Model</li>\n<li><strong>Relational Data Model</strong> (Most important)</li>\n<li>Entity-Relationship (E-R) Data Model</li>\n<li>Object-oriented Data Model</li>\n<li><strong>Types of Database Systems:</strong></li>\n<li>Centralized Database System</li>\n<li>Parallel Database System</li>\n<li>Client-Server Database System</li>\n<li>Distributed Database System</li>\n<li>NoSQL DB</li>\n<li>Vector DB</li>\n<li>Real-time Database</li>\n</ul>"
+        },
+        {
+          "num": 2,
+          "title": "ER Model and Normalization",
+          "file": "pages/database-management-system-unit2.html",
+          "words": 2800,
+          "hours": 5,
+          "weightage": "5 Hours (12.5% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate to Hard - Normalization requires practice)",
+          "importance": "⭐⭐⭐⭐⭐ (Normalization is a guaranteed exam topic)",
+          "topics_html": "<ul>\n<li><strong>Entity-Relationship (ER) Model:</strong></li>\n<li>Basic ER Concepts</li>\n<li>Entities, Relationship, Attributes</li>\n<li>E-R Diagram symbols and notation</li>\n<li>Examples of E-R Diagrams</li>\n<li><strong>Specialization and Generalization</strong></li>\n<li><strong>Normalization:</strong></li>\n<li>Introduction to Normalization</li>\n<li><strong>First Normal Form (1NF)</strong></li>\n<li><strong>Second Normal Form (2NF)</strong></li>\n<li><strong>Third Normal Form (3NF)</strong></li>\n<li><strong>Boyce-Codd Normal Form (BCNF)</strong></li>\n</ul>"
+        },
+        {
+          "num": 3,
+          "title": "SQL Statements",
+          "file": "pages/database-management-system-unit3.html",
+          "words": 2467,
+          "hours": 12,
+          "weightage": "12 Hours (30.0% of total contact hours)",
+          "difficulty": "⭐⭐ (Moderate - Hands-on, practice-heavy)",
+          "importance": "⭐⭐⭐⭐⭐ (Largest unit, SQL is the most practical and scoring part)",
+          "topics_html": "<ul>\n<li><strong>DDL (Data Definition Language):</strong></li>\n<li>Use of DDL Statements to Create and Manage Tables</li>\n<li>Constraints at table creation (PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK)</li>\n<li>Schema objects</li>\n<li><strong>DML (Data Manipulation Language):</strong></li>\n<li>INSERT, UPDATE, DELETE statements</li>\n<li>Save and discard changes with COMMIT and ROLLBACK</li>\n<li><strong>DQL (Data Query Language):</strong></li>\n<li><strong>SELECT Statement:</strong> Restricting and Sorting Data</li>\n<li><strong>Single Row Functions:</strong><ul>\n<li>Character Functions: LOWER, UPPER, INITCAP, CONCAT, SUBSTR, LENGTH, INSTR, LPAD, RPAD, TRIM, REPLACE</li>\n<li>Date Functions: ROUND, TRUNC, MONTHS_BETWEEN, ADD_MONTHS, NEXT_DAY, LAST_DAY</li>\n<li>Conversion Functions: TO_CHAR, TO_NUMBER, TO_DATE</li>\n<li>General Functions: NVL, NVL2, COALESCE, CASE WHEN</li>\n</ul>\n</li>\n<li><strong>Aggregate Functions:</strong> SUM, AVG, COUNT, MAX, MIN</li>\n</ul>"
+        },
+        {
+          "num": 4,
+          "title": "Joining Grouping and Subqueries",
+          "file": "pages/database-management-system-unit4.html",
+          "words": 2529,
+          "hours": 9,
+          "weightage": "9 Hours (22.5% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Complex queries require logical thinking)",
+          "importance": "⭐⭐⭐⭐⭐ (High-yield for both exams and interviews)",
+          "topics_html": "<ul>\n<li><strong>Aggregate Data Using Group Functions</strong></li>\n<li><strong>GROUP BY clause</strong> - Divide retrieved data in groups</li>\n<li><strong>HAVING clause</strong> - Exclude groups of data</li>\n<li><strong>Joins:</strong></li>\n<li>INNER JOIN</li>\n<li>LEFT OUTER JOIN</li>\n<li>RIGHT OUTER JOIN</li>\n<li>FULL OUTER JOIN</li>\n<li>SELF JOIN</li>\n<li>CROSS JOIN</li>\n<li><strong>Sub-queries:</strong></li>\n<li>Types of Sub-queries (Single-row, Multi-row, Multi-column, Nested)</li>\n<li>Correlated Subqueries</li>\n<li>EXISTS and NOT EXISTS operators</li>\n<li>WITH clause (Common Table Expressions)</li>\n<li><strong>UPDATE and DELETE Rows</strong> using sub-queries</li>\n</ul>"
+        },
+        {
+          "num": 5,
+          "title": "Advance Concepts and PL SQL",
+          "file": "pages/database-management-system-unit5.html",
+          "words": 3017,
+          "hours": 11,
+          "weightage": "11 Hours (27.5% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - PL/SQL is conceptually rich)",
+          "importance": "⭐⭐⭐⭐⭐ (Critical for practical exams and industry relevance)",
+          "topics_html": "<ul>\n<li><strong>Transaction Processing:</strong></li>\n<li>Concept of Transactions and Schedules</li>\n<li><strong>ACID Properties:</strong><ul>\n<li>Atomicity</li>\n<li>Consistency</li>\n<li>Isolation</li>\n<li>Durability</li>\n</ul>\n</li>\n<li><strong>PL/SQL Programming:</strong></li>\n<li>Introduction to PL/SQL</li>\n<li>Loops and Conditions in PL/SQL (FOR, WHILE, LOOP, IF-ELSE, CASE)</li>\n<li>Record Types in PL/SQL</li>\n<li><strong>Cursors:</strong><ul>\n<li>Cursor Attributes (%FOUND, %NOTFOUND, %ISOPEN, %ROWCOUNT)</li>\n<li>Cursor in PL/SQL (Implicit and Explicit)</li>\n</ul>\n</li>\n<li>Exception Handling</li>\n<li><strong>Procedures and Functions</strong></li>\n<li><strong>Triggers</strong></li>\n<li><strong>Packages</strong></li>\n</ul>"
+        }
+      ],
+      "distribution": [
+        {
+          "roman": "I",
+          "topic": "Basic Concepts & DB Architecture",
+          "hours": 9,
+          "pct": "22.5%",
+          "stars": "⭐⭐"
+        },
+        {
+          "roman": "II",
+          "topic": "ER Model & Normalization",
+          "hours": 5,
+          "pct": "12.5%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "III",
+          "topic": "SQL Statements",
+          "hours": 12,
+          "pct": "30.0%",
+          "stars": "⭐⭐"
+        },
+        {
+          "roman": "IV",
+          "topic": "Joining, Grouping & Subqueries",
+          "hours": 9,
+          "pct": "22.5%",
+          "stars": "⭐⭐⭐⭐"
+        },
+        {
+          "roman": "V",
+          "topic": "Advance Concepts & PL/SQL",
+          "hours": 11,
+          "pct": "27.5%",
+          "stars": "⭐⭐⭐⭐"
+        }
+      ],
+      "books": [
+        {
+          "n": 1,
+          "title": "Database Systems: Concepts, Design and Applications",
+          "author": "Sagarpal K. Singh",
+          "publisher": "Pearson Education"
+        },
+        {
+          "n": 2,
+          "title": "An Introduction to Database Systems",
+          "author": "C.J. Date",
+          "publisher": "Addison-Wesley"
+        },
+        {
+          "n": 3,
+          "title": "Database System Concepts",
+          "author": "Silberschatz, Korth, Sudarshan",
+          "publisher": "McGraw-Hill"
+        },
+        {
+          "n": 4,
+          "title": "Database Management Systems",
+          "author": "Raghu Ramakrishnan, Johannes Gehrke",
+          "publisher": "McGraw-Hill"
+        },
+        {
+          "n": 5,
+          "title": "Database System Design, Implementation and Management",
+          "author": "Coronel & Morris",
+          "publisher": "Cengage Learning"
+        },
+        {
+          "n": 6,
+          "title": "Oracle Database 12c SQL",
+          "author": "Jason Price",
+          "publisher": "Oracle Press"
+        }
+      ],
+      "checklist": {
+        "Must-Know SQL Commands": [
+          "DDL: CREATE, ALTER, DROP, TRUNCATE, RENAME",
+          "DML: INSERT, UPDATE, DELETE, SELECT",
+          "TCL: COMMIT, ROLLBACK, SAVEPOINT, SET TRANSACTION",
+          "DCL: GRANT, REVOKE",
+          "Constraints: PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL, CHECK, DEFAULT"
+        ],
+        "Must-Know SQL Functions": [
+          "**Character:** LOWER, UPPER, CONCAT, SUBSTR, INSTR, TRIM, REPLACE",
+          "**Numeric:** ROUND, TRUNC, MOD, CEIL, FLOOR",
+          "**Date:** SYSDATE, MONTHS_BETWEEN, ADD_MONTHS, NEXT_DAY, LAST_DAY",
+          "**Conversion:** TO_CHAR, TO_DATE, TO_NUMBER",
+          "**General:** NVL, NVL2, COALESCE, DECODE, CASE WHEN"
+        ],
+        "Must-Know SQL Concepts": [
+          "All 6 types of JOINs (INNER, LEFT, RIGHT, FULL, SELF, CROSS)",
+          "GROUP BY with HAVING",
+          "Sub-queries (Single-row, Multi-row, Correlated)",
+          "EXISTS / NOT EXISTS operators",
+          "WITH clause (CTEs)",
+          "PL/SQL: Cursors (Implicit/Explicit), Triggers, Packages"
+        ],
+        "Practice Priorities": [
+          "Write 10+ complex SELECT queries with nested sub-queries",
+          "Practice normalization problems with 5+ relation tables",
+          "Draw E-R diagrams for 5+ real-world scenarios",
+          "Write PL/SQL programs: Factorial, Fibonacci, Prime check using cursors",
+          "Create and manipulate tables with all constraint types",
+          "Solve previous year SQL query questions (at least 15)"
+        ]
+      },
+      "strategy_html": "<h3>Key Strengths of the Syllabus</h3>\n<ol>\n<li><strong>Industry-standard focus</strong> - Oracle/SQL emphasis aligns with industry demands</li>\n<li><strong>Practical-heavy</strong> - Directly applicable to DBA, Backend Development, and Data Engineering roles</li>\n<li><strong>Well-structured progression</strong> - From theory → SQL → PL/SQL</li>\n<li><strong>Interview goldmine</strong> - SQL queries, normalization, and transactions are interview staples</li>\n</ol>\n<h3>Challenging Areas (Focus Areas)</h3>\n<ol>\n<li><strong>Unit 3 (SQL Functions)</strong> - Long list of functions to memorize and practice</li>\n<li><strong>Unit 4 (Sub-queries &amp; Joins)</strong> - Correlated subqueries and complex joins need logical practice</li>\n<li><strong>Unit 5 (PL/SQL)</strong> - Cursors, Triggers, and Packages require understanding of procedural SQL</li>\n</ol>\n<h3>Exam Strategy</h3>\n<h4>High-Yield Topics (Expected 35-45 marks)</h4>\n<ul>\n<li><strong>SQL DML/DQL Queries</strong> (Unit III) - SELECT with conditions, functions, aggregation</li>\n<li><strong>Normalization Problems</strong> (Unit II) - Converting to 1NF, 2NF, 3NF, BCNF</li>\n<li><strong>PL/SQL Programs</strong> (Unit V) - Stored procedures, functions, triggers</li>\n<li><strong>ACID Properties</strong> (Unit V) - Theory + example-based questions</li>\n<li><strong>Joins &amp; Sub-queries</strong> (Unit IV) - Complex multi-table queries</li>\n</ul>\n<h4>Moderate-Yield Topics (Expected 20-25 marks)</h4>\n<ul>\n<li><strong>ANSI-SPARC Architecture</strong> (Unit I) - Diagram-based questions</li>\n<li><strong>ER Diagrams</strong> (Unit II) - Design and modeling questions</li>\n<li><strong>DDL/DML Commands</strong> (Unit III) - Create, Alter, Insert, Update, Delete</li>\n</ul>\n<h4>Scoring Topics</h4>\n<ul>\n<li><strong>ACID Properties</strong> - Easy to score full marks with proper explanation</li>\n<li><strong>Normalization Definitions</strong> - Straightforward theory</li>\n<li><strong>SQL Single Row Functions</strong> - Memorizable and scoring</li>\n<li><strong>Types of Joins</strong> - Diagram + example = guaranteed marks</li>\n</ul>\n<h3>Suggested Study Timeline (10 Weeks)</h3>\n<table>\n<thead>\n<tr>\n<th>Weeks</th>\n<th>Focus</th>\n<th>Units</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>DB Architecture &amp; Data Models</td>\n<td>Unit I</td>\n</tr>\n<tr>\n<td>2</td>\n<td>ER Model &amp; Normalization</td>\n<td>Unit II</td>\n</tr>\n<tr>\n<td>3-4</td>\n<td>SQL - DDL, DML, DQL</td>\n<td>Unit III</td>\n</tr>\n<tr>\n<td>5-6</td>\n<td>Joins, Grouping, Sub-queries</td>\n<td>Unit IV</td>\n</tr>\n<tr>\n<td>7-8</td>\n<td>PL/SQL Programming</td>\n<td>Unit V</td>\n</tr>\n<tr>\n<td>9</td>\n<td>Previous Year Papers</td>\n<td>All Units</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Revision &amp; Practical Practice</td>\n<td>All Units</td>\n</tr>\n</tbody>\n</table>\n<hr>",
+      "cross_html": "<table>\n<thead>\n<tr>\n<th>Related Subject</th>\n<th>Connection</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Data Structure &amp; Algorithms</strong></td>\n<td>SQL queries use data structures internally (B+ Trees for indexing)</td>\n</tr>\n<tr>\n<td><strong>Computer Organization</strong></td>\n<td>Storage systems and disk architecture for databases</td>\n</tr>\n<tr>\n<td><strong>Computer Networks</strong></td>\n<td>Client-Server DB architecture, distributed databases</td>\n</tr>\n<tr>\n<td><strong>Web Application Development</strong></td>\n<td>Dynamic web pages interact with databases via SQL/ORM</td>\n</tr>\n<tr>\n<td><strong>Cryptography</strong></td>\n<td>Database encryption, data security, privacy</td>\n</tr>\n</tbody>\n</table>\n<hr>"
+    },
+    {
+      "folder": "Engineering Mathematics",
+      "name": "Engineering Mathematics",
+      "code": "BSC-301",
+      "slug": "engineering-mathematics",
+      "short": "Maths",
+      "tag": "MA",
+      "objectives": [
+        "Represent periodic functions in terms of infinite trigonometric series",
+        "Solve ordinary differential equations (ODE) of first order & first degree and higher-order ordinary differential equations",
+        "Solve linear partial differential equations of first and second-order",
+        "Learn the Laplace transform technique",
+        "Solve real-world problems using Fourier series"
+      ],
+      "cos": [
+        {
+          "co": "CO1",
+          "desc": "Understand the concept of first order and first-degree Ordinary Differential Equations and methods to solve them"
+        },
+        {
+          "co": "CO2",
+          "desc": "Understand the fundamentals of higher order linear differential equations and their real-life applications"
+        },
+        {
+          "co": "CO3",
+          "desc": "Understand the Fourier series and their applications to solve the ordinary and partial differential equations"
+        },
+        {
+          "co": "CO4",
+          "desc": "Solve the ordinary and partial differential equations and Laplace Transforms and their extensions to solve the system of ordinary and partial differential equations"
+        },
+        {
+          "co": "CO5",
+          "desc": "Have the basic fundamentals of Partial Differential Equations and methods to solve them"
+        }
+      ],
+      "units": [
+        {
+          "num": 1,
+          "title": "Differential Equations",
+          "file": "pages/engineering-mathematics-unit1.html",
+          "words": 2300,
+          "hours": 9,
+          "weightage": "9 Hours (18.75% of total contact hours)",
+          "difficulty": "⭐⭐ (Moderate - Foundation for higher-order DEs)",
+          "importance": null,
+          "topics_html": "<ul>\n<li>Ordinary Differential Equation (ODE) of first order &amp; first degree</li>\n<li>Formation of differential equations</li>\n<li>Types of equations &amp; methods for solving</li>\n<li><strong>Variable Separable Method</strong></li>\n<li><strong>Exact Differential Equation</strong></li>\n<li><strong>Integrating Factors</strong></li>\n<li><strong>Linear Equation</strong></li>\n<li><strong>Bernoulli Equation</strong> (equation reducible to linear form)</li>\n<li><strong>Applications:</strong> Electric circuits, Orthogonal trajectories</li>\n</ul>"
+        },
+        {
+          "num": 2,
+          "title": "Higher Order Linear ODEs",
+          "file": "pages/engineering-mathematics-unit2.html",
+          "words": 1600,
+          "hours": 10,
+          "weightage": "10 Hours (20.83% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Core for engineering applications)",
+          "importance": null,
+          "topics_html": "<ul>\n<li>Linear differential equations of second and higher order</li>\n<li>Higher order linear differential equations with constant coefficients</li>\n<li><strong>Complementary Function (C.F.)</strong></li>\n<li><strong>Shortcut methods for Particular Integrals (P.I.)</strong></li>\n<li><strong>General method:</strong> [1/f(D)] x(x) method for finding particular integral</li>\n<li><strong>Wronskian</strong></li>\n<li><strong>Solution by method of Variation of Parameters</strong></li>\n<li><strong>Cauchy's Homogeneous Linear Differential Equation</strong></li>\n<li><strong>Legendre's Homogeneous Linear Differential Equation</strong></li>\n</ul>"
+        },
+        {
+          "num": 3,
+          "title": "Fourier Series",
+          "file": "pages/engineering-mathematics-unit3.html",
+          "words": 1533,
+          "hours": 9,
+          "weightage": "9 Hours (18.75% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate to Hard)",
+          "importance": null,
+          "topics_html": "<ul>\n<li>Periodic functions</li>\n<li><strong>Dirichlet's conditions</strong></li>\n<li>Trigonometric series</li>\n<li><strong>Euler's formula</strong></li>\n<li>Fourier expansion of periodic functions with period 2π</li>\n<li>Fourier series of <strong>even and odd functions</strong></li>\n<li>Fourier series of periodic functions with arbitrary periods</li>\n<li><strong>Half-range Fourier series</strong></li>\n<li><strong>Harmonic analysis</strong></li>\n</ul>"
+        },
+        {
+          "num": 4,
+          "title": "Laplace Transforms",
+          "file": "pages/engineering-mathematics-unit4.html",
+          "words": 1010,
+          "hours": 10,
+          "weightage": "10 Hours (20.83% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate to Hard - Highly applicable)",
+          "importance": null,
+          "topics_html": "<ul>\n<li>Definition of the Laplace transform</li>\n<li>Inverse Laplace transform</li>\n<li><strong>Linearity property</strong></li>\n<li><strong>First Shifting theorem</strong></li>\n<li>Laplace transforms of derivatives and integrals</li>\n<li>Differentiation and integration of Laplace transforms</li>\n<li><strong>Convolution theorem</strong></li>\n<li>Solution of Differential equations using Laplace Transform</li>\n<li><strong>Unit step function</strong></li>\n<li><strong>Second shifting theorem</strong></li>\n<li><strong>Dirac's delta function</strong></li>\n</ul>"
+        },
+        {
+          "num": 5,
+          "title": "PDE and Vector Calculus",
+          "file": "pages/engineering-mathematics-unit5.html",
+          "words": 3178,
+          "hours": 10,
+          "weightage": "10 Hours (20.83% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Critical for engineering)",
+          "importance": null,
+          "topics_html": "<ul>\n<li>Formation of PDEs</li>\n<li>Solution of Partial Differential equations f(x,y,p,q) = 0</li>\n<li>Solution of PDE by <strong>direct integration</strong></li>\n<li><strong>Linear PDEs with constant coefficients</strong></li>\n<li><strong>Classification of second order linear PDEs</strong></li>\n<li><strong>Applications of PDE:</strong></li>\n<li>Separation of variables</li>\n<li>Solution of <strong>Wave equation</strong></li>\n<li>Solution of <strong>Heat equation</strong></li>\n<li>Solution of <strong>Laplace equation</strong></li>\n</ul>"
+        }
+      ],
+      "distribution": [
+        {
+          "roman": "I",
+          "topic": "Differential Equations & Applications",
+          "hours": 9,
+          "pct": "18.75%",
+          "stars": "⭐⭐"
+        },
+        {
+          "roman": "II",
+          "topic": "Higher Order ODEs & Applications",
+          "hours": 10,
+          "pct": "20.83%",
+          "stars": "⭐⭐⭐⭐"
+        },
+        {
+          "roman": "III",
+          "topic": "Introduction to Fourier Series",
+          "hours": 9,
+          "pct": "18.75%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "IV",
+          "topic": "Laplace Transforms & Applications",
+          "hours": 10,
+          "pct": "20.83%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "V",
+          "topic": "Partial Differential Equations & Applications",
+          "hours": 10,
+          "pct": "20.83%",
+          "stars": "⭐⭐⭐⭐"
+        }
+      ],
+      "books": [
+        {
+          "n": 1,
+          "title": "Higher Engineering Mathematics",
+          "author": "B. S. Grewal",
+          "publisher": "Khanna Publication"
+        },
+        {
+          "n": 2,
+          "title": "Elementary Differential Equations",
+          "author": "W. E. Boyce and R. DiPrima",
+          "publisher": "John Wiley Publication"
+        },
+        {
+          "n": 3,
+          "title": "Advanced Engineering Mathematics",
+          "author": "E. Kreyszig",
+          "publisher": "Wiley-India Publication"
+        },
+        {
+          "n": 4,
+          "title": "Fourier series and boundary value problems",
+          "author": "R. V. Churchill and J. W. Brown",
+          "publisher": "McGraw-Hill Publication"
+        },
+        {
+          "n": 5,
+          "title": "Higher Engineering Mathematics (Vol. 2)",
+          "author": "Dr. K. R. Kachrop",
+          "publisher": "Mahajan Publication House"
+        },
+        {
+          "n": 6,
+          "title": "Engineering Mathematics (Vol. 2)",
+          "author": "Baburam",
+          "publisher": "Pearson Publications"
+        }
+      ],
+      "checklist": {
+        "Must-Formulas Sheet": [
+          "Integrating factor for linear ODE",
+          "C.F. and P.I. methods",
+          "Wronskian formula",
+          "Euler's formula",
+          "Fourier coefficients (a₀, aₙ, bₙ)",
+          "Laplace transform of standard functions",
+          "First & Second shifting theorems",
+          "Convolution theorem",
+          "Standard PDE solutions (Wave, Heat, Laplace)"
+        ],
+        "Practice Priorities": [
+          "Solve at least 10 problems each on Variable Separable and Linear ODE",
+          "Practice Variation of Parameters with 5 different functions",
+          "Find Fourier series for 10+ standard periodic functions",
+          "Solve 10+ Laplace transform problems including inverse",
+          "Solve PDE applications: Wave, Heat, and Laplace equations"
+        ]
+      },
+      "strategy_html": "<h3>Key Strengths of the Syllabus</h3>\n<ol>\n<li><strong>Well-balanced distribution</strong> - All units have comparable weightage (18-21% each)</li>\n<li><strong>Practical applications</strong> included in every unit</li>\n<li><strong>Foundational subject</strong> - Directly applicable to Signals, Systems, and advanced CS courses</li>\n<li><strong>Standard curriculum</strong> - Follows well-established engineering mathematics framework</li>\n</ol>\n<h3>Challenging Areas (Focus Areas)</h3>\n<ol>\n<li><strong>Unit 2 (Higher Order ODEs)</strong> - Variation of Parameters and Wronskian can be tricky</li>\n<li><strong>Unit 3 (Fourier Series)</strong> - Dirichlet conditions and half-range expansions need practice</li>\n<li><strong>Unit 5 (PDEs)</strong> - Classification and solving wave/heat/Laplace equations require strong fundamentals</li>\n</ol>\n<h3>Exam Strategy</h3>\n<h4>High-Yield Topics (Expected 30-40 marks)</h4>\n<ul>\n<li><strong>Laplace Transforms</strong> (Unit 4) - Always has direct numerical questions</li>\n<li><strong>Higher Order ODEs</strong> (Unit 2) - Standard methods questions</li>\n<li><strong>PDE Applications</strong> (Unit 5) - Wave, Heat, and Laplace equations</li>\n</ul>\n<h4>Moderate-Yield Topics (Expected 20-30 marks)</h4>\n<ul>\n<li><strong>Fourier Series</strong> (Unit 3) - Even/odd function expansions</li>\n<li><strong>First Order ODEs</strong> (Unit 1) - Direct application problems</li>\n</ul>\n<h4>Scoring Topics</h4>\n<ul>\n<li><strong>Dirichlet's conditions</strong> (Theory) - Easy to score full marks</li>\n<li><strong>Euler's formula</strong> derivations</li>\n<li><strong>Convolution theorem</strong> applications</li>\n<li><strong>Bernoulli equation</strong> solving</li>\n</ul>\n<h3>Suggested Study Timeline (12 Weeks)</h3>\n<table>\n<thead>\n<tr>\n<th>Weeks</th>\n<th>Focus</th>\n<th>Units</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1-2</td>\n<td>ODEs Foundation</td>\n<td>Unit I</td>\n</tr>\n<tr>\n<td>3-4</td>\n<td>Higher Order ODEs</td>\n<td>Unit II</td>\n</tr>\n<tr>\n<td>5-6</td>\n<td>Fourier Series</td>\n<td>Unit III</td>\n</tr>\n<tr>\n<td>7-8</td>\n<td>Laplace Transforms</td>\n<td>Unit IV</td>\n</tr>\n<tr>\n<td>9-10</td>\n<td>Partial Differential Equations</td>\n<td>Unit V</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Previous Year Papers</td>\n<td>All Units</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Revision &amp; Weak Areas</td>\n<td>All Units</td>\n</tr>\n</tbody>\n</table>\n<hr>",
+      "cross_html": "<table>\n<thead>\n<tr>\n<th>Related Subject</th>\n<th>Connection</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Data Structure &amp; Algorithms</strong></td>\n<td>Mathematical foundations for algorithm analysis</td>\n</tr>\n<tr>\n<td><strong>Database Management Systems</strong></td>\n<td>Set theory, logic</td>\n</tr>\n<tr>\n<td><strong>Computer Programming with Python</strong></td>\n<td>Implementing numerical methods</td>\n</tr>\n<tr>\n<td><strong>Computer Organization</strong></td>\n<td>Binary arithmetic, logic circuits</td>\n</tr>\n<tr>\n<td><strong>Essentials of Cyber Security</strong></td>\n<td>Cryptographic algorithms use number theory</td>\n</tr>\n</tbody>\n</table>\n<hr>"
+    },
+    {
+      "folder": "Computer Organization & Microprocessors",
+      "name": "Computer Organization & Microprocessors",
+      "code": "CTBL-PCC-304",
+      "slug": "computer-organization-microprocessors",
+      "short": "COMORG",
+      "tag": "CO",
+      "objectives": [
+        "To gain knowledge of the structure, function and characteristics of computer systems",
+        "To understand various functional units of microprocessors & microcontrollers",
+        "To learn various operations which are executed by microprocessors and microcontrollers",
+        "To learn programming concepts of microprocessors and microcontrollers",
+        "To control real-time applications using microprocessors and microcontrollers"
+      ],
+      "cos": [
+        {
+          "co": "CO1",
+          "desc": "Foster fundamental concepts of microprocessor and microcontroller architecture and relate with real-time analysis"
+        },
+        {
+          "co": "CO2",
+          "desc": "Apply knowledge of programming proficiency, the various addressing modes and instruction sets to develop real-world applications"
+        },
+        {
+          "co": "CO3",
+          "desc": "Learn efficient utilization of on-chip peripherals of microprocessors and microcontrollers to develop and control smart systems"
+        },
+        {
+          "co": "CO4",
+          "desc": "Learn fundamental concepts of controlling real-world applications using microprocessors and microcontrollers"
+        },
+        {
+          "co": "CO5",
+          "desc": "Learn security and forensic aspects of today's electronics devices and systems"
+        }
+      ],
+      "units": [
+        {
+          "num": 1,
+          "title": "Computer Organization and Architecture",
+          "file": "pages/computer-organization-microprocessors-unit1.html",
+          "words": 3778,
+          "hours": 15,
+          "weightage": "15 Hours (37.5% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate to Hard - Theoretical + conceptual)",
+          "importance": "⭐⭐⭐⭐⭐ (Foundation for CO, Computer Architecture, and OS)",
+          "topics_html": "<ul>\n<li><strong>Fundamental Components of Computer Systems:</strong></li>\n<li>Input/Output devices</li>\n<li>System bus architecture</li>\n<li><strong>Arithmetic &amp; Logical Unit (ALU):</strong></li>\n<li>Basic operations</li>\n<li>Data path</li>\n<li><strong>Address &amp; Data Path:</strong></li>\n<li>Internal data paths</li>\n<li>External data paths</li>\n<li><strong>Control Unit:</strong></li>\n<li>Hardwired Control Unit</li>\n<li>Microprogrammed Control Unit</li>\n<li><strong>Machine Instructions and Addressing Modes:</strong></li>\n<li>Immediate addressing</li>\n<li>Direct/Indirect addressing</li>\n<li>Register/Register-indirect addressing</li>\n<li>Displacement addressing</li>\n<li><strong>Instruction Pipelining:</strong></li>\n<li>Pipeline concepts</li>\n<li>Pipeline stages</li>\n<li><strong>Pipeline Hazards:</strong><ul>\n<li>Structural hazards</li>\n<li>Data hazards</li>\n<li>Control hazards</li>\n</ul>\n</li>\n<li><strong>Memory Hierarchy:</strong></li>\n<li><strong>Cache Memory:</strong><ul>\n<li>Mapping techniques (Direct, Associative, Set-Associative)</li>\n<li>Cache replacement policies</li>\n</ul>\n</li>\n<li><strong>Main Memory:</strong> RAM, ROM types</li>\n<li><strong>Secondary Storage:</strong> HDD, SSD, magnetic tapes</li>\n<li><strong>I/O Interface:</strong></li>\n<li>Programmed I/O</li>\n<li>Interrupt-driven I/O</li>\n<li>DMA (Direct Memory Access)</li>\n<li><strong>Interrupt Operation:</strong></li>\n<li>Interrupt handling</li>\n<li>Interrupt vector</li>\n<li>DMA operation</li>\n</ul>"
+        },
+        {
+          "num": 2,
+          "title": "Basics of 8051 Microcontroller",
+          "file": "pages/computer-organization-microprocessors-unit2.html",
+          "words": 3059,
+          "hours": 10,
+          "weightage": "10 Hours (25.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Assembly-level programming is challenging)",
+          "importance": "⭐⭐⭐⭐ (Core for embedded systems and IoT)",
+          "topics_html": "<ul>\n<li><strong>Introduction to Microcontrollers:</strong></li>\n<li>Microprocessor vs Microcontroller</li>\n<li>Overview of 8051 Microcontroller</li>\n<li><strong>8051 Architecture:</strong></li>\n<li>Pin diagram and pin configuration</li>\n<li>Memory Organization (Program Memory, Data Memory)</li>\n<li>Special Function Registers (SFRs)</li>\n<li><strong>I/O Ports:</strong></li>\n<li>Port 0, 1, 2, 3 functionalities</li>\n<li>Port programming</li>\n<li><strong>Addressing Modes of 8051:</strong></li>\n<li>Immediate, Direct, Register, Register-indirect</li>\n<li>Indexed addressing</li>\n<li><strong>Instruction Classification:</strong></li>\n<li>Data transfer instructions</li>\n<li>Arithmetic instructions</li>\n<li>Logical instructions</li>\n<li>Bit manipulation instructions</li>\n<li>Branch instructions</li>\n<li>Machine control instructions</li>\n<li><strong>Instruction Set of 8051:</strong> Complete reference</li>\n<li><strong>Assembly Language Programming of 8051:</strong></li>\n<li>Program structure</li>\n<li>Labels, directives</li>\n<li>Sample programs</li>\n<li><strong>Real-Time Control:</strong></li>\n<li>Interfacing sensors/actuators</li>\n<li>Real-time programming concepts</li>\n</ul>"
+        },
+        {
+          "num": 3,
+          "title": "8051 Advanced Features Timers Serial and Interrupts",
+          "file": "pages/computer-organization-microprocessors-unit3.html",
+          "words": 2699,
+          "hours": 8,
+          "weightage": "8 Hours (20.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Timers, serial, and interrupts are complex)",
+          "importance": "⭐⭐⭐⭐⭐ (Critical for embedded systems projects)",
+          "topics_html": "<ul>\n<li><strong>Timers in 8051 Microcontroller:</strong></li>\n<li>Timer 0 and Timer 1</li>\n<li>Timer modes (Mode 0, 1, 2, 3)</li>\n<li><strong>Programming Timer</strong></li>\n<li><strong>Counter Programming:</strong></li>\n<li>Counter vs Timer</li>\n<li>Counter modes</li>\n<li>Programming counters</li>\n<li><strong>Serial Communication in 8051:</strong></li>\n<li>Serial port structure</li>\n<li>Serial communication modes (Mode 0, 1, 2, 3)</li>\n<li>Baud rate generation</li>\n<li><strong>Data Transmission &amp; Reception</strong> using Serial Communications</li>\n<li><strong>Interrupts in 8051:</strong></li>\n<li><strong>Hardware Interrupts:</strong><ul>\n<li>INT0 and INT1 (External)</li>\n<li>Timer interrupts</li>\n<li>Serial interrupt</li>\n</ul>\n</li>\n<li><strong>Software Interrupts</strong></li>\n<li>Interrupt priority</li>\n<li>Interrupt Vector Table</li>\n<li><strong>Interrupt Programming</strong></li>\n</ul>"
+        },
+        {
+          "num": 4,
+          "title": "Introduction to 8086 Microprocessor",
+          "file": "pages/computer-organization-microprocessors-unit4.html",
+          "words": 2467,
+          "hours": 7,
+          "weightage": "7 Hours (17.5% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate - Architecture-focused)",
+          "importance": "⭐⭐⭐⭐ (Foundation for advanced microprocessor courses)",
+          "topics_html": "<ul>\n<li><strong>8086 Architecture:</strong></li>\n<li>Functional block diagram</li>\n<li>8086 Architecture overview</li>\n<li><strong>Register Organization:</strong></li>\n<li>General-purpose registers (AX, BX, CX, DX)</li>\n<li>Segment registers (CS, DS, SS, ES)</li>\n<li>Instruction Pointer (IP), Flags register (EFLAGS)</li>\n<li><strong>Memory Segmentation:</strong></li>\n<li>1 MB memory space</li>\n<li>Segment:Offset addressing</li>\n<li>Physical address calculation</li>\n<li><strong>Memory Organization:</strong></li>\n<li>Memory organization diagrams</li>\n<li>Word/Byte addressing</li>\n<li><strong>Memory Addresses:</strong></li>\n<li>Logical, Physical, Linear addresses</li>\n<li><strong>Architecture of 8086:</strong></li>\n<li>EU (Execution Unit)</li>\n<li>BIU (Bus Interface Unit)</li>\n<li><strong>Signal Descriptions of 8086:</strong></li>\n<li>Pin diagram and signal functions</li>\n<li>Minimum mode vs Maximum mode</li>\n</ul>"
+        },
+        {
+          "num": 5,
+          "title": "8086 Addressing Modes and Instruction Set",
+          "file": "pages/computer-organization-microprocessors-unit5.html",
+          "words": 3399,
+          "hours": 10,
+          "weightage": "10 Hours (25.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐⭐ (Advanced - Programming with interrupts is complex)",
+          "importance": "⭐⭐⭐⭐ (Important for both theory exams and practical understanding)",
+          "topics_html": "<ul>\n<li><strong>Addressing Modes of 8086:</strong></li>\n<li>Register, Immediate, Direct, Register-indirect</li>\n<li>Based/Indexed addressing with displacement</li>\n<li><strong>Classification of Instructions Set:</strong></li>\n<li>Data transfer</li>\n<li>Arithmetic</li>\n<li>Logical</li>\n<li>Bit manipulation</li>\n<li>String operations</li>\n<li>Program control (jumps, calls, loops)</li>\n<li><strong>Data Transfer Instructions:</strong></li>\n<li>MOV, XCHG, PUSH, POP, XLAT</li>\n<li><strong>Block Data Transfer Operation:</strong></li>\n<li>MOVS, CMPS, SCAS, STOS, LODS</li>\n<li><strong>Arithmetic and Logic Instructions and Programs:</strong></li>\n<li>Unsigned Addition and Subtraction (ADD, ADC, SUB, SBB)</li>\n<li>Unsigned Multiplication and Division (MUL, IMUL, DIV, IDIV)</li>\n<li>INC, DEC, NEG</li>\n<li><strong>Logical Instructions:</strong></li>\n<li>AND, OR, XOR, NOT, TEST</li>\n<li><strong>BCD and ASCII Conversion:</strong></li>\n<li>AAA, AAB, AAM, AAD, DAA, DAS</li>\n<li><strong>Rotate Instructions:</strong></li>\n<li>ROL, ROR, RCL, RCR</li>\n<li><strong>Interrupts:</strong></li>\n<li><strong>INT 21H</strong> (DOS Interrupt)</li>\n<li><strong>INT 10H</strong> (Bios Interrupt)</li>\n<li><strong>Bios INT 10H Programming:</strong></li>\n<li>Video services</li>\n<li>Text mode programming</li>\n<li><strong>DOS Interrupt 21H:</strong></li>\n<li>File I/O</li>\n<li>Program termination</li>\n<li>Character I/O</li>\n</ul>"
+        }
+      ],
+      "distribution": [
+        {
+          "roman": "I",
+          "topic": "Computer Organization & Architecture",
+          "hours": 15,
+          "pct": "37.5%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "II",
+          "topic": "Basics of 8051 Microcontroller",
+          "hours": 10,
+          "pct": "25.0%",
+          "stars": "⭐⭐⭐⭐"
+        },
+        {
+          "roman": "III",
+          "topic": "8051 Advanced Features",
+          "hours": 8,
+          "pct": "20.0%",
+          "stars": "⭐⭐⭐⭐"
+        },
+        {
+          "roman": "IV",
+          "topic": "Introduction to 8086 Microprocessor",
+          "hours": 7,
+          "pct": "17.5%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "V",
+          "topic": "x86 Microprocessor & Programming",
+          "hours": 10,
+          "pct": "25.0%",
+          "stars": "⭐⭐⭐⭐"
+        }
+      ],
+      "books": [
+        {
+          "n": 1,
+          "title": "Computer Organization and Architecture",
+          "author": "William Stallings",
+          "publisher": "Prentice Hall"
+        },
+        {
+          "n": 2,
+          "title": "Computer Architecture: A Quantitative Approach",
+          "author": "John L. Hennessy, David A. Patterson",
+          "publisher": "Morgan Kaufmann"
+        },
+        {
+          "n": 3,
+          "title": "Computer Architecture and Organization",
+          "author": "John P. Hayes",
+          "publisher": "Tata McGraw-Hill"
+        },
+        {
+          "n": 4,
+          "title": "Computer Architecture",
+          "author": "Béréniz Parhami",
+          "publisher": "Oxford University Press"
+        },
+        {
+          "n": 5,
+          "title": "The 8051 Microcontroller and Embedded Systems",
+          "author": "Muhammad Ali Mazidi, Janice Gillispie Mazidi",
+          "publisher": "Pearson Publication"
+        },
+        {
+          "n": 6,
+          "title": "The 8051 Microcontroller",
+          "author": "Kenneth J. Ayala",
+          "publisher": "Cengage Learning"
+        },
+        {
+          "n": 7,
+          "title": "Microprocessors and Interfacing",
+          "author": "Douglas V. Hall",
+          "publisher": "Tata McGraw-Hill"
+        }
+      ],
+      "checklist": {
+        "Must-Know Architecture Concepts": [
+          "Von Neumann vs Harvard Architecture",
+          "ALU, CU, Register file",
+          "Pipeline stages (IF, ID, EX, MEM, WB)",
+          "Pipeline hazards (structural, data, control)",
+          "Cache mapping (Direct, Associative, Set-Associative)",
+          "DMA vs Interrupt-driven I/O"
+        ],
+        "Must-Know 8051 Concepts": [
+          "8051 pin diagram and pin functions",
+          "Memory organization (4KB ROM, 128/256 RAM)",
+          "SFR register addresses",
+          "All 5 addressing modes",
+          "Instruction classification",
+          "Port programming examples"
+        ],
+        "Must-Know 8051 Programs": [
+          "Delay generation",
+          "LED blinking (all patterns)",
+          "Keypad scanning",
+          "Timer programming (Mode 1, Mode 2)",
+          "Serial data transmission",
+          "Interrupt service routines"
+        ],
+        "Must-Know 8086 Concepts": [
+          "8086 pin diagram",
+          "EU and BIU functions",
+          "Segment:Offset addressing",
+          "Physical address calculation",
+          "All addressing modes",
+          "Instruction set classification"
+        ],
+        "Practice Priorities": [
+          "Solve 10+ cache mapping problems",
+          "Draw and explain pipeline diagrams with hazards",
+          "Write 10+ 8051 assembly programs",
+          "Solve 10+ physical address calculation problems",
+          "Practice 8086 instruction execution traces",
+          "Write programs using INT 10H and INT 21H",
+          "Solve previous year architecture diagrams"
+        ]
+      },
+      "strategy_html": "<h3>Key Strengths of the Syllabus</h3>\n<ol>\n<li><strong>Hardware-Software Interface</strong> - Bridges the gap between software and hardware</li>\n<li><strong>Industry-relevant</strong> - 8051 is widely used in embedded systems and IoT</li>\n<li><strong>Forensic relevance</strong> - CO5 includes security and forensic aspects of electronic devices</li>\n<li><strong>Comprehensive coverage</strong> - From CPU architecture to actual assembly programming</li>\n</ol>\n<h3>Challenging Areas (Focus Areas)</h3>\n<ol>\n<li><strong>Unit 1 (Cache, Pipeline, DMA)</strong> - Abstract concepts requiring visualization</li>\n<li><strong>Unit 2-3 (8051 Assembly)</strong> - New programming paradigm, interrupt handling is complex</li>\n<li><strong>Unit 5 (8086 Programming)</strong> - BIOS/DOS interrupts and string operations need practice</li>\n</ol>\n<h3>Exam Strategy</h3>\n<h4>High-Yield Topics (Expected 35-45 marks)</h4>\n<ul>\n<li><strong>Memory Hierarchy</strong> (Unit I) - Cache mapping, replacement policies</li>\n<li><strong>Addressing Modes</strong> (Unit I, IV, V) - Always has questions</li>\n<li><strong>8051 Architecture &amp; Pin Diagram</strong> (Unit II) - Diagram-based scoring</li>\n<li><strong>8051 Assembly Programs</strong> (Unit II) - Timer, LED blinking, delay programs</li>\n<li><strong>Interrupts</strong> (Unit III) - Types, programming, priority</li>\n<li><strong>8086 Architecture</strong> (Unit IV) - EU, BIU, segmentation</li>\n</ul>\n<h4>Moderate-Yield Topics (Expected 20-25 marks)</h4>\n<ul>\n<li><strong>Pipeline Hazards</strong> (Unit I) - Structural, data, control</li>\n<li><strong>Serial Communication</strong> (Unit III) - Modes, baud rate</li>\n<li><strong>8086 Instruction Set</strong> (Unit V) - Classification, examples</li>\n<li><strong>Bios/DOS Interrupts</strong> (Unit V) - INT 10H, INT 21H</li>\n</ul>\n<h4>Scoring Topics</h4>\n<ul>\n<li><strong>Microprocessor vs Microcontroller</strong> - Simple comparison table</li>\n<li><strong>DMA Operation</strong> - Clear concept, easy to explain</li>\n<li><strong>8051 Port Programming</strong> - Straightforward assembly code</li>\n<li><strong>Memory Segmentation</strong> (8086) - Physical address calculation examples</li>\n</ul>\n<h3>Suggested Study Timeline (12 Weeks)</h3>\n<table>\n<thead>\n<tr>\n<th>Weeks</th>\n<th>Focus</th>\n<th>Units</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1-3</td>\n<td>Computer Organization &amp; Architecture</td>\n<td>Unit I</td>\n</tr>\n<tr>\n<td>4-5</td>\n<td>8051 Microcontroller Basics</td>\n<td>Unit II</td>\n</tr>\n<tr>\n<td>6</td>\n<td>8051 Advanced (Timers, Serial, Interrupts)</td>\n<td>Unit III</td>\n</tr>\n<tr>\n<td>7</td>\n<td>8086 Architecture</td>\n<td>Unit IV</td>\n</tr>\n<tr>\n<td>8-9</td>\n<td>8086 Programming &amp; Interrupts</td>\n<td>Unit V</td>\n</tr>\n<tr>\n<td>10</td>\n<td>8051 Assembly Programming Practice</td>\n<td>Units II-III</td>\n</tr>\n<tr>\n<td>11</td>\n<td>Previous Year Papers</td>\n<td>All Units</td>\n</tr>\n<tr>\n<td>12</td>\n<td>Revision &amp; Weak Areas</td>\n<td>All Units</td>\n</tr>\n</tbody>\n</table>\n<hr>",
+      "cross_html": "<table>\n<thead>\n<tr>\n<th>Related Subject</th>\n<th>Connection</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Data Structure &amp; Algorithms</strong></td>\n<td>Memory management, cache behavior affects algorithm performance</td>\n</tr>\n<tr>\n<td><strong>Operating Systems</strong></td>\n<td>CPU scheduling, memory management, interrupt handling</td>\n</tr>\n<tr>\n<td><strong>Computer Networks</strong></td>\n<td>Hardware-level communication, DMA for network I/O</td>\n</tr>\n<tr>\n<td><strong>Cryptography</strong></td>\n<td>Hardware security modules, secure processors</td>\n</tr>\n<tr>\n<td><strong>Web Application Development</strong></td>\n<td>Server hardware, embedded web servers</td>\n</tr>\n<tr>\n<td><strong>Cyber Security</strong></td>\n<td>Hardware forensics, firmware analysis, side-channel attacks</td>\n</tr>\n</tbody>\n</table>\n<hr>"
+    },
+    {
+      "folder": "Cyber Security",
+      "name": "Essentials of Cyber Security",
+      "code": "CTBL-ESC-301",
+      "slug": "cyber-security",
+      "short": "CyberSec",
+      "tag": "CS",
+      "objectives": [
+        "To understand the underlying concepts of cyber security",
+        "To understand the basics of cyber-attack taxonomy",
+        "To study about acts, laws and policies",
+        "To learn various domains and opportunities in the field of cyber security",
+        "To study about various cybercrime reporting portals"
+      ],
+      "cos": [
+        {
+          "co": "CO1",
+          "desc": "Foster concepts and skills related to core cybersecurity concepts"
+        },
+        {
+          "co": "CO2",
+          "desc": "Analyzing potential cyber risks to an organization and developing appropriate security controls to mitigate risks"
+        },
+        {
+          "co": "CO3",
+          "desc": "Understanding personal security measures for safeguarding individual"
+        },
+        {
+          "co": "CO4",
+          "desc": "Understanding importance of cyber laws and policies"
+        },
+        {
+          "co": "CO5",
+          "desc": "To explore latest attack and defense mechanisms to counter various attacks"
+        }
+      ],
+      "units": [
+        {
+          "num": 1,
+          "title": "Introduction to Cyber Security",
+          "file": "pages/cyber-security-unit1.html",
+          "words": 2761,
+          "hours": 7,
+          "weightage": "7 Hours (21.9% of total contact hours)",
+          "difficulty": "⭐ (Easy - Mostly theory, conceptual understanding)",
+          "importance": "⭐⭐⭐⭐⭐ (Foundation of the entire course, highly relevant for NFSU)",
+          "topics_html": "<ul>\n<li><strong>Introduction to Cyberspace:</strong></li>\n<li>Definition and scope</li>\n<li>Cyberspace components</li>\n<li><strong>Definition of Cyber Security:</strong></li>\n<li>Core principles</li>\n<li>Evolution of cyber security</li>\n<li><strong>History of Cyber-attacks:</strong></li>\n<li>Early cyber-attacks (1980s-2000s)</li>\n<li>Modern cyber threats</li>\n<li>Notable cyber incidents</li>\n<li><strong>Requirement of Cyber Security:</strong></li>\n<li>In industry</li>\n<li>In government</li>\n<li><strong>Advantages of Cyber Security</strong></li>\n<li><strong>Information Security Basics:</strong></li>\n<li>Difference between cyber security and information security</li>\n<li><strong>National and International Cyber Security Bodies:</strong></li>\n<li>CERT-In (India)</li>\n<li>Interpol Cyber Crime</li>\n<li>NATO CCDCOE</li>\n<li>ISO/IEC 27001</li>\n<li><strong>Cyber-crime Handling Bodies:</strong></li>\n<li>Contact to cyber-crime/cyber incident reporting portals (local and global)</li>\n</ul>"
+        },
+        {
+          "num": 2,
+          "title": "Basics of Cyber Security and Cyber Attacks",
+          "file": "pages/cyber-security-unit2.html",
+          "words": 4145,
+          "hours": 8,
+          "weightage": "8 Hours (25.0% of total contact hours)",
+          "difficulty": "⭐⭐ (Easy to Moderate - Mix of theory and tools)",
+          "importance": "⭐⭐⭐⭐⭐ (Core attack/defence concepts, tools are practical)",
+          "topics_html": "<ul>\n<li><strong>C-I-A Triad:</strong></li>\n<li><strong>Confidentiality</strong></li>\n<li><strong>Integrity</strong></li>\n<li><strong>Availability</strong></li>\n<li><strong>A-A-A Model:</strong></li>\n<li><strong>Authentication</strong></li>\n<li><strong>Authorization</strong></li>\n<li><strong>Accountability</strong></li>\n<li><strong>Threat, Vulnerability, Attack Vector</strong></li>\n<li><strong>Crime Targeting Computers and Mobiles:</strong></li>\n<li>Types of computer/mobile crimes</li>\n<li><strong>Cyber Crime Against Women and Children</strong></li>\n<li><strong>Financial Frauds:</strong></li>\n<li>Various types of Ponzi schemes</li>\n<li>Spam mail</li>\n<li>Phishing and Spear-phishing mail</li>\n<li><strong>Malware Attacks:</strong></li>\n<li>Virus, Worm, Trojan, Ransomware, Spyware</li>\n<li><strong>Social Engineering Attacks:</strong></li>\n<li>Man-in-the-middle</li>\n<li>DNS spoofing</li>\n<li>Typosquatting</li>\n<li><strong>Wireless Attacks</strong></li>\n<li><strong>Zero-click Attacks</strong></li>\n<li><strong>Cybercriminals Modus Operandi</strong></li>\n<li><strong>Anatomy of an Attack with Case Studies</strong></li>\n<li><strong>Network Reconnaissance &amp; Sniffing Tools:</strong></li>\n<li><strong>Nmap</strong> – Network scanner</li>\n<li><strong>tcpdump</strong> – Packet capture</li>\n<li><strong>Wireshark</strong> – Protocol analyzer</li>\n<li><strong>VirusTotal</strong> – Malware analysis</li>\n<li><strong>Whois</strong> – Domain information lookup</li>\n<li><strong>IP Tracing &amp; IP Location</strong></li>\n</ul>"
+        },
+        {
+          "num": 3,
+          "title": "Personal Security Measures",
+          "file": "pages/cyber-security-unit3.html",
+          "words": 3554,
+          "hours": 8,
+          "weightage": "8 Hours (25.0% of total contact hours)",
+          "difficulty": "⭐ (Easy - Practical, everyday application)",
+          "importance": "⭐⭐⭐⭐ (Essential for personal and professional security)",
+          "topics_html": "<ul>\n<li><strong>Mobile Phone Security Measures:</strong></li>\n<li>Password protection</li>\n<li>Permission management</li>\n<li>Internal configurations</li>\n<li>Genuine applications vs malicious apps</li>\n<li><strong>Personal Computer/Laptop Security:</strong></li>\n<li>Multi-level password protection</li>\n<li>Firewall configuration</li>\n<li>Wireless security configuration (WPA2/WPA3)</li>\n<li>Drive encryption (BitLocker, VeraCrypt)</li>\n<li>Anti-virus / Anti-malware</li>\n<li>Data backup strategies</li>\n<li>Patches and updates</li>\n<li><strong>Safe Usage of Internet and Services:</strong></li>\n<li>Reading and understanding data privacy and security policies</li>\n<li>License agreements</li>\n<li>Safeguarding digital profile (social media accounts)</li>\n<li><strong>Secure Digital Transactions:</strong></li>\n<li>UPI security</li>\n<li>Wallet security</li>\n<li>ATM security</li>\n<li>E-Banking security</li>\n<li>Credit/Debit Card security</li>\n<li><strong>Cyber Hygiene:</strong></li>\n<li>Do's and Don'ts of internet and cyberspace</li>\n<li><strong>CERT-In Guidelines</strong></li>\n</ul>"
+        },
+        {
+          "num": 4,
+          "title": "Various Domains of Cyber Security",
+          "file": "pages/cyber-security-unit4.html",
+          "words": 3698,
+          "hours": 8,
+          "weightage": "8 Hours (25.0% of total contact hours)",
+          "difficulty": "⭐⭐⭐ (Moderate - Industry-focused concepts)",
+          "importance": "⭐⭐⭐⭐⭐ (Directly applicable to career in cyber security)",
+          "topics_html": "<ul>\n<li><strong>Blockchain and its Security Applications</strong></li>\n<li><strong>Malware Analysis:</strong></li>\n<li>Introduction</li>\n<li>Static analysis vs Dynamic analysis</li>\n<li>Importance in cyber security</li>\n<li><strong>Security Operations Centre (SOC):</strong></li>\n<li>Introduction to SOC</li>\n<li>SOC components<ul>\n<li><strong>Network Security</strong></li>\n<li><strong>Incident Response</strong></li>\n<li><strong>Threat Intelligence</strong></li>\n<li><strong>Endpoint Detection and Response (EDR)</strong></li>\n</ul>\n</li>\n<li><strong>Vulnerability Assessment and Penetration Testing (VAPT):</strong></li>\n<li>Vulnerability assessment</li>\n<li>Penetration testing methodologies</li>\n<li>OWASP Top 10</li>\n<li><strong>Security Compliance and its Role</strong></li>\n<li><strong>Critical Infrastructure Security</strong></li>\n<li><strong>Dev-Sec-Ops:</strong></li>\n<li>Introduction</li>\n<li>Significance in modern development</li>\n<li><strong>Role of AI in Cyber Security:</strong></li>\n<li>Machine learning for threat detection</li>\n<li>AI-powered attacks</li>\n<li>Recent advancements</li>\n<li><strong>Recent Advancements in Cyber Security</strong></li>\n</ul>"
+        },
+        {
+          "num": 5,
+          "title": "Cyber Laws and Regulations",
+          "file": "pages/cyber-security-unit5.html",
+          "words": 3310,
+          "hours": 12,
+          "weightage": "12 Hours (37.5% of total contact hours)",
+          "difficulty": "⭐⭐ (Moderate - Legal content but memorizable)",
+          "importance": "⭐⭐⭐⭐⭐ (Critical for NFSU students – unique to this program)",
+          "topics_html": "<ul>\n<li><strong>'Indian IT Act 2000':</strong></li>\n<li>Full text overview</li>\n<li>Amendments (especially IT Act 2008)</li>\n<li>Key sections related to cyber-crime</li>\n<li>Penalties for various cyber-crimes</li>\n<li>IT Act in conjunction with other Indian Acts (IPC, Evidence Act)</li>\n<li><strong>National Cyber Security Policy</strong></li>\n<li><strong>RBI Guidelines:</strong></li>\n<li>Digital payments</li>\n<li>Customer protection in unauthorized banking transactions</li>\n<li><strong>'Digital Personal Data Protection Act (DPDPA) 2023':</strong></li>\n<li>Important aspects</li>\n<li>Data principal rights</li>\n<li>Data fiduciary obligations</li>\n<li><strong>United Nations Convention:</strong></li>\n<li>UN Convention on Cooperation in Combating Information Crimes (Budapest Convention)</li>\n<li><strong>Key Cyber Laws:</strong></li>\n<li>Section 43A – Compensation for failure to protect data</li>\n<li>Section 66 – Computer-related offences</li>\n<li>Section 66A (struck down)</li>\n<li>Section 66B – Receiving stolen computer resource</li>\n<li>Section 66C – Identity theft</li>\n<li>Section 66D – Cheating by personation</li>\n<li>Section 66E – Privacy violation</li>\n<li>Section 66F – Cyber terrorism</li>\n<li>Section 67 – Publishing obscene material</li>\n<li>Section 67A – Publishing sexually explicit material</li>\n<li>Section 69A – Blocking access to information</li>\n<li>Section 70 – Protected systems</li>\n<li>Section 72 – Disclosure of information in breach of confidentiality</li>\n</ul>"
+        }
+      ],
+      "distribution": [
+        {
+          "roman": "I",
+          "topic": "Introduction to Cyber Security",
+          "hours": 7,
+          "pct": "21.9%",
+          "stars": "⭐"
+        },
+        {
+          "roman": "II",
+          "topic": "Basics of Cyber Security & Attacks",
+          "hours": 8,
+          "pct": "25.0%",
+          "stars": "⭐⭐"
+        },
+        {
+          "roman": "III",
+          "topic": "Personal Security Measures",
+          "hours": 8,
+          "pct": "25.0%",
+          "stars": "⭐"
+        },
+        {
+          "roman": "IV",
+          "topic": "Various Domains of Cyber Security",
+          "hours": 8,
+          "pct": "25.0%",
+          "stars": "⭐⭐⭐"
+        },
+        {
+          "roman": "V",
+          "topic": "Cyber Laws & Regulations",
+          "hours": 12,
+          "pct": "37.5%",
+          "stars": "⭐⭐"
+        }
+      ],
+      "books": [
+        {
+          "n": 1,
+          "title": "Computer Security Principles and Practice (3rd Edition)",
+          "author": "William Stallings, Lawrie Brown",
+          "publisher": "Wiley"
+        },
+        {
+          "n": 2,
+          "title": "Cyber Security: Understanding Cyber Crimes, Computer Forensics and Legal Perspectives",
+          "author": "Nina Godbole, Sunit Belpure",
+          "publisher": "Publication"
+        },
+        {
+          "n": 3,
+          "title": "Cyber Crime Investigation Manual",
+          "author": "Rohan Nagpal",
+          "publisher": "Sun Publications"
+        },
+        {
+          "n": 4,
+          "title": "Cyber Security and Cyber Laws",
+          "author": "Alfred Basta, Nadine Basta, Mary Brown Ravinder Kumar",
+          "publisher": "Cengage"
+        },
+        {
+          "n": 5,
+          "title": "Nmap Essentials",
+          "author": "David Shaw",
+          "publisher": "Packt Publication"
+        },
+        {
+          "n": 6,
+          "title": "National Cyber Security Policy, India",
+          "author": "Government of India",
+          "publisher": "Publication"
+        },
+        {
+          "n": 7,
+          "title": "IT Act 2000",
+          "author": "Government of India",
+          "publisher": "Publication"
+        },
+        {
+          "n": 8,
+          "title": "Digital Personal Data Protection Act 2023",
+          "author": "Government of India",
+          "publisher": "Publication"
+        },
+        {
+          "n": 9,
+          "title": "CERT-IN Guidelines",
+          "author": "CERT-In",
+          "publisher": "Publication"
+        },
+        {
+          "n": 10,
+          "title": "ISEA Awareness Books",
+          "author": "ISEA",
+          "publisher": "Publication"
+        }
+      ],
+      "checklist": {
+        "Must-Know Concepts": [
+          "C-I-A Triad (Confidentiality, Integrity, Availability)",
+          "A-A-A Model (Authentication, Authorization, Accountability)",
+          "Threat vs Vulnerability vs Risk vs Attack Vector",
+          "Types of Malware (Virus, Worm, Trojan, Ransomware, Spyware)",
+          "Phishing vs Spear-Phishing vs Whaling vs Vishing",
+          "Social Engineering techniques"
+        ],
+        "Must-Know Tools": [
+          "**Nmap** – SYN scan, OS detection, service version detection",
+          "**Wireshark** – Packet capture, protocol analysis",
+          "**VirusTotal** – Multi-engine malware scanning",
+          "**tcpdump** – Command-line packet capture",
+          "**Whois** – Domain registration lookup",
+          "**IP Tracing** – Geolocation of IPs"
+        ],
+        "Must-Know Cyber Laws (IT Act 2000 & Amendments)": [
+          "Section 43A – Data protection compensation",
+          "Section 66 – Computer-related offences",
+          "Section 66C – Identity theft",
+          "Section 66D – Cheating by personation",
+          "Section 66E – Privacy violation",
+          "Section 66F – Cyber terrorism",
+          "Section 67 – Obscene material",
+          "Section 69A – Blocking access to information",
+          "Section 70 – Protected systems",
+          "DPDPA 2023 – Key provisions"
+        ],
+        "Must-Know Domains": [
+          "SOC (Security Operations Centre) components",
+          "VAPT methodology",
+          "OWASP Top 10 basics",
+          "Blockchain security basics",
+          "DevSecOps lifecycle",
+          "AI in cyber security"
+        ],
+        "Practice Priorities": [
+          "Write 5+ case studies of famous cyber-attacks",
+          "Practice Nmap commands (SYN scan, OS scan, service scan)",
+          "Analyze PCAP files using Wireshark (at least 5)",
+          "Memorize all important sections of IT Act 2000",
+          "Draw SOC architecture diagram",
+          "Solve previous year questions on cyber laws",
+          "Research and prepare on latest cyber incidents in India"
+        ]
+      },
+      "strategy_html": "<h3>Key Strengths of the Syllabus</h3>\n<ol>\n<li><strong>NFSU-specific relevance</strong> - Cyber laws and forensic aspects are unique to this university</li>\n<li><strong>Comprehensive coverage</strong> - From basics to advanced domains (AI, Blockchain, SOC)</li>\n<li><strong>Practical tools</strong> - Nmap, Wireshark, VirusTotal for hands-on learning</li>\n<li><strong>Career-oriented</strong> - SOC, VAPT, DevSecOps are directly industry-relevant</li>\n</ol>\n<h3>Challenging Areas (Focus Areas)</h3>\n<ol>\n<li><strong>Unit 4 (Domains)</strong> - Many new concepts (SOC, ED-R, DevSecOps, AI in security) to learn</li>\n<li><strong>Unit 5 (Cyber Laws)</strong> - Memorizing 20+ sections of IT Act 2000</li>\n<li><strong>Unit 2 (Attack Anatomy)</strong> - Understanding attack vectors and tool usage requires practice</li>\n</ol>\n<h3>Exam Strategy</h3>\n<h4>High-Yield Topics (Expected 35-45 marks)</h4>\n<ul>\n<li><strong>C-I-A Triad &amp; A-A-A Model</strong> (Unit II) - Always asked</li>\n<li><strong>Cyber Laws - IT Act 2000 Sections</strong> (Unit V) - Core for NFSU, 30+ marks potential</li>\n<li><strong>Cyber Attacks Classification</strong> (Unit II) - Malware types, phishing, social engineering</li>\n<li><strong>VAPT &amp; OWASP Top 10</strong> (Unit IV) - Industry-standard concepts</li>\n<li><strong>CERT-In Guidelines</strong> (Unit III) - Frequently tested</li>\n</ul>\n<h4>Moderate-Yield Topics (Expected 20-25 marks)</h4>\n<ul>\n<li><strong>History of Cyber-attacks</strong> (Unit I) - Timeline-based questions</li>\n<li><strong>Cybersecurity Tools</strong> (Unit II) - Nmap, Wireshark, VirusTotal</li>\n<li><strong>SOC Components</strong> (Unit IV) - Network security, IR, Threat intel, EDR</li>\n<li><strong>Personal Security Measures</strong> (Unit III) - Practical questions</li>\n</ul>\n<h4>Scoring Topics</h4>\n<ul>\n<li><strong>Cyber vs Information Security</strong> - Simple definitions</li>\n<li><strong>Do's and Don'ts of Cyber Hygiene</strong> - Easy to score full marks</li>\n<li><strong>Blockchain Security</strong> - Emerging topic, straightforward concepts</li>\n<li><strong>DPDPA 2023</strong> - New law, likely to be tested</li>\n</ul>\n<h3>Suggested Study Timeline (10 Weeks)</h3>\n<table>\n<thead>\n<tr>\n<th>Weeks</th>\n<th>Focus</th>\n<th>Units</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td>Introduction &amp; Cyber Bodies</td>\n<td>Unit I</td>\n</tr>\n<tr>\n<td>2-3</td>\n<td>Cyber Attacks &amp; Tools</td>\n<td>Unit II</td>\n</tr>\n<tr>\n<td>4</td>\n<td>Personal Security Measures</td>\n<td>Unit III</td>\n</tr>\n<tr>\n<td>5-6</td>\n<td>Cyber Security Domains (SOC, VAPT, AI)</td>\n<td>Unit IV</td>\n</tr>\n<tr>\n<td>7-9</td>\n<td>Cyber Laws (IT Act, DPDPA, RBI)</td>\n<td>Unit V</td>\n</tr>\n<tr>\n<td>10</td>\n<td>Previous Year Papers + Practical</td>\n<td>All Units</td>\n</tr>\n</tbody>\n</table>\n<hr>",
+      "cross_html": "<table>\n<thead>\n<tr>\n<th>Related Subject</th>\n<th>Connection</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><strong>Data Structure &amp; Algorithms</strong></td>\n<td>Cryptographic algorithms (hashing, encryption)</td>\n</tr>\n<tr>\n<td><strong>Database Management Systems</strong></td>\n<td>Database security, SQL injection, encryption</td>\n</tr>\n<tr>\n<td><strong>Computer Programming with Python</strong></td>\n<td>Security scripting, automated scanning tools</td>\n</tr>\n<tr>\n<td><strong>Cryptography</strong></td>\n<td>Symmetric/asymmetric encryption, digital signatures</td>\n</tr>\n<tr>\n<td><strong>Computer Networks</strong></td>\n<td>Network security, packet analysis, firewalls</td>\n</tr>\n<tr>\n<td><strong>Web Application Development</strong></td>\n<td>Web security, OWASP, XSS, CSRF</td>\n</tr>\n</tbody>\n</table>\n<hr>"
+    }
+  ],
+  "units": [
+    {
+      "subject": "Data Structures & Algorithms",
+      "subject_slug": "data-structures-algorithms",
+      "unit": 1,
+      "title": "Introduction to Data Structures",
+      "href": "pages/data-structures-algorithms-unit1.html"
+    },
+    {
+      "subject": "Data Structures & Algorithms",
+      "subject_slug": "data-structures-algorithms",
+      "unit": 2,
+      "title": "Sorting and Searching Algorithms",
+      "href": "pages/data-structures-algorithms-unit2.html"
+    },
+    {
+      "subject": "Data Structures & Algorithms",
+      "subject_slug": "data-structures-algorithms",
+      "unit": 3,
+      "title": "Linear Data Structures",
+      "href": "pages/data-structures-algorithms-unit3.html"
+    },
+    {
+      "subject": "Data Structures & Algorithms",
+      "subject_slug": "data-structures-algorithms",
+      "unit": 4,
+      "title": "Non-Linear Data Structure Tree",
+      "href": "pages/data-structures-algorithms-unit4.html"
+    },
+    {
+      "subject": "Data Structures & Algorithms",
+      "subject_slug": "data-structures-algorithms",
+      "unit": 5,
+      "title": "Graphs and Hashing",
+      "href": "pages/data-structures-algorithms-unit5.html"
+    },
+    {
+      "subject": "Python Programming",
+      "subject_slug": "python-programming",
+      "unit": 1,
+      "title": "Introduction to Python",
+      "href": "pages/python-programming-unit1.html"
+    },
+    {
+      "subject": "Python Programming",
+      "subject_slug": "python-programming",
+      "unit": 2,
+      "title": "Data Structures in Python",
+      "href": "pages/python-programming-unit2.html"
+    },
+    {
+      "subject": "Python Programming",
+      "subject_slug": "python-programming",
+      "unit": 3,
+      "title": "Functions, Modules, and Regular Expression",
+      "href": "pages/python-programming-unit3.html"
+    },
+    {
+      "subject": "Python Programming",
+      "subject_slug": "python-programming",
+      "unit": 4,
+      "title": "Exception Handling, File Handling, and Networking",
+      "href": "pages/python-programming-unit4.html"
+    },
+    {
+      "subject": "Python Programming",
+      "subject_slug": "python-programming",
+      "unit": 5,
+      "title": "Object-Oriented Programming",
+      "href": "pages/python-programming-unit5.html"
+    },
+    {
+      "subject": "Database Management System",
+      "subject_slug": "database-management-system",
+      "unit": 1,
+      "title": "Basic Concepts and Database Architecture",
+      "href": "pages/database-management-system-unit1.html"
+    },
+    {
+      "subject": "Database Management System",
+      "subject_slug": "database-management-system",
+      "unit": 2,
+      "title": "ER Model and Normalization",
+      "href": "pages/database-management-system-unit2.html"
+    },
+    {
+      "subject": "Database Management System",
+      "subject_slug": "database-management-system",
+      "unit": 3,
+      "title": "SQL Statements",
+      "href": "pages/database-management-system-unit3.html"
+    },
+    {
+      "subject": "Database Management System",
+      "subject_slug": "database-management-system",
+      "unit": 4,
+      "title": "Joining Grouping and Subqueries",
+      "href": "pages/database-management-system-unit4.html"
+    },
+    {
+      "subject": "Database Management System",
+      "subject_slug": "database-management-system",
+      "unit": 5,
+      "title": "Advance Concepts and PL SQL",
+      "href": "pages/database-management-system-unit5.html"
+    },
+    {
+      "subject": "Engineering Mathematics",
+      "subject_slug": "engineering-mathematics",
+      "unit": 1,
+      "title": "Differential Equations",
+      "href": "pages/engineering-mathematics-unit1.html"
+    },
+    {
+      "subject": "Engineering Mathematics",
+      "subject_slug": "engineering-mathematics",
+      "unit": 2,
+      "title": "Higher Order Linear ODEs",
+      "href": "pages/engineering-mathematics-unit2.html"
+    },
+    {
+      "subject": "Engineering Mathematics",
+      "subject_slug": "engineering-mathematics",
+      "unit": 3,
+      "title": "Fourier Series",
+      "href": "pages/engineering-mathematics-unit3.html"
+    },
+    {
+      "subject": "Engineering Mathematics",
+      "subject_slug": "engineering-mathematics",
+      "unit": 4,
+      "title": "Laplace Transforms",
+      "href": "pages/engineering-mathematics-unit4.html"
+    },
+    {
+      "subject": "Engineering Mathematics",
+      "subject_slug": "engineering-mathematics",
+      "unit": 5,
+      "title": "PDE and Vector Calculus",
+      "href": "pages/engineering-mathematics-unit5.html"
+    },
+    {
+      "subject": "Computer Organization & Microprocessors",
+      "subject_slug": "computer-organization-microprocessors",
+      "unit": 1,
+      "title": "Computer Organization and Architecture",
+      "href": "pages/computer-organization-microprocessors-unit1.html"
+    },
+    {
+      "subject": "Computer Organization & Microprocessors",
+      "subject_slug": "computer-organization-microprocessors",
+      "unit": 2,
+      "title": "Basics of 8051 Microcontroller",
+      "href": "pages/computer-organization-microprocessors-unit2.html"
+    },
+    {
+      "subject": "Computer Organization & Microprocessors",
+      "subject_slug": "computer-organization-microprocessors",
+      "unit": 3,
+      "title": "8051 Advanced Features Timers Serial and Interrupts",
+      "href": "pages/computer-organization-microprocessors-unit3.html"
+    },
+    {
+      "subject": "Computer Organization & Microprocessors",
+      "subject_slug": "computer-organization-microprocessors",
+      "unit": 4,
+      "title": "Introduction to 8086 Microprocessor",
+      "href": "pages/computer-organization-microprocessors-unit4.html"
+    },
+    {
+      "subject": "Computer Organization & Microprocessors",
+      "subject_slug": "computer-organization-microprocessors",
+      "unit": 5,
+      "title": "8086 Addressing Modes and Instruction Set",
+      "href": "pages/computer-organization-microprocessors-unit5.html"
+    },
+    {
+      "subject": "Cyber Security",
+      "subject_slug": "cyber-security",
+      "unit": 1,
+      "title": "Introduction to Cyber Security",
+      "href": "pages/cyber-security-unit1.html"
+    },
+    {
+      "subject": "Cyber Security",
+      "subject_slug": "cyber-security",
+      "unit": 2,
+      "title": "Basics of Cyber Security and Cyber Attacks",
+      "href": "pages/cyber-security-unit2.html"
+    },
+    {
+      "subject": "Cyber Security",
+      "subject_slug": "cyber-security",
+      "unit": 3,
+      "title": "Personal Security Measures",
+      "href": "pages/cyber-security-unit3.html"
+    },
+    {
+      "subject": "Cyber Security",
+      "subject_slug": "cyber-security",
+      "unit": 4,
+      "title": "Various Domains of Cyber Security",
+      "href": "pages/cyber-security-unit4.html"
+    },
+    {
+      "subject": "Cyber Security",
+      "subject_slug": "cyber-security",
+      "unit": 5,
+      "title": "Cyber Laws and Regulations",
+      "href": "pages/cyber-security-unit5.html"
+    }
+  ],
+  "generated": "2025-26 session"
+}

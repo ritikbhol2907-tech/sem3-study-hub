@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5: Advance Concepts and PL SQL, Database Management Systems</title>
+<meta name="description" content="Advance Concepts and PL SQL notes for Database Management Systems">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../database-management-system.html">Back to Database Management Systems</a></p><div class="prose"><h1>Unit 5: Advance Concepts and PL/SQL</h1>
+<p><strong>Course:</strong> Database Management Systems (CTBL-PCC-302)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 11 Hours (27.5% of total)</p>
+<hr>
+<h2>1. Transaction Processing</h2>
+<h3>1.1 What is a Transaction?</h3>
+<p>A <strong>transaction</strong> is a logical unit of work that consists of one or more database operations performed as a single, indivisible unit. A transaction either <strong>completes entirely</strong> or <strong>does not complete at all</strong>.</p>
+<p><strong>Example:</strong> Transferring ₹10,000 from Account A to Account B:
+1. Debit ₹10,000 from Account A
+2. Credit ₹10,000 to Account B</p>
+<p>Both steps must succeed together — if one fails, both must be rolled back.</p>
+<h3>1.2 Transaction States</h3>
+<pre><code>    ┌─────────┐
+    │  Initial │
+    └────┬────┘
+         │
+    ┌────▼────┐     ┌──────────┐
+    │Active    │────▶│Partially │
+    └─────────┘     │Committed │
+                    └────┬─────┘
+                         │
+              ┌──────────▼──────────┐
+              │                     │
+         ┌────▼─────┐        ┌────▼─────┐
+         │Committed  │        │Failed    │
+         └──────────┘        └────┬─────┘
+                                  │
+                           ┌─────▼─────┐
+                           │ Terminated │
+                           └───────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Active</strong></td>
+<td>The initial state; transaction is executing</td>
+</tr>
+<tr>
+<td><strong>Partially Committed</strong></td>
+<td>Final statement is executed, but not yet committed</td>
+</tr>
+<tr>
+<td><strong>Committed</strong></td>
+<td>Transaction successfully completed; changes are permanent</td>
+</tr>
+<tr>
+<td><strong>Failed</strong></td>
+<td>A problem occurred; normal processing cannot continue</td>
+</tr>
+<tr>
+<td><strong>Terminated</strong></td>
+<td>Transaction is finalized (committed or rolled back)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 ACID Properties</h3>
+<p>The <strong>ACID Properties</strong> ensure that database transactions are processed reliably.</p>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Definition</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A — Atomicity</strong></td>
+<td>A transaction is an indivisible unit — all or nothing</td>
+<td>Either both debit and credit happen, or neither</td>
+</tr>
+<tr>
+<td><strong>C — Consistency</strong></td>
+<td>A transaction takes the database from one consistent state to another</td>
+<td>Total money in the system remains the same</td>
+</tr>
+<tr>
+<td><strong>I — Isolation</strong></td>
+<td>Concurrent transactions do not interfere with each other</td>
+<td>Two transfers happen as if sequentially</td>
+</tr>
+<tr>
+<td><strong>D — Durability</strong></td>
+<td>Once committed, changes are permanent even if the system fails</td>
+<td>After commitment, data survives power failure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Detailed Explanation:</strong></p>
+<p><strong>Atomicity:</strong>
+- Either all operations of a transaction are completed, or none are
+- Implemented using <strong>undo logs</strong> (to reverse uncommitted changes)</p>
+<p><strong>Consistency:</strong>
+- The database must be in a valid state before and after a transaction
+- Constraints, triggers, and cascades must be upheld
+- If a transaction violates consistency, it is rolled back</p>
+<p><strong>Isolation:</strong>
+- Concurrent transactions must not affect each other
+- Implemented using <strong>locking</strong> and <strong>timestamp ordering</strong></p>
+<p><strong>Isolation Levels:</strong>
+| Level | Description | Problem |
+|-------|-------------|---------|
+| <strong>READ UNCOMMITTED</strong> | Can read uncommitted data | Dirty reads |
+| <strong>READ COMMITTED</strong> | Can only read committed data | Non-repeatable reads |
+| <strong>REPEATABLE READ</strong> | Data read remains constant | Phantom reads |
+| <strong>SERIALIZABLE</strong> | Transactions execute sequentially | No anomalies (most restrictive) |</p>
+<p><strong>Durability:</strong>
+- Once a transaction commits, its effects are permanent
+- Even in case of system failure, committed data is recovered
+- Implemented using <strong>redo logs</strong></p>
+<p><strong>ACID Mnemonic:</strong> "All Cows Idly Digest" — Atomicity, Consistency, Isolation, Durability.</p>
+<h3>1.4 Transaction Control Commands</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>COMMIT</strong></td>
+<td>Saves all changes made by the current transaction</td>
+</tr>
+<tr>
+<td><strong>ROLLBACK</strong></td>
+<td>Undoes all changes made by the current transaction</td>
+</tr>
+<tr>
+<td><strong>SAVEPOINT</strong></td>
+<td>Creates a checkpoint within a transaction for partial rollback</td>
+</tr>
+<tr>
+<td><strong>SET TRANSACTION</strong></td>
+<td>Sets transaction properties (isolation level, read-only)</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">-- Transaction example
+BEGIN TRANSACTION;
+    UPDATE Account SET Balance = Balance - 10000 WHERE Account_ID = 1;
+    UPDATE Account SET Balance = Balance + 10000 WHERE Account_ID = 2;
+COMMIT;
+
+-- Rollback example
+BEGIN TRANSACTION;
+    UPDATE Account SET Balance = Balance - 10000 WHERE Account_ID = 1;
+    UPDATE Account SET Balance = Balance + 10000 WHERE Account_ID = 2;
+    -- Error detected!
+ROLLBACK;
+
+-- Savepoint example
+BEGIN TRANSACTION;
+    UPDATE Account SET Balance = Balance - 10000 WHERE Account_ID = 1;
+    SAVEPOINT sp1;
+    UPDATE Account SET Balance = Balance + 10000 WHERE Account_ID = 2;
+    -- If error, rollback to savepoint, not full rollback
+    -- ROLLBACK TO sp1;
+COMMIT;
+</code></pre>
+<hr>
+<h2>2. PL/SQL Programming</h2>
+<h3>2.1 Introduction to PL/SQL</h3>
+<p><strong>PL/SQL (Procedural Language/SQL)</strong> is Oracle's procedural extension to SQL. It combines SQL data manipulation with procedural constructs (loops, conditions, variables).</p>
+<p><strong>PL/SQL Block Structure:</strong></p>
+<pre><code class="language-sql">DECLARE
+    -- Declaration section (optional)
+    -- Variables, cursors, types declared here
+BEGIN
+    -- Execution section (mandatory)
+    -- SQL statements and PL/SQL commands
+EXCEPTION
+    -- Exception handling section (optional)
+    -- Handling errors
+END;
+/
+</code></pre>
+<h3>2.2 Variables and Data Types</h3>
+<pre><code class="language-sql">DECLARE
+    -- Scalar types
+    v_roll_no   INT := 101;
+    v_name      VARCHAR2(50) := 'Rahul';
+    v_age       NUMBER(3) := 20;
+    v_salary    NUMBER(10, 2) := 50000.50;
+    v_is_active BOOLEAN := TRUE;
+    v_dob       DATE := SYSDATE;
+
+    -- Table type (like a row)
+    TYPE t_student IS RECORD (
+        roll_no  INT,
+        name     VARCHAR2(50),
+        branch   VARCHAR2(10)
+    );
+    v_student t_student;
+
+    -- Table index by binary integer (array-like)
+    TYPE t_names IS TABLE OF VARCHAR2(50) INDEX BY BINARY_INTEGER;
+    v_names t_names;
+
+    -- Rowtype (matches a table's row structure)
+    v_emp Employee%ROWTYPE;
+
+    -- Using %TYPE (matches a column's type)
+    v_dept_name Department.Dept_Name%TYPE;
+BEGIN
+    v_student.roll_no := 101;
+    v_student.name := 'Rahul';
+    v_student.branch := 'CS';
+
+    v_names(1) := 'Rahul';
+    v_names(2) := 'Priya';
+    v_names(3) := 'Amit';
+END;
+/
+</code></pre>
+<h3>2.3 Conditional Statements</h3>
+<h4>IF-THEN-ELSIF-ELSE</h4>
+<pre><code class="language-sql">DECLARE
+    v_age NUMBER := 20;
+BEGIN
+    IF v_age &lt; 18 THEN
+        DBMS_OUTPUT.PUT_LINE('Minor');
+    ELSIF v_age &gt;= 18 AND v_age &lt; 60 THEN
+        DBMS_OUTPUT.PUT_LINE('Adult');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('Senior Citizen');
+    END IF;
+END;
+/
+</code></pre>
+<h4>CASE Expression</h4>
+<pre><code class="language-sql">DECLARE
+    v_grade CHAR := 'B';
+BEGIN
+    DBMS_OUTPUT.PUT_LINE(
+        CASE v_grade
+            WHEN 'A' THEN 'Excellent'
+            WHEN 'B' THEN 'Good'
+            WHEN 'C' THEN 'Average'
+            WHEN 'D' THEN 'Below Average'
+            ELSE 'Needs Improvement'
+        END
+    );
+END;
+/
+</code></pre>
+<h4>NULLIF and COALESCE</h4>
+<pre><code class="language-sql">DECLARE
+    v_val1 NUMBER := NULL;
+    v_val2 NUMBER := 100;
+BEGIN
+    -- NULLIF returns NULL if both arguments are equal
+    DBMS_OUTPUT.PUT_LINE(NULLIF(10, 10));  -- NULL
+
+    -- COALESCE returns the first non-NULL value
+    DBMS_OUTPUT.PUT_LINE(COALESCE(v_val1, v_val2, 0));  -- 100
+END;
+/
+</code></pre>
+<h3>2.4 Loops</h3>
+<h4>Simple LOOP</h4>
+<pre><code class="language-sql">DECLARE
+    v_counter NUMBER := 1;
+BEGIN
+    LOOP
+        DBMS_OUTPUT.PUT_LINE('Number: ' || v_counter);
+        v_counter := v_counter + 1;
+        EXIT WHEN v_counter &gt; 5;
+    END LOOP;
+END;
+/
+</code></pre>
+<h4>WHILE LOOP</h4>
+<pre><code class="language-sql">DECLARE
+    v_counter NUMBER := 1;
+BEGIN
+    WHILE v_counter &lt;= 5 LOOP
+        DBMS_OUTPUT.PUT_LINE('Number: ' || v_counter);
+        v_counter := v_counter + 1;
+    END LOOP;
+END;
+/
+</code></pre>
+<h4>FOR LOOP</h4>
+<pre><code class="language-sql">BEGIN
+    -- Numeric FOR LOOP
+    FOR i IN 1..5 LOOP
+        DBMS_OUTPUT.PUT_LINE('Number: ' || i);
+    END LOOP;
+
+    -- Reverse FOR LOOP
+    FOR i IN REVERSE 1..5 LOOP
+        DBMS_OUTPUT.PUT_LINE('Number: ' || i);
+    END LOOP;
+END;
+/
+</code></pre>
+<h4>Cursor FOR LOOP</h4>
+<pre><code class="language-sql">BEGIN
+    -- Automatically opens, fetches, and closes the cursor
+    FOR rec IN (SELECT Name, Age FROM Student) LOOP
+        DBMS_OUTPUT.PUT_LINE('Name: ' || rec.Name || ', Age: ' || rec.Age);
+    END LOOP;
+END;
+/
+</code></pre>
+<h3>2.5 Cursors</h3>
+<p>A <strong>cursor</strong> is a temporary work area created in the system memory when a SQL statement is executed. It holds the rows returned by a query.</p>
+<h4>Implicit Cursor</h4>
+<p>Automatically created by Oracle for all DML statements (INSERT, UPDATE, DELETE) and SELECT ... INTO statements.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>%FOUND</strong></td>
+<td>TRUE if DML affected at least one row</td>
+<td>SQL%FOUND</td>
+</tr>
+<tr>
+<td><strong>%NOTFOUND</strong></td>
+<td>TRUE if DML did not affect any row</td>
+<td>SQL%NOTFOUND</td>
+</tr>
+<tr>
+<td><strong>%ISOPEN</strong></td>
+<td>TRUE if cursor is open</td>
+<td>SQL%ISOPEN</td>
+</tr>
+<tr>
+<td><strong>%ROWCOUNT</strong></td>
+<td>Number of rows affected</td>
+<td>SQL%ROWCOUNT</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-sql">BEGIN
+    UPDATE Student SET Age = Age + 1 WHERE Branch = 'CS';
+    IF SQL%FOUND THEN
+        DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' students updated.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE('No students updated.');
+    END IF;
+END;
+/
+</code></pre>
+<h4>Explicit Cursor</h4>
+<p>Manually defined by the programmer for queries that return multiple rows.</p>
+<p><strong>Cursor Lifecycle:</strong></p>
+<pre><code>DECLARE → OPEN → FETCH (loop) → CLOSE
+</code></pre>
+<pre><code class="language-sql">DECLARE
+    -- Step 1: Declare the cursor
+    CURSOR c_students IS
+        SELECT Roll_No, Name, Branch
+        FROM Student
+        WHERE Branch = 'CS'
+        ORDER BY Name;
+
+    -- Step 2: Declare a record variable to hold cursor data
+    r_student c_students%ROWTYPE;
+BEGIN
+    -- Step 3: Open the cursor
+    OPEN c_students;
+
+    -- Step 4: Fetch and process rows
+    LOOP
+        FETCH c_students INTO r_student;
+        EXIT WHEN c_students%NOTFOUND;
+        DBMS_OUTPUT.PUT_LINE('Roll No: ' || r_student.Roll_No || 
+                           ', Name: ' || r_student.Name || 
+                           ', Branch: ' || r_student.Branch);
+    END LOOP;
+
+    -- Step 5: Close the cursor
+    CLOSE c_students;
+END;
+/
+</code></pre>
+<p><strong>Cursor with Parameters:</strong></p>
+<pre><code class="language-sql">DECLARE
+    CURSOR c_students (p_branch VARCHAR2) IS
+        SELECT Roll_No, Name
+        FROM Student
+        WHERE Branch = p_branch;
+BEGIN
+    OPEN c_students('CS');
+    LOOP
+        FETCH c_students INTO r_student;
+        EXIT WHEN c_students%NOTFOUND;
+        -- Process row
+    END LOOP;
+    CLOSE c_students;
+END;
+/
+</code></pre>
+<hr>
+<h2>3. Exception Handling</h2>
+<p>Exceptions are error conditions that occur during the execution of PL/SQL code.</p>
+<h3>3.1 Types of Exceptions</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pre-defined</strong></td>
+<td>Built-in exceptions (NO_DATA_FOUND, TOO_MANY_ROWS, etc.)</td>
+</tr>
+<tr>
+<td><strong>User-defined</strong></td>
+<td>Custom exceptions declared by the programmer</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Pre-defined Exceptions</h3>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Error Code</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NO_DATA_FOUND</strong></td>
+<td>ORA-01403</td>
+<td>SELECT INTO returns no rows</td>
+</tr>
+<tr>
+<td><strong>TOO_MANY_ROWS</strong></td>
+<td>ORA-01422</td>
+<td>SELECT INTO returns more than one row</td>
+</tr>
+<tr>
+<td><strong>ZERO_DIVIDE</strong></td>
+<td>ORA-01476</td>
+<td>Division by zero</td>
+</tr>
+<tr>
+<td><strong>INVALID_CURSOR</strong></td>
+<td>ORA-01001</td>
+<td>Invalid cursor operation</td>
+</tr>
+<tr>
+<td><strong>DUP_VAL_ON_INDEX</strong></td>
+<td>ORA-00001</td>
+<td>Duplicate value in unique column</td>
+</tr>
+<tr>
+<td><strong>INVALID_NUMBER</strong></td>
+<td>ORA-01722</td>
+<td>Invalid number conversion</td>
+</tr>
+<tr>
+<td><strong>TIMEOUT_ON_RESOURCE</strong></td>
+<td>ORA-00051</td>
+<td>Timeout waiting for resource</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 Exception Handling Syntax</h3>
+<pre><code class="language-sql">DECLARE
+    v_balance NUMBER := 1000;
+    v_withdraw NUMBER := 2000;
+    v_result NUMBER;
+BEGIN
+    -- Some operation
+    v_result := v_balance / (v_balance - v_withdraw);
+EXCEPTION
+    WHEN ZERO_DIVIDE THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Cannot divide by zero');
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('Error: No data found');
+    WHEN TOO_MANY_ROWS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Multiple rows returned');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+</code></pre>
+<h3>3.4 User-Defined Exceptions</h3>
+<pre><code class="language-sql">DECLARE
+    v_age NUMBER := 15;
+    ex_invalid_age EXCEPTION;  -- Declare user-defined exception
+BEGIN
+    IF v_age &lt; 18 THEN
+        RAISE ex_invalid_age;  -- Raise the exception
+    END IF;
+EXCEPTION
+    WHEN ex_invalid_age THEN
+        DBMS_OUTPUT.PUT_LINE('Error: Age must be 18 or above');
+END;
+/
+</code></pre>
+<hr>
+<h2>4. Procedures and Functions</h2>
+<h3>4.1 Procedures</h3>
+<p>A <strong>procedure</strong> is a named PL/SQL block that performs one or more actions. It can accept parameters and is invoked by name.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-sql">CREATE [OR REPLACE] PROCEDURE procedure_name (
+    parameter1 [IN|OUT|IN OUT] datatype,
+    parameter2 [IN|OUT|IN OUT] datatype
+)
+IS
+    -- Variable declarations
+BEGIN
+    -- Executable statements
+EXCEPTION
+    -- Exception handling
+END;
+/
+</code></pre>
+<p><strong>Example — Create a procedure:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE PROCEDURE sp_update_salary (
+    p_roll_no IN INT,
+    p_increase IN NUMBER
+)
+IS
+BEGIN
+    UPDATE Student SET Age = Age + 1
+    WHERE Roll_No = p_roll_no;
+
+    IF SQL%NOTFOUND THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Student not found');
+    END IF;
+
+    DBMS_OUTPUT.PUT_LINE('Salary updated successfully');
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+
+-- Execute the procedure
+EXEC sp_update_salary(101, 5000);
+-- Or:
+BEGIN
+    sp_update_salary(101, 5000);
+END;
+/
+</code></pre>
+<h3>4.2 Functions</h3>
+<p>A <strong>function</strong> is a named PL/SQL block that returns a single value. It can be used in SQL statements.</p>
+<p><strong>Syntax:</strong></p>
+<pre><code class="language-sql">CREATE [OR REPLACE] FUNCTION function_name (
+    parameter1 [IN|OUT|IN OUT] datatype,
+    parameter2 [IN|OUT|IN OUT] datatype
+)
+RETURN datatype
+IS
+    -- Variable declarations
+BEGIN
+    -- Executable statements
+    RETURN value;
+EXCEPTION
+    -- Exception handling
+END;
+/
+</code></pre>
+<p><strong>Example — Create a function:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE FUNCTION fn_get_average_age (
+    p_branch IN VARCHAR2
+)
+RETURN NUMBER
+IS
+    v_avg_age NUMBER;
+BEGIN
+    SELECT AVG(Age) INTO v_avg_age
+    FROM Student
+    WHERE Branch = p_branch;
+
+    RETURN v_avg_age;
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        RETURN NULL;
+    WHEN OTHERS THEN
+        RETURN -1;
+END;
+/
+
+-- Use the function
+SELECT fn_get_average_age('CS') AS Avg_Age_CS FROM DUAL;
+
+-- Or in PL/SQL
+DECLARE
+    v_avg NUMBER;
+BEGIN
+    v_avg := fn_get_average_age('IT');
+    DBMS_OUTPUT.PUT_LINE('Average age: ' || v_avg);
+END;
+/
+</code></pre>
+<h3>4.3 Procedure vs Function</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Procedure</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Return value</strong></td>
+<td>May or may not return</td>
+<td>Must return a value</td>
+</tr>
+<tr>
+<td><strong>Used in</strong></td>
+<td>EXEC, BEGIN-END</td>
+<td>SQL statements, assignments</td>
+</tr>
+<tr>
+<td><strong>Parameters</strong></td>
+<td>IN, OUT, IN OUT</td>
+<td>IN (typically)</td>
+</tr>
+<tr>
+<td><strong>Exception handling</strong></td>
+<td>Optional</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><strong>Can be called from SQL</strong></td>
+<td>No (unless no OUT params)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><strong>Example use</strong></td>
+<td>UPDATE, INSERT operations</td>
+<td>Calculation, lookup</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. Triggers</h2>
+<p>A <strong>trigger</strong> is a named PL/SQL block that is automatically executed (fired) when a specific event (INSERT, UPDATE, DELETE) occurs on a table.</p>
+<h3>5.1 Types of Triggers</h3>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Row-level trigger</strong></td>
+<td>Fires once for each row affected</td>
+</tr>
+<tr>
+<td><strong>Statement-level trigger</strong></td>
+<td>Fires once for the entire statement</td>
+</tr>
+<tr>
+<td><strong>BEFORE trigger</strong></td>
+<td>Fires before the event</td>
+</tr>
+<tr>
+<td><strong>AFTER trigger</strong></td>
+<td>Fires after the event</td>
+</tr>
+<tr>
+<td><strong>INSTEAD OF trigger</strong></td>
+<td>Fires instead of the event (for views)</td>
+</tr>
+</tbody>
+</table>
+<h3>5.2 Syntax</h3>
+<pre><code class="language-sql">CREATE [OR REPLACE] TRIGGER trigger_name
+{BEFORE | AFTER | INSTEAD OF}
+{INSERT | UPDATE | DELETE}
+ON table_name
+[FOR EACH ROW]
+[WHEN condition]
+DECLARE
+    -- Variable declarations
+BEGIN
+    -- Executable statements
+EXCEPTION
+    -- Exception handling
+END;
+/
+</code></pre>
+<h3>5.3 Examples</h3>
+<p><strong>Example 1 — BEFORE INSERT Trigger:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_before_insert_student
+BEFORE INSERT ON Student
+FOR EACH ROW
+DECLARE
+BEGIN
+    -- Validate age before inserting
+    IF :NEW.Age &lt; 17 OR :NEW.Age &gt; 60 THEN
+        RAISE_APPLICATION_ERROR(-20001, 'Invalid age: must be between 17 and 60');
+    END IF;
+
+    -- Set default values
+    IF :NEW.Admission_Date IS NULL THEN
+        :NEW.Admission_Date := SYSDATE;
+    END IF;
+END;
+/
+</code></pre>
+<p><strong>Example 2 — AFTER UPDATE Trigger:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_after_update_salary
+AFTER UPDATE ON Employee
+FOR EACH ROW
+DECLARE
+BEGIN
+    -- Log salary changes
+    INSERT INTO Salary_History (Emp_ID, Old_Salary, New_Salary, Change_Date)
+    VALUES (:OLD.Emp_ID, :OLD.Salary, :NEW.Salary, SYSDATE);
+END;
+/
+</code></pre>
+<p><strong>Example 3 — BEFORE DELETE Trigger:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE TRIGGER trg_before_delete_student
+BEFORE DELETE ON Student
+FOR EACH ROW
+DECLARE
+BEGIN
+    -- Check if student has any enrollments
+    DECLARE
+        v_count INT;
+    BEGIN
+        SELECT COUNT(*) INTO v_count FROM Enroll WHERE Roll_No = :OLD.Roll_No;
+        IF v_count &gt; 0 THEN
+            RAISE_APPLICATION_ERROR(-20001, 'Cannot delete student with enrollments');
+        END IF;
+    END;
+END;
+/
+</code></pre>
+<h3>5.4 :OLD and :NEW Pseudorecords</h3>
+<table>
+<thead>
+<tr>
+<th>Pseudorecord</th>
+<th>Description</th>
+<th>Available In</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>:NEW</strong></td>
+<td>New value of the column</td>
+<td>INSERT, UPDATE</td>
+</tr>
+<tr>
+<td><strong>:OLD</strong></td>
+<td>Old value of the column</td>
+<td>UPDATE, DELETE</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. Packages</h2>
+<p>A <strong>package</strong> is a collection of related PL/SQL types, variables, constants, procedures, and functions grouped together as a logical unit.</p>
+<h3>6.1 Package Structure</h3>
+<p>A package has two parts:
+1. <strong>Package Specification</strong> — Public interface (what can be called from outside)
+2. <strong>Package Body</strong> — Implementation (the actual code)</p>
+<h3>6.2 Syntax</h3>
+<p><strong>Package Specification:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE PACKAGE pkg_student IS
+    -- Public variables
+    v_total_students INT;
+
+    -- Function declaration
+    FUNCTION fn_get_student_count(p_branch VARCHAR2) RETURN INT;
+
+    -- Procedure declaration
+    PROCEDURE sp_add_student (
+        p_roll_no IN INT,
+        p_name IN VARCHAR2,
+        p_branch IN VARCHAR2
+    );
+
+    PROCEDURE sp_update_student (
+        p_roll_no IN INT,
+        p_name IN VARCHAR2
+    );
+END pkg_student;
+/
+</code></pre>
+<p><strong>Package Body:</strong></p>
+<pre><code class="language-sql">CREATE OR REPLACE PACKAGE BODY pkg_student IS
+
+    FUNCTION fn_get_student_count(p_branch VARCHAR2) RETURN INT IS
+        v_count INT;
+    BEGIN
+        SELECT COUNT(*) INTO v_count FROM Student WHERE Branch = p_branch;
+        RETURN v_count;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RETURN 0;
+    END fn_get_student_count;
+
+    PROCEDURE sp_add_student (
+        p_roll_no IN INT,
+        p_name IN VARCHAR2,
+        p_branch IN VARCHAR2
+    ) IS
+    BEGIN
+        INSERT INTO Student (Roll_No, Name, Branch)
+        VALUES (p_roll_no, p_name, p_branch);
+        COMMIT;
+    EXCEPTION
+        WHEN DUP_VAL_ON_INDEX THEN
+            RAISE_APPLICATION_ERROR(-20001, 'Duplicate Roll_No');
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20002, 'Error: ' || SQLERRM);
+    END sp_add_student;
+
+    PROCEDURE sp_update_student (
+        p_roll_no IN INT,
+        p_name IN VARCHAR2
+    ) IS
+    BEGIN
+        UPDATE Student SET Name = p_name WHERE Roll_No = p_roll_no;
+        IF SQL%NOTFOUND THEN
+            RAISE_APPLICATION_ERROR(-20001, 'Student not found');
+        END IF;
+        COMMIT;
+    EXCEPTION
+        WHEN OTHERS THEN
+            RAISE_APPLICATION_ERROR(-20002, 'Error: ' || SQLERRM);
+    END sp_update_student;
+
+END pkg_student;
+/
+</code></pre>
+<h3>6.3 Using the Package</h3>
+<pre><code class="language-sql">-- Call function from package
+SELECT pkg_student.fn_get_student_count('CS') AS Student_Count FROM DUAL;
+
+-- Call procedure from package
+EXEC pkg_student.sp_add_student(105, 'Rohan', 'CS');
+
+-- Call procedure in PL/SQL block
+BEGIN
+    pkg_student.sp_add_student(106, 'Sneha', 'IT');
+    DBMS_OUTPUT.PUT_LINE('Count: ' || pkg_student.fn_get_student_count('IT'));
+END;
+/
+</code></pre>
+<h3>6.4 Advantages of Packages</h3>
+<table>
+<thead>
+<tr>
+<th>Advantage</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Modularity</strong></td>
+<td>Related items grouped together</td>
+</tr>
+<tr>
+<td><strong>Encapsulation</strong></td>
+<td>Hide implementation details</td>
+</tr>
+<tr>
+<td><strong>Performance</strong></td>
+<td>Entire package loaded into memory at once</td>
+</tr>
+<tr>
+<td><strong>Overloading</strong></td>
+<td>Multiple procedures/functions with same name but different parameters</td>
+</tr>
+<tr>
+<td><strong>Stateful</strong></td>
+<td>Variables persist for the duration of the session</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write a PL/SQL block to find the factorial of a number.</p>
+<pre><code class="language-sql">DECLARE
+    v_num NUMBER := 5;
+    v_fact NUMBER := 1;
+    v_counter NUMBER := 1;
+BEGIN
+    IF v_num &lt; 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Factorial not defined for negative numbers');
+    ELSIF v_num = 0 THEN
+        DBMS_OUTPUT.PUT_LINE('Factorial of 0 is 1');
+    ELSE
+        WHILE v_counter &lt;= v_num LOOP
+            v_fact := v_fact * v_counter;
+            v_counter := v_counter + 1;
+        END LOOP;
+        DBMS_OUTPUT.PUT_LINE('Factorial of ' || v_num || ' is ' || v_fact);
+    END IF;
+END;
+/
+</code></pre>
+<p><strong>Example 2:</strong> Write a PL/SQL block to print Fibonacci series up to n terms.</p>
+<pre><code class="language-sql">DECLARE
+    v_n NUMBER := 10;
+    v_first NUMBER := 0;
+    v_second NUMBER := 1;
+    v_next NUMBER;
+    v_counter NUMBER := 1;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Fibonacci Series:');
+    DBMS_OUTPUT.PUT_LINE(v_first);
+    DBMS_OUTPUT.PUT_LINE(v_second);
+
+    WHILE v_counter &lt;= v_n - 2 LOOP
+        v_next := v_first + v_second;
+        DBMS_OUTPUT.PUT_LINE(v_next);
+        v_first := v_second;
+        v_second := v_next;
+        v_counter := v_counter + 1;
+    END LOOP;
+END;
+/
+</code></pre>
+<p><strong>Example 3:</strong> Write a stored procedure to transfer money between accounts.</p>
+<pre><code class="language-sql">CREATE OR REPLACE PROCEDURE sp_transfer_money (
+    p_from_account IN INT,
+    p_to_account IN INT,
+    p_amount IN NUMBER
+)
+IS
+    v_balance NUMBER;
+    ex_insufficient_funds EXCEPTION;
+BEGIN
+    -- Check balance of source account
+    SELECT Balance INTO v_balance FROM Account WHERE Account_ID = p_from_account;
+
+    IF v_balance &lt; p_amount THEN
+        RAISE ex_insufficient_funds;
+    END IF;
+
+    -- Perform the transfer
+    UPDATE Account SET Balance = Balance - p_amount WHERE Account_ID = p_from_account;
+    UPDATE Account SET Balance = Balance + p_amount WHERE Account_ID = p_to_account;
+
+    COMMIT;
+    DBMS_OUTPUT.PUT_LINE('Transfer of ' || p_amount || ' successful');
+
+EXCEPTION
+    WHEN ex_insufficient_funds THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error: Insufficient balance');
+    WHEN NO_DATA_FOUND THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error: Account not found');
+    WHEN OTHERS THEN
+        ROLLBACK;
+        DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);
+END;
+/
+</code></pre>
+<hr>
+<h2>8. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>ACID Properties</strong> — Almost guaranteed theory question
+2. <strong>Cursor types</strong> — Implicit vs explicit, cursor attributes
+3. <strong>Exception handling</strong> — Pre-defined and user-defined exceptions
+4. <strong>Stored procedures and functions</strong> — Syntax, differences, examples
+5. <strong>Triggers</strong> — BEFORE/AFTER, INSERT/UPDATE/DELETE
+6. <strong>Packages</strong> — Specification vs body, advantages
+7. <strong>Transaction states</strong> — Lifecycle diagram</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define ACID properties; What is a cursor?; Difference between procedure and function
+- <strong>5 marks:</strong> Explain cursor with attributes; Explain exception handling; Differentiate between procedure and function
+- <strong>10 marks:</strong> Explain ACID properties with examples; Write PL/SQL programs using cursors, triggers, and procedures; Explain packages with structure and advantages</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting the four ACID properties (Atomicity, Consistency, Isolation, Durability)
+- ❌ Not explaining cursor attributes (%FOUND, %NOTFOUND, %ISOPEN, %ROWCOUNT)
+- ❌ Confusing BEFORE and AFTER triggers
+- ❌ Forgetting :OLD and :NEW in triggers
+- ❌ Not distinguishing between procedure and function clearly
+- ❌ Forgetting that COMMIT is needed after DML in procedures</p>
+<hr>
+<h2>9. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain what a transaction is?</li>
+<li>[ ] Can I explain all four ACID properties with examples?</li>
+<li>[ ] Can I list the transaction states and draw the state diagram?</li>
+<li>[ ] Can I explain the different isolation levels?</li>
+<li>[ ] Can I use COMMIT, ROLLBACK, and SAVEPOINT?</li>
+<li>[ ] Can I write a PL/SQL block with variables and data types?</li>
+<li>[ ] Can I use IF-THEN-ELSIF-ELSE and CASE in PL/SQL?</li>
+<li>[ ] Can I write simple LOOP, WHILE LOOP, and FOR LOOP in PL/SQL?</li>
+<li>[ ] Can I explain implicit and explicit cursors with examples?</li>
+<li>[ ] Can I list cursor attributes (%FOUND, %NOTFOUND, %ISOPEN, %ROWCOUNT)?</li>
+<li>[ ] Can I handle pre-defined and user-defined exceptions?</li>
+<li>[ ] Can I create a stored procedure with parameters?</li>
+<li>[ ] Can I create a function that returns a value?</li>
+<li>[ ] Can I differentiate between procedure and function?</li>
+<li>[ ] Can I create BEFORE, AFTER, INSERT, UPDATE, DELETE triggers?</li>
+<li>[ ] Can I explain :OLD and :NEW pseudorecords?</li>
+<li>[ ] Can I create a package specification and body?</li>
+<li>[ ] Can I list the advantages of packages?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

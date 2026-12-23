@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4: Introduction to 8086 Microprocessor, Computer Organization & Microprocessors</title>
+<meta name="description" content="Introduction to 8086 Microprocessor notes for Computer Organization & Microprocessors">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../computer-organization-microprocessors.html">Back to Computer Organization & Microprocessors</a></p><div class="prose"><h1>Unit 4: Introduction to 8086 Microprocessor</h1>
+<p><strong>Course:</strong> Computer Organization &amp; Microprocessors (CTBL-PCC-304)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 07 Hours (17.5% of total)</p>
+<hr>
+<h2>1. 8086 Architecture Overview</h2>
+<h3>1.1 Introduction</h3>
+<p>The <strong>Intel 8086</strong> is a 16-bit microprocessor introduced in <strong>1978</strong>. It was the first member of the x86 family and supports up to <strong>64 KB</strong> of addressable memory space.</p>
+<table>
+<thead>
+<tr>
+<th>Specification</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>CISC (Complex Instruction Set Computer)</td>
+</tr>
+<tr>
+<td><strong>Data Bus</strong></td>
+<td>16-bit</td>
+</tr>
+<tr>
+<td><strong>Address Bus</strong></td>
+<td>20-bit</td>
+</tr>
+<tr>
+<td><strong>Memory Addressable</strong></td>
+<td>64 KB (2^20 = 1 MB)</td>
+</tr>
+<tr>
+<td><strong>Registers</strong></td>
+<td>14 × 16-bit registers</td>
+</tr>
+<tr>
+<td><strong>Pipelining</strong></td>
+<td>5-stage instruction pipeline</td>
+</tr>
+<tr>
+<td><strong>Clock</strong></td>
+<td>5 MHz (original), up to 10 MHz later</td>
+</tr>
+<tr>
+<td><strong>Transistors</strong></td>
+<td>~29,000</td>
+</tr>
+<tr>
+<td><strong>Package</strong></td>
+<td>40-pin DIP</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 Key Features</h3>
+<ul>
+<li><strong>16-bit internal architecture</strong> with 16-bit data bus</li>
+<li><strong>20-bit address bus</strong> — allows 1 MB memory addressing</li>
+<li><strong>Pipelined architecture</strong> — instruction fetch and execute overlap</li>
+<li><strong>Segmented memory</strong> — uses segment:offset addressing</li>
+<li><strong>Rich instruction set</strong> — 150+ instructions</li>
+<li><strong>Modular design</strong> — separate EU and BIU for parallel operation</li>
+</ul>
+<hr>
+<h2>2. 8086 Architecture — Block Diagram</h2>
+<pre><code>┌────────────────────────────────────────────────────────────────┐
+│                    8086 Microprocessor                          │
+│                                                                │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │              Bus Interface Unit (BIU)                     │  │
+│  │  ┌─────────┐  ┌─────────┐  ┌──────────┐  ┌──────────┐  │  │
+│  │  │ Segment │  │  Offset │  │  Effective│  │  Address  │  │  │
+│  │  │ Register│  │ Register│  │  Address  │  │  Adder    │  │  │
+│  │  │(CS,DS,  │  │  (IP,   │  │  Generator│  │  (20-bit) │  │  │
+│  │  │ SS,ES)  │  │  SP,    │  │           │  │           │  │  │
+│  │  └────┬────┘  └────┬────┘  └────┬─────┘  └─────┬─────┘  │  │
+│  │       │            │            │              │         │  │
+│  │       │            │            │              │         │  │
+│  │  ┌─────────────────────────────────────────────────────┐  │  │
+│  │  │          Instruction Queue (6 bytes)               │  │  │
+│  │  │  ┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐│  │  │
+│  │  │  │   │   │   │   │   │   │   │   │   │   │   │   ││  │  │
+│  │  │  └───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘│  │  │
+│  │  └─────────────────────────────────────────────────────┘  │  │
+│  │       │                                                   │  │
+│  │  ┌────┴────┐  ┌─────────┐  ┌────────┐  ┌──────────────┐  │  │
+│  │  │ Address │  │ Address │  │  Data  │  │ Control &amp;   │  │  │
+│  │  │  Latch  │  │  Bus    │  │  Bus   │  │  Status     │  │  │
+│  │  │  (A15-0)│  │ (BHE/S7 │  │ (IO/M) │  │  Signals    │  │  │
+│  │  └─────────┘  └─────────┘  └────────┘  └──────────────┘  │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│                              │                                 │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │              Execution Unit (EU)                          │  │
+│  │  ┌──────────────────────────────────────────────────┐    │  │
+│  │  │  ALU (Arithmetic Logic Unit)                      │    │  │
+│  │  └──────────────────────────────────────────────────┘    │  │
+│  │       │                                                  │  │
+│  │  ┌────┴──────────────────────────────────────────────┐   │  │
+│  │  │   Register Array                                  │   │  │
+│  │  │  ┌────────┬────────┬────────┬────────┐            │   │  │
+│  │  │  │ General│ Segment│ Flags  │ EU-Spec │            │   │  │
+│  │  │  │ Purpose│ Regs   │ Reg    │ Regs   │            │   │  │
+│  │  │  └────────┴────────┴────────┴────────┘            │   │  │
+│  │  └──────────────────────────────────────────────────┘    │  │
+│  └──────────────────────────────────────────────────────────┘  │
+│                                                                │
+│         ┌──────────────────────────────────────────┐           │
+│         │  Internal Bus (Connecting BIU and EU)    │           │
+│         └──────────────────────────────────────────┘           │
+└────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>1.3 Two Functional Units</h3>
+<p>The 8086 is divided into <strong>two independent units</strong> that operate in parallel:</p>
+<table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>Full Name</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BIU</strong></td>
+<td>Bus Interface Unit</td>
+<td>Handles all data and address transfers on buses</td>
+</tr>
+<tr>
+<td><strong>EU</strong></td>
+<td>Execution Unit</td>
+<td>Decodes and executes instructions</td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 Bus Interface Unit (BIU)</h3>
+<p><strong>Functions of BIU:</strong>
+1. Fetches instructions from memory
+2. Reads/writes data to/from memory and I/O ports
+3. Generates the <strong>20-bit physical address</strong>
+4. Places the address on the address bus
+5. Controls all data transfers on the data bus
+6. Manages the <strong>instruction queue</strong> (6 bytes)</p>
+<p><strong>Instruction Queue:</strong>
+- Stores 6 bytes of prefetched instructions
+- Allows the BIU to fetch the next instruction while the EU executes the current one
+- Improves processor throughput through pipelining</p>
+<p><strong>Address Generation:</strong></p>
+<pre><code>Physical Address = Segment Register × 10H + Offset Address
+
+Example:
+CS = 2000H, IP = 0100H
+Physical Address = 2000H × 10H + 0100H = 20000H + 0100H = 20100H
+</code></pre>
+<h3>1.5 Execution Unit (EU)</h3>
+<p><strong>Functions of EU:</strong>
+1. Decodes instructions fetched by the BIU
+2. Executes instructions using the ALU
+3. Provides control signals to the BIU
+4. Stores results in general-purpose registers</p>
+<p><strong>ALU Operations:</strong>
+- Arithmetic: Addition, subtraction, multiplication, division
+- Logical: AND, OR, XOR, NOT, shift, rotate
+- Comparison: Test, compare
+- Increment/Decrement</p>
+<hr>
+<h2>3. Register Organization</h2>
+<h3>3.1 General-Purpose Registers (8 × 16-bit)</h3>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Alternate Name</th>
+<th>Primary Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AX</strong></td>
+<td>Accumulator</td>
+<td>Arithmetic, I/O, string operations</td>
+</tr>
+<tr>
+<td><strong>BX</strong></td>
+<td>Base Register</td>
+<td>Base address for memory referencing</td>
+</tr>
+<tr>
+<td><strong>CX</strong></td>
+<td>Count Register</td>
+<td>Loop counter, shift count</td>
+</tr>
+<tr>
+<td><strong>DX</strong></td>
+<td>Data Register</td>
+<td>I/O port addressing, multiplication/division</td>
+</tr>
+<tr>
+<td><strong>AH</strong></td>
+<td>High byte of AX</td>
+<td>Upper 8 bits</td>
+</tr>
+<tr>
+<td><strong>AL</strong></td>
+<td>Low byte of AX</td>
+<td>Lower 8 bits</td>
+</tr>
+<tr>
+<td><strong>BH</strong></td>
+<td>High byte of BX</td>
+<td>Upper 8 bits</td>
+</tr>
+<tr>
+<td><strong>BL</strong></td>
+<td>Low byte of BX</td>
+<td>Lower 8 bits</td>
+</tr>
+<tr>
+<td><strong>CH</strong></td>
+<td>High byte of CX</td>
+<td>Upper 8 bits</td>
+</tr>
+<tr>
+<td><strong>CL</strong></td>
+<td>Low byte of CX</td>
+<td>Lower 8 bits</td>
+</tr>
+<tr>
+<td><strong>DH</strong></td>
+<td>High byte of DX</td>
+<td>Upper 8 bits</td>
+</tr>
+<tr>
+<td><strong>DL</strong></td>
+<td>Low byte of DX</td>
+<td>Lower 8 bits</td>
+</tr>
+</tbody>
+</table>
+<pre><code>AX = 1234H
+┌────┬────┐
+│ 12 │ 34 │
+│ AH │ AL │
+└────┴────┘
+</code></pre>
+<h3>3.2 Segment Registers (4 × 16-bit)</h3>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Addressed Memory</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CS</strong></td>
+<td>Code Segment</td>
+<td>Holds base address of code/instructions</td>
+</tr>
+<tr>
+<td><strong>DS</strong></td>
+<td>Data Segment</td>
+<td>Holds base address of data</td>
+</tr>
+<tr>
+<td><strong>SS</strong></td>
+<td>Stack Segment</td>
+<td>Holds base address of stack</td>
+</tr>
+<tr>
+<td><strong>ES</strong></td>
+<td>Extra Segment</td>
+<td>Extra data segment (additional data area)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Memory Segmentation:</strong></p>
+<pre><code>Memory (1 MB) is divided into segments:
+
+Code Segment:  CS × 10H  →  CS:0000H to CS:FFFFH
+Data Segment:  DS × 10H  →  DS:0000H to DS:FFFFH
+Stack Segment: SS × 10H  →  SS:0000H to SS:FFFFH
+Extra Segment: ES × 10H  →  ES:0000H to ES:FFFFH
+</code></pre>
+<h3>3.3 Instruction Pointer (IP) and Flags</h3>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IP (Instruction Pointer)</strong></td>
+<td>16-bit, holds offset of next instruction in code segment</td>
+</tr>
+<tr>
+<td><strong>FLAGS (EFLAGS)</strong></td>
+<td>16-bit, contains status and control flags</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Flags Register (FLAGS):</strong></p>
+<pre><code>┌───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┬───┐
+│ CF │ PF │ AF │ ZF │ SF │ TF │ IF │ DF │ OF │ -  │ -  │ -  │ -  │ -  │ -  │ -  │
+└───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┴───┘
+ 0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Name</th>
+<th>Set When</th>
+<th>Cleared When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CF</strong></td>
+<td>Carry Flag</td>
+<td>Carry out of MSB (unsigned overflow)</td>
+<td>No carry</td>
+</tr>
+<tr>
+<td><strong>PF</strong></td>
+<td>Parity Flag</td>
+<td>Even number of 1s in result</td>
+<td>Odd number of 1s</td>
+</tr>
+<tr>
+<td><strong>AF</strong></td>
+<td>Auxiliary Carry</td>
+<td>Carry from bit 3 to bit 4</td>
+<td>No auxiliary carry</td>
+</tr>
+<tr>
+<td><strong>ZF</strong></td>
+<td>Zero Flag</td>
+<td>Result is zero</td>
+<td>Result is non-zero</td>
+</tr>
+<tr>
+<td><strong>SF</strong></td>
+<td>Sign Flag</td>
+<td>Result is negative (MSB = 1)</td>
+<td>Result is positive (MSB = 0)</td>
+</tr>
+<tr>
+<td><strong>TF</strong></td>
+<td>Trap Flag</td>
+<td>Single-step mode (debugging)</td>
+<td>Multi-step mode</td>
+</tr>
+<tr>
+<td><strong>IF</strong></td>
+<td>Interrupt Flag</td>
+<td>Maskable interrupts enabled</td>
+<td>Maskable interrupts disabled</td>
+</tr>
+<tr>
+<td><strong>DF</strong></td>
+<td>Direction Flag</td>
+<td>String operations increment SI/DI</td>
+<td>String operations decrement SI/DI</td>
+</tr>
+<tr>
+<td><strong>OF</strong></td>
+<td>Overflow Flag</td>
+<td>Signed arithmetic overflow</td>
+<td>No signed overflow</td>
+</tr>
+</tbody>
+</table>
+<h3>3.4 Pointer and Index Registers</h3>
+<table>
+<thead>
+<tr>
+<th>Register</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SP (Stack Pointer)</strong></td>
+<td>16-bit, points to top of stack in SS segment</td>
+</tr>
+<tr>
+<td><strong>BP (Base Pointer)</strong></td>
+<td>16-bit, used for stack frame referencing</td>
+</tr>
+<tr>
+<td><strong>SI (Source Index)</strong></td>
+<td>16-bit, source address for string operations</td>
+</tr>
+<tr>
+<td><strong>DI (Destination Index)</strong></td>
+<td>16-bit, destination address for string operations</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Complete Register Summary</h3>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│           8086 Register Organization                  │
+│                                                     │
+│  General Purpose (8 × 16-bit):                      │
+│  AX, BX, CX, DX, AH, AL, BH, BL, CH, CL, DH, DL   │
+│                                                     │
+│  Segment Registers (4 × 16-bit):                    │
+│  CS, DS, SS, ES                                     │
+│                                                     │
+│  Control Registers (2 × 16-bit):                    │
+│  IP (Instruction Pointer)                           │
+│  FLAGS (16-bit flags register)                      │
+│                                                     │
+│  Pointer/Index Registers (4 × 16-bit):              │
+│  SP, BP, SI, DI                                     │
+│                                                     │
+│  Total: 14 registers × 16-bit                       │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<hr>
+<h2>4. Memory Segmentation</h2>
+<h3>4.1 Why Segmentation?</h3>
+<p>The 8086 has:
+- <strong>16-bit registers</strong> (can address only 64 KB)
+- <strong>20-bit address bus</strong> (can address 1 MB)</p>
+<p><strong>Solution:</strong> Memory segmentation — combine a <strong>16-bit segment address</strong> with a <strong>16-bit offset</strong> to generate a <strong>20-bit physical address</strong>.</p>
+<h3>4.2 Segment:Offset Addressing</h3>
+<pre><code>Physical Address = Segment × 10H + Offset
+
+Example:
+DS = 3000H, [BX] = 0500H
+Physical Address = 3000H × 10H + 0500H = 30000H + 0500H = 30500H
+
+CS = 2000H, IP = 0100H
+Physical Address = 2000H × 10H + 0100H = 20000H + 0100H = 20100H
+
+SS = 1000H, SP = 0200H
+Physical Address = 1000H × 10H + 0200H = 10000H + 0200H = 10200H
+</code></pre>
+<h3>4.3 Memory Map (1 MB)</h3>
+<pre><code>Address Range     Description
+00000H - 003FFH   Interrupt Vector Table (256 entries × 4 bytes = 1024 bytes)
+00400H - 004FFH   Memory-mapped I/O (BIOS data area)
+00500H - 09FFFH   Conventional memory (DOS, applications)
+0A000H - 0BFFFH   Video memory (color: A000H-BFFFF, monochrome: B000H)
+0C000H - 0C7FFH   Video BIOS ROM
+0C800H - 0EFFFFH  Available for use
+0F0000H - 0FFFFFH  System ROM (BIOS)
+</code></pre>
+<h3>4.4 Physical Address Calculation Examples</h3>
+<p><strong>Example 1:</strong> DS = 5000H, BX = 1000H</p>
+<pre><code>Physical Address = DS × 10H + BX = 5000H × 10H + 1000H
+                = 50000H + 1000H = 51000H
+</code></pre>
+<p><strong>Example 2:</strong> CS = 3000H, IP = 0200H</p>
+<pre><code>Physical Address = CS × 10H + IP = 3000H × 10H + 0200H
+                = 30000H + 0200H = 30200H
+</code></pre>
+<p><strong>Example 3:</strong> SS = 2000H, SP = 0100H</p>
+<pre><code>Physical Address = SS × 10H + SP = 2000H × 10H + 0100H
+                = 20000H + 0100H = 20100H
+</code></pre>
+<h3>4.5 Memory Organization</h3>
+<pre><code>┌─────────────────────────────────────────┐
+│      8086 Memory Organization            │
+│                                          │
+│  Byte Address    Word Address            │
+│  ┌─────────┐     ┌─────────┐            │
+│  │20002H   │     │20001H   │            │
+│  │20001H   │────▶│         │            │
+│  │20000H   │     │  Word   │            │
+│  │1FFFFH   │     │         │            │
+│  │1FFFFH-1│────▶│         │            │
+│  │1FFFFH   │     │  Word   │            │
+│  └─────────┘     └─────────┘            │
+│                                          │
+│  BHE (Bus High Enable):                  │
+│  - BHE = 0: Data on D15-D8 (even byte)  │
+│  - BHE = 1: Data on D7-D0 (odd byte)    │
+│                                          │
+│  Unaligned access: 2 bus cycles          │
+│  Aligned access: 1 bus cycle             │
+└─────────────────────────────────────────┘
+</code></pre>
+<hr>
+<h2>5. 8086 Pin Diagram and Signal Descriptions</h2>
+<h3>5.1 Pin Configuration (40-pin DIP)</h3>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-8</td>
+<td><strong>INTE0-7</strong></td>
+<td>Input</td>
+<td>Interrupt requests</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>INTR</strong></td>
+<td>Input</td>
+<td>Interrupt request (maskable)</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>NMI</strong></td>
+<td>Input</td>
+<td>Non-maskable interrupt</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>LOCK</strong></td>
+<td>Output</td>
+<td>Indicates hold acknowledged</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>S3-S0</strong></td>
+<td>Output</td>
+<td>Status bits (multiplexed with address)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong>CLK</strong></td>
+<td>Input</td>
+<td>Clock signal</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong>RD</strong></td>
+<td>Output</td>
+<td>Read strobe</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong>READY</strong></td>
+<td>Input</td>
+<td>Ready signal from slow devices</td>
+</tr>
+<tr>
+<td>16</td>
+<td><strong>BHE*</strong></td>
+<td>Output</td>
+<td>Bus High Enable (active low)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>*DEN</strong></td>
+<td>Output</td>
+<td>Data Enable (active low)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>*DT/R</strong></td>
+<td>Output</td>
+<td>Data Transmitter/Receiver</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong>*WR</strong></td>
+<td>Output</td>
+<td>Write strobe</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong>GND</strong></td>
+<td>—</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>21</td>
+<td><strong>*A15-A0</strong></td>
+<td>Multiplexed</td>
+<td>Address/Data bus (AD15-AD0)</td>
+</tr>
+<tr>
+<td>22</td>
+<td><strong>GND</strong></td>
+<td>—</td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>23</td>
+<td><strong>*M/IO</strong></td>
+<td>Output</td>
+<td>Memory/IO select</td>
+</tr>
+<tr>
+<td>24</td>
+<td><strong>*AEN</strong></td>
+<td>Output</td>
+<td>Address Enable (for DMA)</td>
+</tr>
+<tr>
+<td>25-39</td>
+<td><strong>AD15-AD0</strong></td>
+<td>Multiplexed</td>
+<td>Address/Data bus</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>VCC</strong></td>
+<td>—</td>
+<td>+5V power supply</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Note:</strong> Pins 21-39 are multiplexed as:
+- <strong>Address bus</strong> (A15-A0) during the first clock cycle
+- <strong>Data bus</strong> (D15-D0) during subsequent cycles</p>
+<h3>5.2 Key Control Signals</h3>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Active</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>*M/IO</strong></td>
+<td>Low = I/O, High = Memory</td>
+<td>Selects memory or I/O operation</td>
+</tr>
+<tr>
+<td><strong>*RD</strong></td>
+<td>Low</td>
+<td>Read operation</td>
+</tr>
+<tr>
+<td><strong>*WR</strong></td>
+<td>Low</td>
+<td>Write operation</td>
+</tr>
+<tr>
+<td><strong>BHE*</strong></td>
+<td>Low</td>
+<td>Enables data transfer on D15-D8</td>
+</tr>
+<tr>
+<td><strong>*DEN</strong></td>
+<td>Low</td>
+<td>Enables data buffer</td>
+</tr>
+<tr>
+<td><strong>*DT/R</strong></td>
+<td>High = Transmit, Low = Receive</td>
+<td>Controls data bus direction</td>
+</tr>
+<tr>
+<td><strong>READY</strong></td>
+<td>High</td>
+<td>Device is ready for data transfer</td>
+</tr>
+<tr>
+<td><strong>CLK</strong></td>
+<td>—</td>
+<td>Clock input (5 MHz minimum)</td>
+</tr>
+<tr>
+<td><strong>RESET</strong></td>
+<td>High</td>
+<td>Reset microprocessor</td>
+</tr>
+</tbody>
+</table>
+<h3>5.3 Minimum vs Maximum Mode</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Minimum Mode</th>
+<th>Maximum Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>*MN/*MX</strong></td>
+<td>High (1)</td>
+<td>Low (0)</td>
+</tr>
+<tr>
+<td><strong>Control Signals</strong></td>
+<td>Generated internally</td>
+<td>Generated by 8247/8248 bus controller</td>
+</tr>
+<tr>
+<td><strong>System Type</strong></td>
+<td>Single processor</td>
+<td>Multiprocessor</td>
+</tr>
+<tr>
+<td><strong>Pin Usage</strong></td>
+<td>More control pins available</td>
+<td>Fewer control pins (multiplexed)</td>
+</tr>
+<tr>
+<td><strong>Use Case</strong></td>
+<td>Simple systems</td>
+<td>Complex systems</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. Solved Examples</h2>
+<p><strong>Example 1:</strong> Calculate the physical address if CS = 4500H and IP = 1234H.</p>
+<p><strong>Solution:</strong></p>
+<pre><code>Physical Address = CS × 10H + IP
+                 = 4500H × 10H + 1234H
+                 = 45000H + 1234H
+                 = 46234H
+</code></pre>
+<p><strong>Example 2:</strong> If DS = 2000H and BX = 0500H, find the physical address of the operand.</p>
+<p><strong>Solution:</strong></p>
+<pre><code>Physical Address = DS × 10H + BX
+                 = 2000H × 10H + 0500H
+                 = 20000H + 0500H
+                 = 20500H
+</code></pre>
+<p><strong>Example 3:</strong> Explain the role of BIU and EU in the 8086 architecture.</p>
+<p><strong>Solution:</strong></p>
+<p><strong>BIU (Bus Interface Unit):</strong>
+- Fetches instructions from memory and stores them in the 6-byte instruction queue
+- Calculates the 20-bit physical address from segment:offset
+- Reads/writes data to/from memory and I/O ports
+- Manages address, data, and control buses</p>
+<p><strong>EU (Execution Unit):</strong>
+- Fetches instructions from the queue
+- Decodes and executes instructions
+- Performs arithmetic/logic operations in the ALU
+- Stores results in registers
+- Provides control signals to the BIU</p>
+<p><strong>Parallel Operation:</strong> While EU executes the current instruction, BIU fetches the next instruction from memory. This pipelining improves throughput.</p>
+<hr>
+<h2>7. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>8086 architecture block diagram</strong> — Almost always asked with BIU and EU
+2. <strong>Register organization</strong> — All 14 registers and their functions
+3. <strong>Memory segmentation</strong> — Physical address calculation (guaranteed)
+4. <strong>Flags register</strong> — All flags and their meanings
+5. <strong>Pin diagram</strong> — Key pins and signal descriptions
+6. <strong>Minimum vs Maximum mode</strong></p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> What is segmentation?; Define physical address; What is the instruction queue?
+- <strong>5 marks:</strong> Explain register organization of 8086; Explain the flags register; Differentiate between minimum and maximum mode
+- <strong>10 marks:</strong> Draw and explain 8086 architecture; Explain memory segmentation with examples; Describe the functions of BIU and EU</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting that physical address = Segment × 10H + Offset (not Segment + Offset)
+- ❌ Confusing the flags — knowing which ones are status vs control
+- ❌ Not mentioning the 6-byte instruction queue
+- ❌ Forgetting that 20-bit address bus allows 1 MB addressing
+- ❌ Not explaining the role of BHE signal
+- ❌ Confusing minimum mode (single processor) with maximum mode (multiprocessor)</p>
+<hr>
+<h2>8. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain the overall 8086 architecture?</li>
+<li>[ ] Can I draw the block diagram of 8086 with BIU and EU?</li>
+<li>[ ] Can I explain the functions of BIU?</li>
+<li>[ ] Can I explain the functions of EU?</li>
+<li>[ ] Can I list all 14 registers and their purposes?</li>
+<li>[ ] Can I explain general-purpose registers (AX, BX, CX, DX)?</li>
+<li>[ ] Can I explain segment registers (CS, DS, SS, ES)?</li>
+<li>[ ] Can I explain the IP and FLAGS registers?</li>
+<li>[ ] Can I explain all 9 flags (CF, PF, AF, ZF, SF, TF, IF, DF, OF)?</li>
+<li>[ ] Can I explain pointer and index registers (SP, BP, SI, DI)?</li>
+<li>[ ] Can I calculate physical addresses from segment:offset pairs?</li>
+<li>[ ] Can I explain memory segmentation and why it's needed?</li>
+<li>[ ] Can I explain the 8086 memory map (1 MB)?</li>
+<li>[ ] Can I explain the pin diagram of 8086?</li>
+<li>[ ] Can I describe key control signals (*M/IO, *RD, *WR, BHE*)?</li>
+<li>[ ] Can I explain minimum mode vs maximum mode?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

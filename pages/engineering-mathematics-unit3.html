@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 3: Fourier Series, Engineering Mathematics</title>
+<meta name="description" content="Fourier Series notes for Engineering Mathematics">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../engineering-mathematics.html">Back to Engineering Mathematics</a></p><div class="prose"><h1>Unit 3 — Introduction to Fourier Series</h1>
+<p><strong>Course:</strong> Engineering Mathematics (BSC-301)<br>
+<strong>Unit:</strong> III — Fourier Series<br>
+<strong>Contact Hours:</strong> 9 Hours</p>
+<hr>
+<h2>3.1 Periodic Functions</h2>
+<h3>3.1.1 Definition</h3>
+<p><strong>Definition 3.1 (Periodic Function)</strong><br>
+A function <span class="math-inline" data-math="f(x)"></span> is said to be <strong>periodic</strong> with period <span class="math-inline" data-math="T"></span> (or <span class="math-inline" data-math="2L"></span>) if:
+<span class="math-block" data-math="\boxed{f(x + T) = f(x) \quad \text{for all } x \in \mathbb{R}}"></span>
+where <span class="math-inline" data-math="T &gt; 0"></span> is the smallest positive number for which this holds. <span class="math-inline" data-math="T"></span> is called the <strong>fundamental period</strong>.</p>
+<hr>
+<p><strong>Common Periodic Functions and Their Periods:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="\sin nx"></span></td>
+<td><span class="math-inline" data-math="\dfrac{2\pi}{n}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\cos nx"></span></td>
+<td><span class="math-inline" data-math="\dfrac{2\pi}{n}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\tan nx"></span></td>
+<td><span class="math-inline" data-math="\dfrac{\pi}{n}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="|\sin nx|"></span></td>
+<td><span class="math-inline" data-math="\dfrac{\pi}{n}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="|\cos nx|"></span></td>
+<td><span class="math-inline" data-math="\dfrac{\pi}{n}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\sin^2 nx"></span></td>
+<td><span class="math-inline" data-math="\dfrac{\pi}{n}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\cos^2 nx"></span></td>
+<td><span class="math-inline" data-math="\dfrac{\pi}{n}"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<p><strong>Example 3.1:</strong> Find the period of <span class="math-inline" data-math="f(x) = \sin 3x + \cos 5x"></span>.</p>
+<p><strong>Solution:</strong></p>
+<p>Period of <span class="math-inline" data-math="\sin 3x = \dfrac{2\pi}{3}"></span><br>
+Period of <span class="math-inline" data-math="\cos 5x = \dfrac{2\pi}{5}"></span></p>
+<p>The period of the sum is the <strong>LCM</strong> of the individual periods:
+<span class="math-block" data-math="\text{LCM}\left(\frac{2\pi}{3}, \frac{2\pi}{5}\right) = 2\pi \cdot \text{LCM}\left(\frac{1}{3}, \frac{1}{5}\right) = 2\pi \cdot 1 = 2\pi"></span></p>
+<p>Wait, let me reconsider. The LCM of fractions <span class="math-inline" data-math="\dfrac{a}{b}"></span> and <span class="math-inline" data-math="\dfrac{c}{d}"></span> is <span class="math-inline" data-math="\dfrac{\text{LCM}(a, c)}{\text{HCF}(b, d)}"></span>:</p>
+<p><span class="math-block" data-math="\text{LCM}\left(\frac{2}{3}, \frac{2}{5}\right) \cdot \pi = \frac{\text{LCM}(2, 2)}{\text{HCF}(3, 5)} \cdot \pi = \frac{2}{1} \cdot \pi = 2\pi"></span></p>
+<p><span class="math-block" data-math="\boxed{\text{Period} = 2\pi}"></span></p>
+<hr>
+<p><strong>Example 3.2:</strong> Find the period of <span class="math-inline" data-math="f(x) = \cos^2 2x + \sin^2 3x"></span>.</p>
+<p><strong>Solution:</strong></p>
+<p>Period of <span class="math-inline" data-math="\cos^2 2x = \dfrac{\pi}{2}"></span> (since <span class="math-inline" data-math="\cos^2 \theta = \dfrac{1 + \cos 2\theta}{2}"></span>, period of <span class="math-inline" data-math="\cos 4x = \dfrac{\pi}{2}"></span>)<br>
+Period of <span class="math-inline" data-math="\sin^2 3x = \dfrac{\pi}{3}"></span> (similarly)</p>
+<p><span class="math-block" data-math="\text{LCM}\left(\frac{\pi}{2}, \frac{\pi}{3}\right) = \pi \cdot \text{LCM}\left(\frac{1}{2}, \frac{1}{3}\right) = \pi \cdot \frac{1}{\text{HCF}(2, 3)} = \pi \cdot 1 = \pi"></span></p>
+<p>Wait: <span class="math-inline" data-math="\text{LCM}\left(\dfrac{1}{2}, \dfrac{1}{3}\right) = \dfrac{\text{LCM}(1, 1)}{\text{HCF}(2, 3)} = \dfrac{1}{1} = 1"></span></p>
+<p><span class="math-block" data-math="\boxed{\text{Period} = \pi}"></span></p>
+<hr>
+<h2>3.2 Dirichlet's Conditions</h2>
+<h3>3.2.1 Statement</h3>
+<p><strong>Theorem 3.1 (Dirichlet's Conditions for Fourier Series Convergence)</strong><br>
+Let <span class="math-inline" data-math="f(x)"></span> be a function defined on the interval <span class="math-inline" data-math="(-L, L)"></span> (or <span class="math-inline" data-math="(0, 2L)"></span>). If <span class="math-inline" data-math="f(x)"></span> satisfies the following <strong>Dirichlet's conditions</strong>:</p>
+<ol>
+<li><span class="math-inline" data-math="f(x)"></span> is <strong>single-valued</strong> and <strong>defined</strong> (except possibly at a finite number of points) in the interval <span class="math-inline" data-math="(-L, L)"></span>.</li>
+<li><span class="math-inline" data-math="f(x)"></span> is <strong>piecewise continuous</strong> in <span class="math-inline" data-math="(-L, L)"></span>, i.e., it has at most a finite number of finite discontinuities in the interval.</li>
+<li><span class="math-inline" data-math="f(x)"></span> has at most a <strong>finite number of maxima and minima</strong> in the interval (i.e., <span class="math-inline" data-math="f(x)"></span> is of <strong>bounded variation</strong>).</li>
+<li>The integrals <span class="math-inline" data-math="\displaystyle \int_{-L}^{L} |f(x)|\, dx"></span> and <span class="math-inline" data-math="\displaystyle \int_{-L}^{L} \left|\frac{df}{dx}\right|\, dx"></span> are <strong>finite</strong>.</li>
+</ol>
+<p>Then the Fourier series of <span class="math-inline" data-math="f(x)"></span> converges:
+- To <span class="math-inline" data-math="f(x)"></span> at every point where <span class="math-inline" data-math="f(x)"></span> is <strong>continuous</strong>.
+- To <span class="math-inline" data-math="\dfrac{f(x^+) + f(x^-)}{2}"></span> at every point of <strong>discontinuity</strong>, where:
+  - <span class="math-inline" data-math="f(x^+) = \lim_{h \to 0^+} f(x + h)"></span> (right-hand limit)
+  - <span class="math-inline" data-math="f(x^-) = \lim_{h \to 0^+} f(x - h)"></span> (left-hand limit)</p>
+<hr>
+<p><strong>Corollary (Fourier Series at End Points):</strong><br>
+At the end points <span class="math-inline" data-math="x = \pm L"></span> (or <span class="math-inline" data-math="x = 0"></span> and <span class="math-inline" data-math="x = 2L"></span>), the Fourier series converges to:
+<span class="math-block" data-math="\boxed{\frac{f(L^-) + f(-L^+)}{2} = \frac{f(L) + f(-L)}{2}}"></span>
+(assuming the function is extended periodically outside the interval).</p>
+<hr>
+<h4><strong>Example 3.3:</strong> Do the Dirichlet's conditions hold for <span class="math-inline" data-math="f(x) = |x|"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>?</h4>
+<p><strong>Solution:</strong></p>
+<ol>
+<li><strong>Single-valued:</strong> Yes, <span class="math-inline" data-math="|x|"></span> is single-valued for all <span class="math-inline" data-math="x"></span>.</li>
+<li><strong>Piecewise continuous:</strong> Yes, <span class="math-inline" data-math="|x|"></span> is continuous everywhere in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li><strong>Finite number of maxima/minima:</strong> Yes, <span class="math-inline" data-math="|x|"></span> has one minimum at <span class="math-inline" data-math="x = 0"></span> and maximum at <span class="math-inline" data-math="x = \pm \pi"></span>.</li>
+<li><strong>Finite integrals:</strong> 
+   <span class="math-block" data-math="\int_{-\pi}^{\pi} |x|\, dx = 2\int_{0}^{\pi} x\, dx = \pi^2 &lt; \infty"></span>
+   <span class="math-block" data-math="\int_{-\pi}^{\pi} \left|\frac{d}{dx}|x|\right|\, dx = \int_{-\pi}^{0} |-1|\, dx + \int_{0}^{\pi} |1|\, dx = 2\pi &lt; \infty"></span></li>
+</ol>
+<p>All conditions are satisfied.</p>
+<hr>
+<h4><strong>Example 3.4:</strong> Do the Dirichlet's conditions hold for <span class="math-inline" data-math="f(x) = \dfrac{1}{x}"></span> in <span class="math-inline" data-math="(-1, 1)"></span>?</h4>
+<p><strong>Solution:</strong></p>
+<ol>
+<li><strong>Single-valued:</strong> Yes, but undefined at <span class="math-inline" data-math="x = 0"></span>.</li>
+<li><strong>Piecewise continuous:</strong> <strong>No</strong>, <span class="math-inline" data-math="f(x)"></span> has an infinite discontinuity at <span class="math-inline" data-math="x = 0"></span> which is not a finite discontinuity.</li>
+<li><strong>Finite number of maxima/minima:</strong> No, the function goes to infinity.</li>
+<li><strong>Finite integrals:</strong> 
+   <span class="math-block" data-math="\int_{-1}^{1} \frac{1}{|x|}\, dx \text{ diverges}"></span></li>
+</ol>
+<p><strong>Dirichlet's conditions are NOT satisfied.</strong> The Fourier series may not converge.</p>
+<hr>
+<h2>3.3 Trigonometric Fourier Series</h2>
+<h3>3.3.1 Statement of Fourier Series</h3>
+<p><strong>Definition 3.2 (Trigonometric Fourier Series)</strong><br>
+If <span class="math-inline" data-math="f(x)"></span> is a periodic function with period <span class="math-inline" data-math="2L"></span> satisfying Dirichlet's conditions, then the <strong>Fourier series</strong> of <span class="math-inline" data-math="f(x)"></span> is given by:
+<span class="math-block" data-math="\boxed{f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n \cos\frac{n\pi x}{L} + b_n \sin\frac{n\pi x}{L}\right)}"></span></p>
+<p>This can also be written as:
+<span class="math-block" data-math="f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos\frac{n\pi x}{L} + \sum_{n=1}^{\infty} b_n \sin\frac{n\pi x}{L}"></span></p>
+<hr>
+<h3>3.3.2 Euler's Formulae for Fourier Coefficients</h3>
+<p><strong>Theorem 3.2 (Euler's Formulae)</strong><br>
+The coefficients <span class="math-inline" data-math="a_0"></span>, <span class="math-inline" data-math="a_n"></span>, and <span class="math-inline" data-math="b_n"></span> are given by:
+<span class="math-block" data-math="\boxed{a_0 = \frac{1}{L}\int_{-L}^{L} f(x)\, dx}"></span></p>
+<p><span class="math-block" data-math="\boxed{a_n = \frac{1}{L}\int_{-L}^{L} f(x)\cos\frac{n\pi x}{L}\, dx, \quad n = 1, 2, 3, \ldots}"></span></p>
+<p><span class="math-block" data-math="\boxed{b_n = \frac{1}{L}\int_{-L}^{L} f(x)\sin\frac{n\pi x}{L}\, dx, \quad n = 1, 2, 3, \ldots}"></span></p>
+<p><strong>Special Case (Period <span class="math-inline" data-math="2\pi"></span>):</strong> When <span class="math-inline" data-math="L = \pi"></span>:
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\, dx, \quad a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\cos nx\, dx, \quad b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\, dx"></span></p>
+<hr>
+<h3>3.3.3 Properties of Fourier Coefficients for Even and Odd Functions</h3>
+<p><strong>Definition 3.3 (Even and Odd Functions)</strong><br>
+- A function <span class="math-inline" data-math="f(x)"></span> is <strong>even</strong> if <span class="math-inline" data-math="f(-x) = f(x)"></span> for all <span class="math-inline" data-math="x"></span>. Examples: <span class="math-inline" data-math="x^2"></span>, <span class="math-inline" data-math="\cos x"></span>, <span class="math-inline" data-math="|x|"></span>, <span class="math-inline" data-math="\cos^2 x"></span>.
+- A function <span class="math-inline" data-math="f(x)"></span> is <strong>odd</strong> if <span class="math-inline" data-math="f(-x) = -f(x)"></span> for all <span class="math-inline" data-math="x"></span>. Examples: <span class="math-inline" data-math="x"></span>, <span class="math-inline" data-math="x^3"></span>, <span class="math-inline" data-math="\sin x"></span>, <span class="math-inline" data-math="x\cos x"></span>.</p>
+<hr>
+<p><strong>Theorem 3.3 (Fourier Coefficients of Even Functions)</strong><br>
+If <span class="math-inline" data-math="f(x)"></span> is an <strong>even</strong> function in <span class="math-inline" data-math="(-L, L)"></span>, then:
+<span class="math-block" data-math="\boxed{b_n = 0 \quad \text{for all } n}"></span>
+<span class="math-block" data-math="a_0 = \frac{2}{L}\int_{0}^{L} f(x)\, dx, \quad a_n = \frac{2}{L}\int_{0}^{L} f(x)\cos\frac{n\pi x}{L}\, dx"></span></p>
+<p>The Fourier series of an even function contains <strong>only cosine terms</strong> (and the constant term).</p>
+<hr>
+<p><strong>Theorem 3.4 (Fourier Coefficients of Odd Functions)</strong><br>
+If <span class="math-inline" data-math="f(x)"></span> is an <strong>odd</strong> function in <span class="math-inline" data-math="(-L, L)"></span>, then:
+<span class="math-block" data-math="\boxed{a_0 = 0 \quad \text{and} \quad a_n = 0 \quad \text{for all } n}"></span>
+<span class="math-block" data-math="b_n = \frac{2}{L}\int_{0}^{L} f(x)\sin\frac{n\pi x}{L}\, dx"></span></p>
+<p>The Fourier series of an odd function contains <strong>only sine terms</strong>.</p>
+<hr>
+<p><strong>Useful Properties of Integrals:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Property</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Even × Even</td>
+<td>Even</td>
+</tr>
+<tr>
+<td>Odd × Odd</td>
+<td>Even</td>
+</tr>
+<tr>
+<td>Even × Odd</td>
+<td>Odd</td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\int_{-a}^{a} (\text{even})\, dx = 2\int_{0}^{a} f(x)\, dx"></span></td>
+<td></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="\int_{-a}^{a} (\text{odd})\, dx = 0"></span></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3.4 Solved Examples</h2>
+<h3>Example 3.5: Find the Fourier series of <span class="math-inline" data-math="f(x) = x^2"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</h3>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x) = x^2"></span> is an <strong>even</strong> function since <span class="math-inline" data-math="f(-x) = (-x)^2 = x^2 = f(x)"></span>.</p>
+<p>Therefore, <span class="math-inline" data-math="b_n = 0"></span> for all <span class="math-inline" data-math="n"></span>. We need to find <span class="math-inline" data-math="a_0"></span> and <span class="math-inline" data-math="a_n"></span>.</p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} x^2\, dx = \frac{2}{\pi}\int_{0}^{\pi} x^2\, dx = \frac{2}{\pi}\left[\frac{x^3}{3}\right]_{0}^{\pi} = \frac{2}{\pi} \cdot \frac{\pi^3}{3} = \frac{2\pi^2}{3}"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} x^2\cos nx\, dx = \frac{2}{\pi}\int_{0}^{\pi} x^2\cos nx\, dx"></span></p>
+<p>Using integration by parts (twice):
+<span class="math-block" data-math="\int x^2\cos nx\, dx = x^2 \cdot \frac{\sin nx}{n} - \int 2x \cdot \frac{\sin nx}{n}\, dx"></span>
+<span class="math-block" data-math="= \frac{x^2\sin nx}{n} - \frac{2}{n}\left[-x \cdot \frac{\cos nx}{n} + \int \frac{\cos nx}{n}\, dx\right]"></span>
+<span class="math-block" data-math="= \frac{x^2\sin nx}{n} + \frac{2x\cos nx}{n^2} - \frac{2\sin nx}{n^3}"></span></p>
+<p>Evaluating from <span class="math-inline" data-math="0"></span> to <span class="math-inline" data-math="\pi"></span>:
+<span class="math-block" data-math="a_n = \frac{2}{\pi}\left[\left(\frac{\pi^2\sin n\pi}{n} + \frac{2\pi\cos n\pi}{n^2} - \frac{2\sin n\pi}{n^3}\right) - \left(0 + 0 - 0\right)\right]"></span></p>
+<p>Since <span class="math-inline" data-math="\sin n\pi = 0"></span> and <span class="math-inline" data-math="\cos n\pi = (-1)^n"></span>:
+<span class="math-block" data-math="a_n = \frac{2}{\pi} \cdot \frac{2\pi(-1)^n}{n^2} = \frac{4(-1)^n}{n^2}"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n\cos nx"></span>
+<span class="math-block" data-math="\boxed{x^2 = \frac{\pi^2}{3} + \sum_{n=1}^{\infty}\frac{4(-1)^n}{n^2}\cos nx}"></span></p>
+<p><strong>Special Value:</strong> Putting <span class="math-inline" data-math="x = \pi"></span>:
+<span class="math-block" data-math="\pi^2 = \frac{\pi^2}{3} + \sum_{n=1}^{\infty}\frac{4(-1)^n}{n^2}(-1)^n = \frac{\pi^2}{3} + 4\sum_{n=1}^{\infty}\frac{1}{n^2}"></span>
+<span class="math-block" data-math="\pi^2 - \frac{\pi^2}{3} = 4\sum_{n=1}^{\infty}\frac{1}{n^2}"></span>
+<span class="math-block" data-math="\frac{2\pi^2}{3} = 4\sum_{n=1}^{\infty}\frac{1}{n^2}"></span>
+<span class="math-block" data-math="\boxed{\sum_{n=1}^{\infty}\frac{1}{n^2} = \frac{\pi^2}{6}}"></span></p>
+<p>This gives the famous result: <span class="math-inline" data-math="\displaystyle 1 + \frac{1}{4} + \frac{1}{9} + \frac{1}{16} + \cdots = \frac{\pi^2}{6}"></span></p>
+<hr>
+<h3>Example 3.6: Find the Fourier series of <span class="math-inline" data-math="f(x) = x"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</h3>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x) = x"></span> is an <strong>odd</strong> function since <span class="math-inline" data-math="f(-x) = -x = -f(x)"></span>.</p>
+<p>Therefore, <span class="math-inline" data-math="a_0 = 0"></span> and <span class="math-inline" data-math="a_n = 0"></span> for all <span class="math-inline" data-math="n"></span>. We need to find <span class="math-inline" data-math="b_n"></span>.</p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} x\sin nx\, dx = \frac{2}{\pi}\int_{0}^{\pi} x\sin nx\, dx"></span></p>
+<p>Using integration by parts:
+<span class="math-block" data-math="\int x\sin nx\, dx = -x\cdot\frac{\cos nx}{n} + \int\frac{\cos nx}{n}\, dx = -\frac{x\cos nx}{n} + \frac{\sin nx}{n^2}"></span></p>
+<p><span class="math-block" data-math="b_n = \frac{2}{\pi}\left[-\frac{x\cos nx}{n} + \frac{\sin nx}{n^2}\right]_{0}^{\pi} = \frac{2}{\pi}\left[-\frac{\pi\cos n\pi}{n} + 0 - 0\right]"></span>
+<span class="math-block" data-math="= \frac{2}{\pi}\left(-\frac{\pi(-1)^n}{n}\right) = \frac{-2(-1)^n}{n} = \frac{2(-1)^{n+1}}{n}"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{x = 2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin nx = 2\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \cdots\right)}"></span></p>
+<p><strong>Special Value:</strong> Putting <span class="math-inline" data-math="x = \dfrac{\pi}{2}"></span>:
+<span class="math-block" data-math="\frac{\pi}{2} = 2\left(1 - 0 - \frac{1}{3} + 0 + \frac{1}{5} - \cdots\right)"></span>
+<span class="math-block" data-math="\boxed{\frac{\pi}{4} = 1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7} + \cdots}"></span></p>
+<p>This is <strong>Leibniz's series</strong> for <span class="math-inline" data-math="\dfrac{\pi}{4}"></span>.</p>
+<hr>
+<h3>Example 3.7: Find the Fourier series of <span class="math-inline" data-math="f(x) = |x|"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</h3>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x) = |x|"></span> is an <strong>even</strong> function.</p>
+<p>Therefore, <span class="math-inline" data-math="b_n = 0"></span> for all <span class="math-inline" data-math="n"></span>.</p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}|x|\, dx = \frac{2}{\pi}\int_{0}^{\pi} x\, dx = \frac{2}{\pi}\cdot\frac{\pi^2}{2} = \pi"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{1}{\pi}\int_{-\pi}^{\pi}|x|\cos nx\, dx = \frac{2}{\pi}\int_{0}^{\pi} x\cos nx\, dx"></span></p>
+<p><span class="math-block" data-math="\int x\cos nx\, dx = x\cdot\frac{\sin nx}{n} - \int\frac{\sin nx}{n}\, dx = \frac{x\sin nx}{n} + \frac{\cos nx}{n^2}"></span></p>
+<p><span class="math-block" data-math="a_n = \frac{2}{\pi}\left[\frac{x\sin nx}{n} + \frac{\cos nx}{n^2}\right]_{0}^{\pi} = \frac{2}{\pi}\left(0 + \frac{\cos n\pi}{n^2} - \frac{1}{n^2}\right)"></span>
+<span class="math-block" data-math="a_n = \frac{2}{\pi}\cdot\frac{(-1)^n - 1}{n^2}"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even (<span class="math-inline" data-math="n = 2k"></span>): <span class="math-inline" data-math="a_{2k} = \dfrac{2}{\pi}\cdot\frac{1-1}{4k^2} = 0"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> odd (<span class="math-inline" data-math="n = 2k-1"></span>): <span class="math-inline" data-math="a_{2k-1} = \dfrac{2}{\pi}\cdot\frac{-1-1}{(2k-1)^2} = -\dfrac{4}{\pi(2k-1)^2}"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{|x| = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{\cos(2k-1)x}{(2k-1)^2}}"></span></p>
+<p>or
+<span class="math-block" data-math="|x| = \frac{\pi}{2} - \frac{4}{\pi}\left(\cos x + \frac{\cos 3x}{3^2} + \frac{\cos 5x}{5^2} + \cdots\right)"></span></p>
+<p><strong>Special Value:</strong> Putting <span class="math-inline" data-math="x = 0"></span>:
+<span class="math-block" data-math="0 = \frac{\pi}{2} - \frac{4}{\pi}\left(1 + \frac{1}{3^2} + \frac{1}{5^2} + \cdots\right)"></span>
+<span class="math-block" data-math="\boxed{\sum_{k=1}^{\infty}\frac{1}{(2k-1)^2} = \frac{\pi^2}{8}}"></span></p>
+<hr>
+<h3>Example 3.8: Find the Fourier series of the periodic function with period <span class="math-inline" data-math="2\pi"></span> defined by:</h3>
+<p><span class="math-block" data-math="f(x) = \begin{cases} -k, &amp; -\pi &lt; x &lt; 0 \\ k, &amp; 0 &lt; x &lt; \pi \end{cases}"></span></p>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x)"></span> is an <strong>odd</strong> function (check: <span class="math-inline" data-math="f(-x) = -k"></span> for <span class="math-inline" data-math="x &gt; 0"></span> and <span class="math-inline" data-math="f(-x) = k"></span> for <span class="math-inline" data-math="x &lt; 0"></span>, so <span class="math-inline" data-math="f(-x) = -f(x)"></span>).</p>
+<p>Therefore, <span class="math-inline" data-math="a_0 = 0"></span> and <span class="math-inline" data-math="a_n = 0"></span> for all <span class="math-inline" data-math="n"></span>.</p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} f(x)\sin nx\, dx = \frac{2}{\pi}\int_{0}^{\pi} f(x)\sin nx\, dx"></span>
+<span class="math-block" data-math="= \frac{2}{\pi}\int_{0}^{\pi} k\sin nx\, dx = \frac{2k}{\pi}\left[-\frac{\cos nx}{n}\right]_{0}^{\pi} = \frac{2k}{\pi}\left(-\frac{\cos n\pi}{n} + \frac{1}{n}\right)"></span>
+<span class="math-block" data-math="= \frac{2k}{\pi n}(1 - (-1)^n)"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even: <span class="math-inline" data-math="b_n = 0"></span><br>
+For <span class="math-inline" data-math="n"></span> odd: <span class="math-inline" data-math="b_n = \dfrac{2k}{\pi n}(1 - (-1)) = \dfrac{4k}{\pi n}"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{f(x) = \frac{4k}{\pi}\sum_{k=1}^{\infty}\frac{\sin(2k-1)x}{2k-1} = \frac{4k}{\pi}\left(\sin x + \frac{\sin 3x}{3} + \frac{\sin 5x}{5} + \cdots\right)}"></span></p>
+<p><strong>At point of discontinuity <span class="math-inline" data-math="x = 0"></span>:</strong>
+<span class="math-block" data-math="f(0) \text{ converges to } \frac{f(0^+) + f(0^-)}{2} = \frac{k + (-k)}{2} = 0"></span></p>
+<hr>
+<h3>Example 3.9: Find the Fourier series of <span class="math-inline" data-math="f(x) = e^x"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</h3>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x) = e^x"></span> is <strong>neither even nor odd</strong>. We need to find <span class="math-inline" data-math="a_0"></span>, <span class="math-inline" data-math="a_n"></span>, and <span class="math-inline" data-math="b_n"></span>.</p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi} e^x\, dx = \frac{1}{\pi}[e^x]_{-\pi}^{\pi} = \frac{1}{\pi}(e^{\pi} - e^{-\pi}) = \frac{2\sinh \pi}{\pi}"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{1}{\pi}\int_{-\pi}^{\pi} e^x\cos nx\, dx"></span></p>
+<p>Using <span class="math-inline" data-math="\displaystyle \int e^{ax}\cos bx\, dx = \frac{e^{ax}}{a^2 + b^2}(a\cos bx + b\sin bx)"></span>:</p>
+<p><span class="math-block" data-math="a_n = \frac{1}{\pi}\left[\frac{e^x}{1 + n^2}(\cos nx + n\sin nx)\right]_{-\pi}^{\pi}"></span>
+<span class="math-block" data-math="= \frac{1}{\pi(1 + n^2)}\left[e^{\pi}(\cos n\pi + 0) - e^{-\pi}(\cos(-n\pi) + 0)\right]"></span>
+<span class="math-block" data-math="= \frac{1}{\pi(1 + n^2)}\left[e^{\pi}(-1)^n - e^{-\pi}(-1)^n\right] = \frac{(-1)^n(e^{\pi} - e^{-\pi})}{\pi(1 + n^2)} = \frac{2(-1)^n\sinh \pi}{\pi(1 + n^2)}"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{1}{\pi}\int_{-\pi}^{\pi} e^x\sin nx\, dx"></span></p>
+<p>Using <span class="math-inline" data-math="\displaystyle \int e^{ax}\sin bx\, dx = \frac{e^{ax}}{a^2 + b^2}(a\sin bx - b\cos bx)"></span>:</p>
+<p><span class="math-block" data-math="b_n = \frac{1}{\pi}\left[\frac{e^x}{1 + n^2}(\sin nx - n\cos nx)\right]_{-\pi}^{\pi}"></span>
+<span class="math-block" data-math="= \frac{1}{\pi(1 + n^2)}\left[e^{\pi}(0 - n\cos n\pi) - e^{-\pi}(0 - n\cos(-n\pi))\right]"></span>
+<span class="math-block" data-math="= \frac{1}{\pi(1 + n^2)}\left[-ne^{\pi}(-1)^n + ne^{-\pi}(-1)^n\right] = \frac{-n(-1)^n(e^{\pi} - e^{-\pi})}{\pi(1 + n^2)}"></span>
+<span class="math-block" data-math="= \frac{-2n(-1)^n\sinh \pi}{\pi(1 + n^2)} = \frac{2n(-1)^{n+1}\sinh \pi}{\pi(1 + n^2)}"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{e^x = \frac{\sinh \pi}{\pi} + \frac{2\sinh \pi}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{1 + n^2}(\cos nx - n\sin nx)}"></span></p>
+<p>or
+<span class="math-block" data-math="e^x = \frac{\sinh \pi}{\pi}\left[1 + 2\sum_{n=1}^{\infty}\frac{(-1)^n(\cos nx - n\sin nx)}{1 + n^2}\right]"></span></p>
+<p><strong>Special Value:</strong> Putting <span class="math-inline" data-math="x = \pi"></span>:
+<span class="math-block" data-math="e^{\pi} = \frac{\sinh \pi}{\pi} + \frac{2\sinh \pi}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^n}{1 + n^2}(-1)^n"></span>
+<span class="math-block" data-math="\frac{\pi e^{\pi}}{2\sinh \pi} = \frac{\pi}{e^{\pi} - e^{-\pi}}\cdot\frac{e^{\pi}}{2}\cdot\frac{2}{e^{\pi} - e^{-\pi}} \cdot (e^{\pi} - e^{-\pi}) \cdot \ldots"></span></p>
+<p>Actually, at <span class="math-inline" data-math="x = \pi"></span>: <span class="math-inline" data-math="e^{\pi} = \dfrac{\sinh \pi}{\pi} + \dfrac{2\sinh \pi}{\pi}\sum\limits_{n=1}^{\infty}\dfrac{1}{1 + n^2}"></span></p>
+<p><span class="math-block" data-math="\sum_{n=1}^{\infty}\frac{1}{1 + n^2} = \frac{\pi}{2}\coth \pi - \frac{1}{2}"></span></p>
+<hr>
+<h3>Example 3.10: Find the Fourier series of <span class="math-inline" data-math="f(x) = \cos^2 x"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</h3>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x) = \cos^2 x"></span> is an <strong>even</strong> function.</p>
+<p>Using the trigonometric identity:
+<span class="math-block" data-math="\cos^2 x = \frac{1 + \cos 2x}{2}"></span></p>
+<p>Since <span class="math-inline" data-math="\cos^2 x"></span> is already expressed as a sum of cosines, this <strong>is</strong> its Fourier series.</p>
+<p><strong>Finding coefficients directly:</strong></p>
+<p><strong><span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}\cos^2 x\, dx = \frac{2}{\pi}\int_{0}^{\pi}\cos^2 x\, dx = \frac{2}{\pi}\int_{0}^{\pi}\frac{1 + \cos 2x}{2}\, dx"></span>
+<span class="math-block" data-math="= \frac{1}{\pi}\left[x + \frac{\sin 2x}{2}\right]_{0}^{\pi} = \frac{1}{\pi}(\pi + 0) = 1"></span></p>
+<p><strong><span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{1}{\pi}\int_{-\pi}^{\pi}\cos^2 x\cos nx\, dx = \frac{2}{\pi}\int_{0}^{\pi}\cos^2 x\cos nx\, dx"></span></p>
+<p>For <span class="math-inline" data-math="n = 1"></span>:
+<span class="math-block" data-math="a_1 = \frac{2}{\pi}\int_{0}^{\pi}\cos^2 x\cos x\, dx = \frac{2}{\pi}\int_{0}^{\pi}\cos^3 x\, dx = 0"></span>
+(since <span class="math-inline" data-math="\cos^3 x"></span> is odd about <span class="math-inline" data-math="\pi/2"></span>)</p>
+<p>For <span class="math-inline" data-math="n = 2"></span>:
+<span class="math-block" data-math="a_2 = \frac{2}{\pi}\int_{0}^{\pi}\cos^2 x\cos 2x\, dx = \frac{2}{\pi}\int_{0}^{\pi}\frac{1 + \cos 2x}{2}\cdot \cos 2x\, dx"></span>
+<span class="math-block" data-math="= \frac{1}{\pi}\int_{0}^{\pi}(\cos 2x + \cos^2 2x)\, dx = \frac{1}{\pi}\left[0 + \frac{\pi}{2}\right] = \frac{1}{2}"></span></p>
+<p>For <span class="math-inline" data-math="n &gt; 2"></span> and <span class="math-inline" data-math="n \neq 2"></span>: <span class="math-inline" data-math="a_n = 0"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{\cos^2 x = \frac{1}{2} + \frac{1}{2}\cos 2x}"></span></p>
+<p>This confirms the identity.</p>
+<hr>
+<h3>Example 3.11: Find the Fourier series of <span class="math-inline" data-math="f(x) = | \sin x |"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</h3>
+<p><strong>Solution:</strong></p>
+<p><span class="math-inline" data-math="f(x) = |\sin x|"></span> is an <strong>even</strong> function since <span class="math-inline" data-math="|\sin(-x)| = |-\sin x| = |\sin x|"></span>.</p>
+<p>Therefore, <span class="math-inline" data-math="b_n = 0"></span> for all <span class="math-inline" data-math="n"></span>.</p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}|\sin x|\, dx = \frac{2}{\pi}\int_{0}^{\pi}\sin x\, dx = \frac{2}{\pi}[-\cos x]_{0}^{\pi} = \frac{2}{\pi}(1 + 1) = \frac{4}{\pi}"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{1}{\pi}\int_{-\pi}^{\pi}|\sin x|\cos nx\, dx = \frac{2}{\pi}\int_{0}^{\pi}\sin x\cos nx\, dx"></span></p>
+<p>Using <span class="math-inline" data-math="2\sin A\cos B = \sin(A+B) + \sin(A-B)"></span>:
+<span class="math-block" data-math="a_n = \frac{2}{\pi}\int_{0}^{\pi}\frac{\sin(1+n)x + \sin(1-n)x}{2}\, dx = \frac{1}{\pi}\int_{0}^{\pi}[\sin(1+n)x + \sin(1-n)x]\, dx"></span>
+<span class="math-block" data-math="= \frac{1}{\pi}\left[-\frac{\cos(1+n)x}{1+n} - \frac{\cos(1-n)x}{1-n}\right]_{0}^{\pi}"></span>
+<span class="math-block" data-math="= \frac{1}{\pi}\left[-\frac{\cos(1+n)\pi}{1+n} - \frac{\cos(1-n)\pi}{1-n} + \frac{1}{1+n} + \frac{1}{1-n}\right]"></span></p>
+<p>Since <span class="math-inline" data-math="\cos(1+n)\pi = \cos(\pi + n\pi) = -\cos(n\pi) = -(-1)^n"></span> and <span class="math-inline" data-math="\cos(1-n)\pi = \cos(\pi - n\pi) = -\cos(n\pi) = -(-1)^n"></span>:</p>
+<p><span class="math-block" data-math="a_n = \frac{1}{\pi}\left[\frac{(-1)^n}{1+n} + \frac{(-1)^n}{1-n} + \frac{1}{1+n} + \frac{1}{1-n}\right] = \frac{1}{\pi}(\text{terms})"></span></p>
+<p>For <span class="math-inline" data-math="n = 1"></span>:
+<span class="math-block" data-math="a_1 = \frac{2}{\pi}\int_{0}^{\pi}\sin x\cos x\, dx = \frac{2}{\pi}\int_{0}^{\pi}\frac{\sin 2x}{2}\, dx = 0"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even (<span class="math-inline" data-math="n = 2k"></span>):
+<span class="math-block" data-math="a_{2k} = \frac{1}{\pi}\left[\frac{1 + (-1)^{2k}}{1 + 2k} + \frac{1 + (-1)^{2k}}{1 - 2k}\right] = \frac{2}{\pi}\left[\frac{1}{1 + 2k} + \frac{1}{1 - 2k}\right] = \frac{2}{\pi}\cdot\frac{2}{1 - 4k^2} = \frac{4}{\pi(1 - 4k^2)}"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> odd (<span class="math-inline" data-math="n &gt; 1"></span>): <span class="math-inline" data-math="a_n = 0"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{|\sin x| = \frac{2}{\pi} - \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{\cos 2kx}{4k^2 - 1}}"></span></p>
+<p>or
+<span class="math-block" data-math="|\sin x| = \frac{2}{\pi} - \frac{4}{\pi}\left(\frac{\cos 2x}{3} + \frac{\cos 4x}{15} + \frac{\cos 6x}{35} + \cdots\right)"></span></p>
+<hr>
+<h3>Example 3.12: Find the Fourier series of <span class="math-inline" data-math="f(x)"></span> of period <span class="math-inline" data-math="2\pi"></span> defined by:</h3>
+<p><span class="math-block" data-math="f(x) = \begin{cases} 0, &amp; -\pi &lt; x &lt; 0 \\ \sin x, &amp; 0 &lt; x &lt; \pi \end{cases}"></span></p>
+<p><strong>Solution:</strong></p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{\pi}\int_{-\pi}^{\pi}f(x)\, dx = \frac{1}{\pi}\int_{0}^{\pi}\sin x\, dx = \frac{1}{\pi}[-\cos x]_{0}^{\pi} = \frac{1}{\pi}(1 + 1) = \frac{2}{\pi}"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{1}{\pi}\int_{0}^{\pi}\sin x\cos nx\, dx"></span></p>
+<p>Using <span class="math-inline" data-math="2\sin x\cos nx = \sin(1+n)x + \sin(1-n)x"></span>:
+<span class="math-block" data-math="a_n = \frac{1}{2\pi}\int_{0}^{\pi}[\sin(1+n)x + \sin(1-n)x]\, dx = \frac{1}{2\pi}\left[-\frac{\cos(1+n)x}{1+n} - \frac{\cos(1-n)x}{1-n}\right]_{0}^{\pi}"></span></p>
+<p>For <span class="math-inline" data-math="n \neq 1"></span>:
+<span class="math-block" data-math="a_n = \frac{1}{2\pi}\left[-\frac{(-1)^{n+1}}{1+n} - \frac{(-1)^{n-1}}{1-n} + \frac{1}{1+n} + \frac{1}{1-n}\right]"></span>
+<span class="math-block" data-math="= \frac{1}{2\pi}\left[\frac{(-1)^n + 1}{1+n} + \frac{(-1)^n + 1}{1-n}\right] = \frac{(-1)^n + 1}{2\pi}\left[\frac{1}{1+n} + \frac{1}{1-n}\right] = \frac{(-1)^n + 1}{2\pi}\cdot\frac{2}{1 - n^2}"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even: <span class="math-inline" data-math="a_n = \dfrac{2}{\pi(1 - n^2)}"></span><br>
+For <span class="math-inline" data-math="n"></span> odd (<span class="math-inline" data-math="n \neq 1"></span>): <span class="math-inline" data-math="a_n = 0"></span></p>
+<p>For <span class="math-inline" data-math="n = 1"></span>:
+<span class="math-block" data-math="a_1 = \frac{1}{\pi}\int_{0}^{\pi}\sin x\cos x\, dx = \frac{1}{2\pi}\int_{0}^{\pi}\sin 2x\, dx = 0"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{1}{\pi}\int_{0}^{\pi}\sin^2 x\, dx = \frac{1}{\pi}\int_{0}^{\pi}\frac{1 - \cos 2x}{2}\, dx = \frac{1}{2\pi}[x]_{0}^{\pi} = \frac{1}{2}"></span></p>
+<p>Wait, this is for <span class="math-inline" data-math="n = 1"></span>. Let me redo for general <span class="math-inline" data-math="n"></span>:</p>
+<p><span class="math-block" data-math="b_n = \frac{1}{\pi}\int_{0}^{\pi}\sin x\sin nx\, dx"></span></p>
+<p>Using <span class="math-inline" data-math="2\sin x\sin nx = \cos(1-n)x - \cos(1+n)x"></span>:
+<span class="math-block" data-math="b_n = \frac{1}{2\pi}\int_{0}^{\pi}[\cos(1-n)x - \cos(1+n)x]\, dx = \frac{1}{2\pi}\left[\frac{\sin(1-n)x}{1-n} - \frac{\sin(1+n)x}{1+n}\right]_{0}^{\pi} = 0 \quad (\text{for } n \neq 1)"></span></p>
+<p>For <span class="math-inline" data-math="n = 1"></span>:
+<span class="math-block" data-math="b_1 = \frac{1}{\pi}\int_{0}^{\pi}\sin^2 x\, dx = \frac{\pi}{2\pi} = \frac{1}{2}"></span></p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{f(x) = \frac{1}{\pi} + \frac{\sin x}{2} + \frac{2}{\pi}\sum_{k=1}^{\infty}\frac{\cos 2kx}{1 - 4k^2}}"></span></p>
+<hr>
+<h2>3.5 Half-Range Fourier Series</h2>
+<h3>3.5.1 Definition</h3>
+<p><strong>Definition 3.4 (Half-Range Series)</strong><br>
+If a function <span class="math-inline" data-math="f(x)"></span> is defined only on the interval <span class="math-inline" data-math="(0, L)"></span> (or <span class="math-inline" data-math="(0, \pi)"></span>), we can extend it to <span class="math-inline" data-math="(-L, L)"></span> in two ways:</p>
+<ol>
+<li><strong>Even extension</strong> → leads to a <strong>Fourier cosine series</strong> (half-range cosine series)</li>
+<li><strong>Odd extension</strong> → leads to a <strong>Fourier sine series</strong> (half-range sine series)</li>
+</ol>
+<hr>
+<h3>3.5.2 Half-Range Cosine Series</h3>
+<p>For a function defined on <span class="math-inline" data-math="(0, L)"></span>, the <strong>half-range cosine series</strong> is:
+<span class="math-block" data-math="\boxed{f(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty}a_n\cos\frac{n\pi x}{L}}"></span></p>
+<p>where:
+<span class="math-block" data-math="a_0 = \frac{2}{L}\int_{0}^{L}f(x)\, dx, \quad a_n = \frac{2}{L}\int_{0}^{L}f(x)\cos\frac{n\pi x}{L}\, dx"></span></p>
+<hr>
+<h3>3.5.3 Half-Range Sine Series</h3>
+<p>For a function defined on <span class="math-inline" data-math="(0, L)"></span>, the <strong>half-range sine series</strong> is:
+<span class="math-block" data-math="\boxed{f(x) = \sum_{n=1}^{\infty}b_n\sin\frac{n\pi x}{L}}"></span></p>
+<p>where:
+<span class="math-block" data-math="b_n = \frac{2}{L}\int_{0}^{L}f(x)\sin\frac{n\pi x}{L}\, dx"></span></p>
+<hr>
+<h3>3.5.4 Half-Range Series for Period <span class="math-inline" data-math="\pi"></span> (i.e., <span class="math-inline" data-math="L = \pi"></span>)</h3>
+<table>
+<thead>
+<tr>
+<th>Series Type</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Half-Range Cosine</strong></td>
+<td><span class="math-inline" data-math="f(x) = \dfrac{a_0}{2} + \displaystyle\sum_{n=1}^{\infty}a_n\cos nx"></span>, where <span class="math-inline" data-math="a_0 = \dfrac{2}{\pi}\displaystyle\int_{0}^{\pi}f(x)\, dx"></span>, <span class="math-inline" data-math="a_n = \dfrac{2}{\pi}\displaystyle\int_{0}^{\pi}f(x)\cos nx\, dx"></span></td>
+</tr>
+<tr>
+<td><strong>Half-Range Sine</strong></td>
+<td><span class="math-inline" data-math="f(x) = \displaystyle\sum_{n=1}^{\infty}b_n\sin nx"></span>, where <span class="math-inline" data-math="b_n = \dfrac{2}{\pi}\displaystyle\int_{0}^{\pi}f(x)\sin nx\, dx"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h4><strong>Example 3.13:</strong> Find the half-range cosine series of <span class="math-inline" data-math="f(x) = x"></span> in <span class="math-inline" data-math="(0, \pi)"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{2}{\pi}\int_{0}^{\pi}x\, dx = \frac{2}{\pi}\cdot\frac{\pi^2}{2} = \pi"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{2}{\pi}\int_{0}^{\pi}x\cos nx\, dx = \frac{2}{\pi}\left[\frac{x\sin nx}{n} + \frac{\cos nx}{n^2}\right]_{0}^{\pi} = \frac{2}{\pi}\left[\frac{(-1)^n - 1}{n^2}\right]"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even: <span class="math-inline" data-math="a_n = 0"></span><br>
+For <span class="math-inline" data-math="n"></span> odd: <span class="math-inline" data-math="a_n = -\dfrac{4}{\pi n^2}"></span></p>
+<p><strong>Half-Range Cosine Series:</strong>
+<span class="math-block" data-math="\boxed{x = \frac{\pi}{2} - \frac{4}{\pi}\sum_{k=1}^{\infty}\frac{\cos(2k-1)x}{(2k-1)^2}}"></span></p>
+<p>This is valid for <span class="math-inline" data-math="x \in [0, \pi]"></span>.</p>
+<hr>
+<h4><strong>Example 3.14:</strong> Find the half-range sine series of <span class="math-inline" data-math="f(x) = x"></span> in <span class="math-inline" data-math="(0, \pi)"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{2}{\pi}\int_{0}^{\pi}x\sin nx\, dx = \frac{2}{\pi}\left[-\frac{x\cos nx}{n} + \frac{\sin nx}{n^2}\right]_{0}^{\pi} = \frac{2}{\pi}\left[-\frac{\pi(-1)^n}{n}\right] = \frac{2(-1)^{n+1}}{n}"></span></p>
+<p><strong>Half-Range Sine Series:</strong>
+<span class="math-block" data-math="\boxed{x = 2\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{n}\sin nx = 2\left(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \cdots\right)}"></span></p>
+<p>This is valid for <span class="math-inline" data-math="x \in (0, \pi)"></span>.</p>
+<hr>
+<h4><strong>Example 3.15:</strong> Find the half-range cosine series of <span class="math-inline" data-math="f(x) = \cos\left(\dfrac{\pi x}{2L}\right)"></span> in <span class="math-inline" data-math="(0, L)"></span>.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{2}{L}\int_{0}^{L}\cos\frac{\pi x}{2L}\, dx = \frac{2}{L}\left[\frac{2L}{\pi}\sin\frac{\pi x}{2L}\right]_{0}^{L} = \frac{4}{\pi}\sin\frac{\pi}{2} = \frac{4}{\pi}"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_n"></span>:</strong>
+<span class="math-block" data-math="a_n = \frac{2}{L}\int_{0}^{L}\cos\frac{\pi x}{2L}\cos\frac{n\pi x}{L}\, dx"></span></p>
+<p>Using <span class="math-inline" data-math="2\cos A\cos B = \cos(A+B) + \cos(A-B)"></span>:
+<span class="math-block" data-math="a_n = \frac{1}{L}\int_{0}^{L}\left[\cos\frac{(n + \frac{1}{2})\pi x}{L} + \cos\frac{(n - \frac{1}{2})\pi x}{L}\right]\, dx"></span>
+<span class="math-block" data-math="= \frac{1}{L}\left[\frac{L}{(n + \frac{1}{2})\pi}\sin\frac{(n + \frac{1}{2})\pi x}{L} + \frac{L}{(n - \frac{1}{2})\pi}\sin\frac{(n - \frac{1}{2})\pi x}{L}\right]_{0}^{L}"></span></p>
+<p>At <span class="math-inline" data-math="x = L"></span>: <span class="math-inline" data-math="\sin\left(\dfrac{(n + \frac{1}{2})\pi}{1}\right) = \sin\left(n\pi + \dfrac{\pi}{2}\right) = (-1)^n"></span><br>
+<span class="math-inline" data-math="\sin\left(\dfrac{(n - \frac{1}{2})\pi}{1}\right) = \sin\left(n\pi - \dfrac{\pi}{2}\right) = -(-1)^n"></span></p>
+<p><span class="math-block" data-math="a_n = \frac{1}{\pi}\left[\frac{(-1)^n}{n + \frac{1}{2}} - \frac{(-1)^n}{n - \frac{1}{2}}\right] = \frac{(-1)^n}{\pi}\cdot\frac{n - \frac{1}{2} - n - \frac{1}{2}}{n^2 - \frac{1}{4}} = \frac{(-1)^n}{\pi}\cdot\frac{-1}{n^2 - \frac{1}{4}}"></span>
+<span class="math-block" data-math="= \frac{4(-1)^{n+1}}{\pi(4n^2 - 1)}"></span></p>
+<p><strong>Half-Range Cosine Series:</strong>
+<span class="math-block" data-math="\boxed{\cos\frac{\pi x}{2L} = \frac{2}{\pi} + \frac{4}{\pi}\sum_{n=1}^{\infty}\frac{(-1)^{n+1}}{4n^2 - 1}\cos\frac{n\pi x}{L}}"></span></p>
+<hr>
+<h4><strong>Example 3.16:</strong> Expand <span class="math-inline" data-math="f(x) = x^2"></span> in <span class="math-inline" data-math="(0, \pi)"></span> as a half-range sine series.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{2}{\pi}\int_{0}^{\pi}x^2\sin nx\, dx"></span></p>
+<p>Using integration by parts twice:
+<span class="math-block" data-math="\int x^2\sin nx\, dx = -\frac{x^2\cos nx}{n} + \frac{2}{n}\int x\cos nx\, dx = -\frac{x^2\cos nx}{n} + \frac{2x\sin nx}{n^2} - \frac{2(1-\cos nx)}{n^3}"></span></p>
+<p><span class="math-block" data-math="b_n = \frac{2}{\pi}\left[-\frac{\pi^2\cos n\pi}{n} + 0 - \frac{2(1 - \cos n\pi)}{n^3}\right] = \frac{2}{\pi}\left[-\frac{\pi^2(-1)^n}{n} - \frac{2(1 - (-1)^n)}{n^3}\right]"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even: <span class="math-inline" data-math="b_n = \dfrac{2}{\pi}\left[-\dfrac{\pi^2}{n} - 0\right] = -\dfrac{2\pi}{n}"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> odd: <span class="math-inline" data-math="b_n = \dfrac{2}{\pi}\left[\dfrac{\pi^2}{n} - \dfrac{4}{n^3}\right] = \dfrac{2\pi}{n} - \dfrac{8}{\pi n^3}"></span></p>
+<p><strong>Half-Range Sine Series:</strong>
+<span class="math-block" data-math="\boxed{x^2 = \sum_{n=1}^{\infty}\left[\frac{2\pi(-1)^{n+1}}{n} + \frac{4((-1)^{n+1} - 1)}{\pi n^3}\right]\sin nx}"></span></p>
+<hr>
+<h4><strong>Example 3.17:</strong> Find the Fourier series of <span class="math-inline" data-math="f(x) = x(\pi - x)"></span> in <span class="math-inline" data-math="(0, \pi)"></span> as a half-range sine series.</h4>
+<p><strong>Solution:</strong></p>
+<p><strong>Finding <span class="math-inline" data-math="b_n"></span>:</strong>
+<span class="math-block" data-math="b_n = \frac{2}{\pi}\int_{0}^{\pi}x(\pi - x)\sin nx\, dx = \frac{2}{\pi}\int_{0}^{\pi}(\pi x - x^2)\sin nx\, dx"></span></p>
+<p>Using integration by parts:
+<span class="math-block" data-math="\int(\pi x - x^2)\sin nx\, dx = -(\pi x - x^2)\frac{\cos nx}{n} + \int(\pi - 2x)\frac{\cos nx}{n}\, dx"></span>
+<span class="math-block" data-math="= -(\pi x - x^2)\frac{\cos nx}{n} + (\pi - 2x)\frac{\sin nx}{n^2} - \int(-2)\frac{\sin nx}{n^2}\, dx"></span>
+<span class="math-block" data-math="= -(\pi x - x^2)\frac{\cos nx}{n} + (\pi - 2x)\frac{\sin nx}{n^2} - \frac{2\cos nx}{n^3}"></span></p>
+<p>At <span class="math-inline" data-math="x = 0"></span>: <span class="math-inline" data-math="0 + \frac{\pi \cdot 0}{n^2} - \frac{2}{n^3} = -\frac{2}{n^3}"></span><br>
+At <span class="math-inline" data-math="x = \pi"></span>: <span class="math-inline" data-math="0 + 0 - \dfrac{2(-1)^n}{n^3}"></span></p>
+<p><span class="math-block" data-math="b_n = \frac{2}{\pi}\left[-\frac{2(-1)^n}{n^3} + \frac{2}{n^3}\right] = \frac{4}{\pi n^3}(1 - (-1)^n)"></span></p>
+<p>For <span class="math-inline" data-math="n"></span> even: <span class="math-inline" data-math="b_n = 0"></span><br>
+For <span class="math-inline" data-math="n"></span> odd: <span class="math-inline" data-math="b_n = \dfrac{8}{\pi n^3}"></span></p>
+<p><strong>Half-Range Sine Series:</strong>
+<span class="math-block" data-math="\boxed{x(\pi - x) = \frac{8}{\pi}\sum_{k=1}^{\infty}\frac{\sin(2k-1)x}{(2k-1)^3}}"></span></p>
+<p><strong>Special Value:</strong> Putting <span class="math-inline" data-math="x = \dfrac{\pi}{2}"></span>:
+<span class="math-block" data-math="\frac{\pi}{2}\cdot\frac{\pi}{2} = \frac{8}{\pi}\left(1 - \frac{1}{3^3} + \frac{1}{5^3} - \cdots\right)"></span>
+<span class="math-block" data-math="\boxed{\sum_{k=1}^{\infty}\frac{(-1)^{k+1}}{(2k-1)^3} = \frac{\pi^3}{32}}"></span></p>
+<hr>
+<h2>3.6 Harmonic Analysis</h2>
+<h3>3.6.1 Definition</h3>
+<p><strong>Definition 3.5 (Harmonic Analysis)</strong><br>
+When experimental data (tabulated values of <span class="math-inline" data-math="y = f(x)"></span>) is given, the process of finding the Fourier series coefficients numerically from the data is called <strong>harmonic analysis</strong>.</p>
+<hr>
+<h3>3.6.2 Formulae for Tabulated Data</h3>
+<p>If <span class="math-inline" data-math="2n"></span> equally spaced values of <span class="math-inline" data-math="f(x)"></span> are given over one period <span class="math-inline" data-math="T = 2L"></span>, then:
+<span class="math-block" data-math="x_k = -L + \frac{kT}{2n} = -L + \frac{k \cdot 2L}{2n} = -L + \frac{kL}{n}, \quad k = 0, 1, 2, \ldots, 2n - 1"></span></p>
+<p>Let <span class="math-inline" data-math="y_k = f(x_k)"></span>. Then:
+<span class="math-block" data-math="a_0 = \frac{2}{2n}\sum_{k=0}^{2n-1}y_k = \frac{1}{n}\sum_{k=0}^{2n-1}y_k"></span></p>
+<p><span class="math-block" data-math="a_m = \frac{2}{2n}\sum_{k=0}^{2n-1}y_k\cos\frac{m\pi x_k}{L} = \frac{1}{n}\sum_{k=0}^{2n-1}y_k\cos\frac{m\pi x_k}{L}"></span></p>
+<p><span class="math-block" data-math="b_m = \frac{1}{n}\sum_{k=0}^{2n-1}y_k\sin\frac{m\pi x_k}{L}"></span></p>
+<p><strong>For equally spaced data on <span class="math-inline" data-math="(0, 2L)"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{2}{2n}\sum_{k=0}^{2n-1}y_k, \quad a_m = \frac{2}{2n}\sum_{k=0}^{2n-1}y_k\cos\frac{m \cdot 2\pi k}{2n} = \frac{1}{n}\sum_{k=0}^{2n-1}y_k\cos\frac{m\pi k}{n}"></span></p>
+<p><span class="math-block" data-math="b_m = \frac{1}{n}\sum_{k=0}^{2n-1}y_k\sin\frac{m\pi k}{n}"></span></p>
+<hr>
+<h3>3.6.3 Fundamental and Harmonics</h3>
+<p>The Fourier series can be written as:
+<span class="math-block" data-math="f(x) = \frac{a_0}{2} + (a_1\cos\omega x + b_1\sin\omega x) + (a_2\cos 2\omega x + b_2\sin 2\omega x) + \cdots"></span></p>
+<p>where <span class="math-inline" data-math="\omega = \dfrac{2\pi}{T} = \dfrac{\pi}{L}"></span> is the <strong>angular frequency</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Name</th>
+<th>Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="a_1\cos\omega x + b_1\sin\omega x"></span></td>
+<td><strong>Fundamental</strong> (1st harmonic)</td>
+<td><span class="math-inline" data-math="\dfrac{\omega}{2\pi} = \dfrac{1}{T}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="a_2\cos 2\omega x + b_2\sin 2\omega x"></span></td>
+<td>2nd harmonic</td>
+<td><span class="math-inline" data-math="\dfrac{2}{T}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="a_3\cos 3\omega x + b_3\sin 3\omega x"></span></td>
+<td>3rd harmonic</td>
+<td><span class="math-inline" data-math="\dfrac{3}{T}"></span></td>
+</tr>
+<tr>
+<td><span class="math-inline" data-math="a_n\cos n\omega x + b_n\sin n\omega x"></span></td>
+<td><span class="math-inline" data-math="n"></span>-th harmonic</td>
+<td><span class="math-inline" data-math="\dfrac{n}{T}"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h3>3.6.4 Resultant Amplitude and Phase</h3>
+<p>The <span class="math-inline" data-math="n"></span>-th harmonic can be written as:
+<span class="math-block" data-math="A_n\cos(n\omega x - \phi_n)"></span>
+where:
+<span class="math-block" data-math="A_n = \sqrt{a_n^2 + b_n^2} \quad \text{(amplitude of the $n$-th harmonic)}"></span>
+<span class="math-block" data-math="\phi_n = \tan^{-1}\left(\frac{b_n}{a_n}\right) \quad \text{(phase angle of the $n$-th harmonic)}"></span></p>
+<hr>
+<h4><strong>Example 3.18:</strong> The following data is given:</h4>
+<table>
+<thead>
+<tr>
+<th><span class="math-inline" data-math="x"></span></th>
+<th><span class="math-inline" data-math="0"></span></th>
+<th><span class="math-inline" data-math="\pi/4"></span></th>
+<th><span class="math-inline" data-math="\pi/2"></span></th>
+<th><span class="math-inline" data-math="3\pi/4"></span></th>
+<th><span class="math-inline" data-math="\pi"></span></th>
+<th><span class="math-inline" data-math="5\pi/4"></span></th>
+<th><span class="math-inline" data-math="3\pi/2"></span></th>
+<th><span class="math-inline" data-math="7\pi/4"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline" data-math="y"></span></td>
+<td><span class="math-inline" data-math="1.0"></span></td>
+<td><span class="math-inline" data-math="1.3"></span></td>
+<td><span class="math-inline" data-math="1.6"></span></td>
+<td><span class="math-inline" data-math="1.9"></span></td>
+<td><span class="math-inline" data-math="2.2"></span></td>
+<td><span class="math-inline" data-math="1.9"></span></td>
+<td><span class="math-inline" data-math="1.6"></span></td>
+<td><span class="math-inline" data-math="1.3"></span></td>
+</tr>
+</tbody>
+</table>
+<p>Find the Fourier series up to the second harmonic.</p>
+<p><strong>Solution:</strong></p>
+<p>Here, <span class="math-inline" data-math="2n = 8"></span>, so <span class="math-inline" data-math="n = 4"></span>. The period is <span class="math-inline" data-math="2\pi"></span>, so <span class="math-inline" data-math="L = \pi"></span>.</p>
+<p>Using the formulae with <span class="math-inline" data-math="x_k = \dfrac{k\pi}{4}"></span> and <span class="math-inline" data-math="y_k"></span> given:</p>
+<p><strong>Finding <span class="math-inline" data-math="a_0"></span>:</strong>
+<span class="math-block" data-math="a_0 = \frac{1}{4}(1.0 + 1.3 + 1.6 + 1.9 + 2.2 + 1.9 + 1.6 + 1.3) = \frac{12.8}{4} = 3.2"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_1"></span>:</strong>
+<span class="math-block" data-math="a_1 = \frac{1}{4}\sum_{k=0}^{7}y_k\cos\frac{k\pi}{4}"></span>
+<span class="math-block" data-math="= \frac{1}{4}[1.0 \cdot 1 + 1.3 \cdot \frac{\sqrt{2}}{2} + 1.6 \cdot 0 + 1.9 \cdot (-\frac{\sqrt{2}}{2}) + 2.2 \cdot (-1) + 1.9 \cdot (-\frac{\sqrt{2}}{2}) + 1.6 \cdot 0 + 1.3 \cdot (\frac{\sqrt{2}}{2})]"></span>
+<span class="math-block" data-math="= \frac{1}{4}[1.0 + 0.919 + 0 - 1.343 - 2.2 - 1.343 + 0 + 0.919] = \frac{1}{4}(-1.948) = -0.487"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="b_1"></span>:</strong>
+<span class="math-block" data-math="b_1 = \frac{1}{4}\sum_{k=0}^{7}y_k\sin\frac{k\pi}{4}"></span>
+<span class="math-block" data-math="= \frac{1}{4}[0 + 1.3 \cdot \frac{\sqrt{2}}{2} + 1.6 \cdot 1 + 1.9 \cdot \frac{\sqrt{2}}{2} + 0 - 1.9 \cdot \frac{\sqrt{2}}{2} - 1.6 \cdot 1 - 1.3 \cdot \frac{\sqrt{2}}{2}]"></span>
+<span class="math-block" data-math="= 0"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_2"></span>:</strong>
+<span class="math-block" data-math="a_2 = \frac{1}{4}\sum_{k=0}^{7}y_k\cos\frac{k\pi}{2} = \frac{1}{4}[1.0 \cdot 1 + 0 + 1.6 \cdot (-1) + 0 + 2.2 \cdot 1 + 0 + 1.6 \cdot (-1) + 0]"></span>
+<span class="math-block" data-math="= \frac{1}{4}(1.0 - 1.6 + 2.2 - 1.6) = \frac{1}{4}(0.0) = 0.0"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="b_2"></span>:</strong>
+<span class="math-block" data-math="b_2 = \frac{1}{4}\sum_{k=0}^{7}y_k\sin\frac{k\pi}{2} = \frac{1}{4}[0 + 1.3 \cdot 1 + 0 - 1.9 \cdot 1 + 0 + 1.9 \cdot (-1) + 0 - 1.3 \cdot (-1)]"></span>
+<span class="math-block" data-math="= \frac{1}{4}[1.3 - 1.9 - 1.9 + 1.3] = 0"></span></p>
+<p><strong>Finding <span class="math-inline" data-math="a_3"></span>:</strong>
+<span class="math-block" data-math="a_3 = \frac{1}{4}\sum_{k=0}^{7}y_k\cos\frac{3k\pi}{4} = \frac{1}{4}[1.0 + 1.3(-\frac{\sqrt{2}}{2}) + 0 + 1.9(\frac{\sqrt{2}}{2}) + 2.2(-1) + \ldots]"></span></p>
+<p>This gets tedious. Using a table:</p>
+<table>
+<thead>
+<tr>
+<th><span class="math-inline" data-math="k"></span></th>
+<th><span class="math-inline" data-math="y_k"></span></th>
+<th><span class="math-inline" data-math="\cos\frac{k\pi}{4}"></span></th>
+<th><span class="math-inline" data-math="y_k\cos\frac{k\pi}{4}"></span></th>
+<th><span class="math-inline" data-math="\cos\frac{2k\pi}{4}"></span></th>
+<th><span class="math-inline" data-math="y_k\cos\frac{2k\pi}{4}"></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1.0</td>
+<td>1</td>
+<td>1.0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.3</td>
+<td>0.707</td>
+<td>0.919</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.6</td>
+<td>0</td>
+<td>0</td>
+<td>-1</td>
+<td>-1.6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1.9</td>
+<td>-0.707</td>
+<td>-1.343</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2.2</td>
+<td>-1.0</td>
+<td>-2.2</td>
+<td>1</td>
+<td>2.2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1.9</td>
+<td>-0.707</td>
+<td>-1.343</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.6</td>
+<td>0</td>
+<td>0</td>
+<td>-1</td>
+<td>-1.6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1.3</td>
+<td>0.707</td>
+<td>0.919</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><span class="math-block" data-math="a_0 = \frac{1}{4}(12.8) = 3.2"></span>
+<span class="math-block" data-math="a_1 = \frac{1}{4}(-1.948) = -0.487"></span>
+<span class="math-block" data-math="a_2 = \frac{1}{4}(0.0) = 0"></span></p>
+<p>Similarly for sines, <span class="math-inline" data-math="b_1 = 0"></span>, <span class="math-inline" data-math="b_2 = 0"></span>.</p>
+<p><strong>Fourier Series:</strong>
+<span class="math-block" data-math="\boxed{y = 1.6 - 0.487\cos x + \ldots}"></span></p>
+<p>(Up to 2nd harmonic, only <span class="math-inline" data-math="a_0"></span> and <span class="math-inline" data-math="a_1"></span> terms are non-zero from above.)</p>
+<hr>
+<h2>3.7 Summary of Key Results</h2>
+<h3><strong>Formula Sheet</strong></h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fourier Series</strong></td>
+<td><span class="math-inline" data-math="f(x) = \dfrac{a_0}{2} + \displaystyle\sum\limits_{n=1}^{\infty}\left(a_n\cos\dfrac{n\pi x}{L} + b_n\sin\dfrac{n\pi x}{L}\right)"></span></td>
+</tr>
+<tr>
+<td><strong><span class="math-inline" data-math="a_0"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{1}{L}\displaystyle\int_{-L}^{L}f(x)\, dx"></span></td>
+</tr>
+<tr>
+<td><strong><span class="math-inline" data-math="a_n"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{1}{L}\displaystyle\int_{-L}^{L}f(x)\cos\dfrac{n\pi x}{L}\, dx"></span></td>
+</tr>
+<tr>
+<td><strong><span class="math-inline" data-math="b_n"></span></strong></td>
+<td><span class="math-inline" data-math="\dfrac{1}{L}\displaystyle\int_{-L}^{L}f(x)\sin\dfrac{n\pi x}{L}\, dx"></span></td>
+</tr>
+<tr>
+<td><strong>Even Function</strong></td>
+<td><span class="math-inline" data-math="b_n = 0"></span>, <span class="math-inline" data-math="a_n = \dfrac{2}{L}\displaystyle\int_{0}^{L}f(x)\cos\dfrac{n\pi x}{L}\, dx"></span></td>
+</tr>
+<tr>
+<td><strong>Odd Function</strong></td>
+<td><span class="math-inline" data-math="a_0 = 0"></span>, <span class="math-inline" data-math="a_n = 0"></span>, <span class="math-inline" data-math="b_n = \dfrac{2}{L}\displaystyle\int_{0}^{L}f(x)\sin\dfrac{n\pi x}{L}\, dx"></span></td>
+</tr>
+<tr>
+<td><strong>Convergence at <span class="math-inline" data-math="x"></span></strong></td>
+<td><span class="math-inline" data-math="f(x)"></span> if continuous; <span class="math-inline" data-math="\dfrac{f(x^+) + f(x^-)}{2}"></span> at discontinuity</td>
+</tr>
+<tr>
+<td><strong>Half-Range Cosine</strong></td>
+<td><span class="math-inline" data-math="f(x) = \dfrac{a_0}{2} + \displaystyle\sum a_n\cos\dfrac{n\pi x}{L}"></span></td>
+</tr>
+<tr>
+<td><strong>Half-Range Sine</strong></td>
+<td><span class="math-inline" data-math="f(x) = \displaystyle\sum b_n\sin\dfrac{n\pi x}{L}"></span></td>
+</tr>
+<tr>
+<td><strong>Harmonic Amplitude</strong></td>
+<td><span class="math-inline" data-math="A_n = \sqrt{a_n^2 + b_n^2}"></span></td>
+</tr>
+<tr>
+<td><strong>Phase Angle</strong></td>
+<td><span class="math-inline" data-math="\phi_n = \tan^{-1}\left(\dfrac{b_n}{a_n}\right)"></span></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3.8 Practice Problems</h2>
+<h3><strong>Exercise A (Easy)</strong></h3>
+<ol>
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = x^2"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = e^x"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li>Find the Fourier series of the square wave: <span class="math-inline" data-math="f(x) = \begin{cases} -1, &amp; -\pi &lt; x &lt; 0 \\ 1, &amp; 0 &lt; x &lt; \pi \end{cases}"></span>.</li>
+<li>Find the half-range sine series of <span class="math-inline" data-math="f(x) = x"></span> in <span class="math-inline" data-math="(0, \pi)"></span>.</li>
+<li>Find the half-range cosine series of <span class="math-inline" data-math="f(x) = x"></span> in <span class="math-inline" data-math="(0, \pi)"></span>.</li>
+</ol>
+<h3><strong>Exercise B (Moderate)</strong></h3>
+<ol start="6">
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = |x|"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = \sin^2 x"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li>Find the half-range sine series of <span class="math-inline" data-math="f(x) = \sin x"></span> in <span class="math-inline" data-math="(0, \pi)"></span>.</li>
+<li>Expand <span class="math-inline" data-math="f(x) = e^x"></span> in <span class="math-inline" data-math="(0, 2\pi)"></span> as a Fourier series.</li>
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = \begin{cases} x, &amp; 0 &lt; x &lt; \pi \\ \pi - x, &amp; \pi &lt; x &lt; 2\pi \end{cases}"></span>.</li>
+</ol>
+<h3><strong>Exercise C (Hard)</strong></h3>
+<ol start="11">
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = \sin^3 x"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li>Find the half-range cosine series of <span class="math-inline" data-math="f(x) = \sin x"></span> in <span class="math-inline" data-math="(0, \pi)"></span>.</li>
+<li>Find the Fourier series of <span class="math-inline" data-math="f(x) = \dfrac{1}{1 + \sin x}"></span> in <span class="math-inline" data-math="(-\pi, \pi)"></span>.</li>
+<li>From the data: <span class="math-inline" data-math="x: 0, \pi/6, \pi/3, \pi/2, 2\pi/3, 5\pi/6, \pi"></span> and <span class="math-inline" data-math="y: 1.0, 1.86, 1.73, 1.41, 1.0, 0.73, 0.5"></span>, find the first two harmonics.</li>
+<li>Show that <span class="math-inline" data-math="\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2} = \dfrac{\pi^2}{6}"></span> using the Fourier series of <span class="math-inline" data-math="x^2"></span>.</li>
+</ol>
+<hr>
+<p><em>End of Unit 3 — Fourier Series</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>

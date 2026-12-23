@@ -1,0 +1,1060 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 2: Basics of 8051 Microcontroller, Computer Organization & Microprocessors</title>
+<meta name="description" content="Basics of 8051 Microcontroller notes for Computer Organization & Microprocessors">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='oklch(16%25 0.02 245)'/%3E%3Crect x='6' y='7' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3Crect x='6' y='13' width='14' height='2.4' fill='oklch(45%25 0.18 350)'/%3E%3Crect x='6' y='19' width='20' height='2.4' fill='oklch(93%25 0.008 245)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../src/styles.css">
+
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="../index.html">SEM 3 Study Hub<span class="yr">2025-26</span></a>
+    <nav class="topnav" aria-label="Primary">
+      <a href="../index.html">Subjects</a>
+      <a href="../index.html#search">Search</a>
+      <a href="../index.html#checklist">Revision</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="wrap"><p class="backlink"><a href="../computer-organization-microprocessors.html">Back to Computer Organization & Microprocessors</a></p><div class="prose"><h1>Unit 2: Basics of 8051 Microcontroller</h1>
+<p><strong>Course:</strong> Computer Organization &amp; Microprocessors (CTBL-PCC-304)<br>
+<strong>Semester:</strong> III — B.Tech/M.Tech CSE (Cyber Security)<br>
+<strong>Institution:</strong> National Forensic Sciences University<br>
+<strong>Session:</strong> 2025-26<br>
+<strong>Contact Hours:</strong> 10 Hours (25.0% of total)</p>
+<hr>
+<h2>1. Introduction to Microcontrollers</h2>
+<h3>1.1 Microprocessor vs Microcontroller</h3>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Microprocessor</th>
+<th>Microcontroller</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Definition</strong></td>
+<td>CPU-only chip on motherboard</td>
+<td>Complete computer on a single chip</td>
+</tr>
+<tr>
+<td><strong>Components</strong></td>
+<td>Only CPU (ALU, CU, registers)</td>
+<td>CPU + RAM + ROM + I/O + Timers + Counters</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td>External memory required</td>
+<td>On-chip memory</td>
+</tr>
+<tr>
+<td><strong>I/O</strong></td>
+<td>External I/O interfaces needed</td>
+<td>Built-in I/O ports</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>Higher power consumption</td>
+<td>Low power consumption</td>
+</tr>
+<tr>
+<td><strong>Application</strong></td>
+<td>General-purpose computers</td>
+<td>Embedded systems, IoT, appliances</td>
+</tr>
+<tr>
+<td><strong>Cost</strong></td>
+<td>Expensive (needs external components)</td>
+<td>Cost-effective (single chip solution)</td>
+</tr>
+<tr>
+<td><strong>Examples</strong></td>
+<td>Intel 8086, Intel Core i7</td>
+<td>8051, Arduino, PIC, AVR</td>
+</tr>
+</tbody>
+</table>
+<h3>1.2 8051 Overview</h3>
+<p>The <strong>8051</strong> is an 8-bit microcontroller developed by Intel in 1980. It belongs to the MCS-51 family and is widely used in embedded systems.</p>
+<table>
+<thead>
+<tr>
+<th>Specification</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>Harvard Architecture</td>
+</tr>
+<tr>
+<td><strong>Data Bus</strong></td>
+<td>8-bit</td>
+</tr>
+<tr>
+<td><strong>Address Bus</strong></td>
+<td>16-bit (64 KB address space)</td>
+</tr>
+<tr>
+<td><strong>Clock</strong></td>
+<td>Typically 12 MHz</td>
+</tr>
+<tr>
+<td><strong>RAM</strong></td>
+<td>128 bytes (on-chip)</td>
+</tr>
+<tr>
+<td><strong>ROM/Flash</strong></td>
+<td>4 KB (on-chip, varies by variant)</td>
+</tr>
+<tr>
+<td><strong>I/O Ports</strong></td>
+<td>4 ports (P0, P1, P2, P3) — 32 pins</td>
+</tr>
+<tr>
+<td><strong>Timers/Counters</strong></td>
+<td>2 (Timer 0, Timer 1)</td>
+</tr>
+<tr>
+<td><strong>Serial Port</strong></td>
+<td>1 full-duplex UART</td>
+</tr>
+<tr>
+<td><strong>Interrupts</strong></td>
+<td>5 sources (2 external, 2 timer, 1 serial)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>2. 8051 Architecture</h2>
+<h3>2.1 Block Diagram</h3>
+<pre><code>┌─────────────────────────────────────────────────────────────┐
+│                     8051 Microcontroller                      │
+│  ┌─────────────────────────────────────────────────────┐     │
+│  │                  CPU (Microprocessor)                │     │
+│  │  ┌────┐  ┌────┐  ┌────────────┐  ┌─────────────┐  │     │
+│  │  │ ACC│  │ B  │  │ ALU        │  │ Control     │  │     │
+│  │  │    │  │    │  │            │  │ Unit        │  │     │
+│  │  └────┘  └────┘  └────────────┘  └─────────────┘  │     │
+│  │           │        │                              │     │
+│  │        ┌──┴────────┴──┐                           │     │
+│  │        │    Register   │                           │     │
+│  │        │     Bank      │                           │     │
+│  │        └────────────────┘                           │     │
+│  └─────────────────────────────────────────────────────┘     │
+│                              │                                │
+│  ┌─────────────────────────────────────────────────────┐     │
+│  │              Memory System                           │     │
+│  │  ┌────────────┐  ┌────────────┐  ┌────────────┐    │     │
+│  │  │ 4 KB ROM   │  │ 128 RAM    │  │  SFRs      │    │     │
+│  │  │ (Program)  │  │ (Data)     │  │ (Special    │    │     │
+│  │  └────────────┘  └────────────┘  │ Function)   │    │     │
+│  │                                 └────────────┘    │     │
+│  └─────────────────────────────────────────────────────┘     │
+│                                                              │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐    │
+│  │ P0   │ │ P1   │ │ P2   │ │ P3   │ │INT0│ │INT1│    │
+│  └──────┘ └──────┘ └──────┘ └──────┘ └──────┘ └──────┘    │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐    │
+│  │T0  │ │T1  │ │TXD│ │RXD│ │PSEN│ │ALE │ │EA │ │RD │    │
+│  └──────┘ └──────┘ └──────┘ └──────┘ └──────┘ └──────┘    │
+│  ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐ ┌──────┐             │
+│  │WR │ │RST│ │XTAL1│ │XTAL2│ │VCC │ │GND │             │
+│  └──────┘ └──────┘ └──────┘ └──────┘ └──────┘             │
+└─────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3>2.2 Pin Configuration</h3>
+<table>
+<thead>
+<tr>
+<th>Pin Number</th>
+<th>Pin Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1-8</td>
+<td><strong>P1.0 – P1.7</strong></td>
+<td>Port 1 (I/O) — Internal pull-ups</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>RST</strong></td>
+<td>Reset (active high)</td>
+</tr>
+<tr>
+<td>10-11</td>
+<td><strong>XTAL1, XTAL2</strong></td>
+<td>Crystal oscillator (typically 12 MHz)</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>GND</strong></td>
+<td>Ground</td>
+</tr>
+<tr>
+<td>13-14</td>
+<td><strong>P3.0 – P3.1</strong></td>
+<td>Port 3 (alternate functions: RXD, TXD)</td>
+</tr>
+<tr>
+<td>15-16</td>
+<td><strong>P3.2 – P3.3</strong></td>
+<td>Port 3 (INT0, INT1 external interrupts)</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong>WR</strong></td>
+<td>Write strobe (active low)</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong>RD</strong></td>
+<td>Read strobe (active low)</td>
+</tr>
+<tr>
+<td>19-20</td>
+<td><strong>XTAL2, XTAL1</strong></td>
+<td>Oscillator connections</td>
+</tr>
+<tr>
+<td>21-22</td>
+<td><strong>P3.4 – P3.5</strong></td>
+<td>Port 3 (T0, T1 timer inputs)</td>
+</tr>
+<tr>
+<td>23-24</td>
+<td><strong>P3.6 – P3.7</strong></td>
+<td>Port 3 (WR, RD)</td>
+</tr>
+<tr>
+<td>25-32</td>
+<td><strong>P0.0 – P0.7</strong></td>
+<td>Port 0 (multiplexed address/data bus)</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>PSEN</strong></td>
+<td>Program Store Enable (active low)</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>EA/VPP</strong></td>
+<td>External Access (low = external memory, high = internal)</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>P2.0 – P2.7</strong></td>
+<td>Port 2 (high-order address bus)</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>ALE</strong></td>
+<td>Address Latch Enable</td>
+</tr>
+<tr>
+<td>37-40</td>
+<td><strong>VCC (+5V), GND, PSEN, ALE</strong></td>
+<td>Power and control</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3. Memory Organization</h2>
+<h3>3.1 Program Memory (ROM)</h3>
+<p>The 8051 has up to 64 KB of program memory space.</p>
+<table>
+<thead>
+<tr>
+<th>Address Range</th>
+<th>Source</th>
+<th>Controlled by EA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0000H – 0FFFH</td>
+<td>Internal ROM (4 KB)</td>
+<td>EA = 1</td>
+</tr>
+<tr>
+<td>0000H – FFFFH</td>
+<td>External ROM</td>
+<td>EA = 0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key Registers:</strong>
+- <strong>PC (Program Counter)</strong> — 16-bit, holds address of next instruction (0000H – FFFFH)
+- <strong>DPTR (Data Pointer)</strong> — 16-bit, holds address for external data access
+- <strong>PSEN (Program Store Enable)</strong> — Active when fetching from external program memory</p>
+<h3>3.2 Data Memory (RAM)</h3>
+<p>The 8051 has 128 bytes of internal data RAM.</p>
+<table>
+<thead>
+<tr>
+<th>Address Range</th>
+<th>Location</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00H – 1FH</td>
+<td>Registers 0-3</td>
+<td>4 register banks (8 registers each)</td>
+</tr>
+<tr>
+<td>20H – 2FH</td>
+<td>Bit-addressable RAM</td>
+<td>16 bytes, 128 individually addressable bits</td>
+</tr>
+<tr>
+<td>30H – 7FH</td>
+<td>General-purpose RAM</td>
+<td>Free RAM for variables and stack</td>
+</tr>
+<tr>
+<td>80H – FFH</td>
+<td>SFRs</td>
+<td>Special Function Registers</td>
+</tr>
+</tbody>
+</table>
+<p><strong>External Data Memory:</strong>
+- Up to 64 KB external data RAM
+- Accessed via DPTR and RD/WR signals</p>
+<h3>3.3 Special Function Registers (SFRs)</h3>
+<p>SFRs are special-purpose registers used to control 8051 peripherals.</p>
+<table>
+<thead>
+<tr>
+<th>SFR Name</th>
+<th>Address</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ACC</strong></td>
+<td>E0H</td>
+<td>Accumulator</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>F0H</td>
+<td>B register</td>
+</tr>
+<tr>
+<td><strong>PSW</strong></td>
+<td>D0H</td>
+<td>Program Status Word</td>
+</tr>
+<tr>
+<td><strong>SP</strong></td>
+<td>81H</td>
+<td>Stack Pointer</td>
+</tr>
+<tr>
+<td><strong>DPTR</strong></td>
+<td>82H-83H</td>
+<td>Data Pointer (16-bit)</td>
+</tr>
+<tr>
+<td><strong>PCON</strong></td>
+<td>87H</td>
+<td>Power Control</td>
+</tr>
+<tr>
+<td><strong>PC</strong></td>
+<td>Not directly accessible</td>
+<td>Program Counter (16-bit)</td>
+</tr>
+<tr>
+<td><strong>P0</strong></td>
+<td>80H</td>
+<td>Port 0</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>90H</td>
+<td>Port 1</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>A0H</td>
+<td>Port 2</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>B0H</td>
+<td>Port 3</td>
+</tr>
+<tr>
+<td><strong>IE</strong></td>
+<td>A8H</td>
+<td>Interrupt Enable</td>
+</tr>
+<tr>
+<td><strong>IP</strong></td>
+<td>B8H</td>
+<td>Interrupt Priority</td>
+</tr>
+<tr>
+<td><strong>TCON</strong></td>
+<td>88H</td>
+<td>Timer/Counter Control</td>
+</tr>
+<tr>
+<td><strong>TMOD</strong></td>
+<td>89H</td>
+<td>Timer/Counter Mode</td>
+</tr>
+<tr>
+<td><strong>TTH0</strong></td>
+<td>8CH</td>
+<td>Timer 0 High</td>
+</tr>
+<tr>
+<td><strong>TTL0</strong></td>
+<td>8AH</td>
+<td>Timer 0 Low</td>
+</tr>
+<tr>
+<td><strong>TTH1</strong></td>
+<td>8DH</td>
+<td>Timer 1 High</td>
+</tr>
+<tr>
+<td><strong>TTL1</strong></td>
+<td>8BH</td>
+<td>Timer 1 Low</td>
+</tr>
+<tr>
+<td><strong>SCON</strong></td>
+<td>98H</td>
+<td>Serial Control</td>
+</tr>
+<tr>
+<td><strong>SBUF</strong></td>
+<td>99H</td>
+<td>Serial Buffer</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>4. Port Structure</h2>
+<h3>4.1 Port Overview</h3>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Type</th>
+<th>Features</th>
+<th>Alternate Functions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0</strong></td>
+<td>Bi-directional, Open-drain</td>
+<td>Acts as address (A0-A7) and data bus (D0-D7) when accessing external memory; Needs external pull-ups</td>
+<td>A0-A7, D0-D7</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Bi-directional, Internal pull-ups</td>
+<td>General-purpose I/O</td>
+<td>T2 (in 8052)</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>Bi-directional, Internal pull-ups</td>
+<td>High-order address bus (A8-A15) when accessing external memory</td>
+<td>A8-A15</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Bi-directional, Internal pull-ups</td>
+<td>General-purpose I/O with alternate functions</td>
+<td>See below</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 Port 3 Alternate Functions</h3>
+<table>
+<thead>
+<tr>
+<th>Pin</th>
+<th>Alternate Function</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3.0</td>
+<td>RXD</td>
+<td>Serial input</td>
+</tr>
+<tr>
+<td>P3.1</td>
+<td>TXD</td>
+<td>Serial output</td>
+</tr>
+<tr>
+<td>P3.2</td>
+<td>INT0</td>
+<td>External interrupt 0</td>
+</tr>
+<tr>
+<td>P3.3</td>
+<td>INT1</td>
+<td>External interrupt 1</td>
+</tr>
+<tr>
+<td>P3.4</td>
+<td>T0</td>
+<td>Timer/Counter 0 input</td>
+</tr>
+<tr>
+<td>P3.5</td>
+<td>T1</td>
+<td>Timer/Counter 1 input</td>
+</tr>
+<tr>
+<td>P3.6</td>
+<td>WR</td>
+<td>External data memory write strobe</td>
+</tr>
+<tr>
+<td>P3.7</td>
+<td>RD</td>
+<td>External data memory read strobe</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>5. Addressing Modes of 8051</h2>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Description</th>
+<th>Syntax</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Immediate</strong></td>
+<td>Operand is a constant</td>
+<td>#data</td>
+<td>MOV A, #20H</td>
+</tr>
+<tr>
+<td><strong>Direct</strong></td>
+<td>Operand address is specified</td>
+<td>direct</td>
+<td>MOV A, 30H</td>
+</tr>
+<tr>
+<td><strong>Register</strong></td>
+<td>Operand is in a register</td>
+<td>Rn</td>
+<td>MOV A, R1</td>
+</tr>
+<tr>
+<td><strong>Register Indirect</strong></td>
+<td>Address is in R0 or R1</td>
+<td>@Ri</td>
+<td>MOV A, @R0</td>
+</tr>
+<tr>
+<td><strong>Indexed</strong></td>
+<td>PC or DPTR + A for program memory</td>
+<td>@A+DPTR / @A+PC</td>
+<td>MOVC A, @A+DPTR</td>
+</tr>
+</tbody>
+</table>
+<h3>5.1 Addressing Mode Examples</h3>
+<pre><code class="language-assembly">; Immediate addressing
+MOV A, #20H      ; A = 20H
+MOV R1, #05H     ; R1 = 05H
+MOV P1, #0FFH    ; P1 = all pins high
+
+; Direct addressing
+MOV A, 30H       ; A = content of memory location 30H
+MOV P1, 40H      ; P1 = content of memory location 40H
+
+; Register addressing
+MOV A, R1        ; A = R1
+MOV R2, R3       ; R2 = R3
+
+; Register indirect addressing
+MOV R0, #30H     ; R0 = 30H
+MOV A, @R0       ; A = content of memory[30H]
+
+; Indexed addressing
+MOV DPTR, #4000H ; DPTR = 4000H
+MOV A, #03H      ; A = 03H
+MOVC A, @A+DPTR  ; A = program memory[4000H + 03H]
+</code></pre>
+<hr>
+<h2>6. Instruction Set Classification</h2>
+<h3>6.1 Classification Table</h3>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Number of Instructions</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data Transfer</strong></td>
+<td>27</td>
+<td>Moving data between locations</td>
+</tr>
+<tr>
+<td><strong>Arithmetic</strong></td>
+<td>24</td>
+<td>Arithmetic operations (add, sub, multiply, divide)</td>
+</tr>
+<tr>
+<td><strong>Logical</strong></td>
+<td>25</td>
+<td>Logical operations (AND, OR, XOR, shift, rotate)</td>
+</tr>
+<tr>
+<td><strong>Bit Manipulation</strong></td>
+<td>17</td>
+<td>Bit-level operations (set, clear, test bit)</td>
+</tr>
+<tr>
+<td><strong>Branch</strong></td>
+<td>55</td>
+<td>Program flow control (conditional/unconditional jumps)</td>
+</tr>
+<tr>
+<td><strong>Machine Control</strong></td>
+<td>5</td>
+<td>CPU control (delay, reset, halt)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>153</strong></td>
+<td>8051 instruction set</td>
+</tr>
+</tbody>
+</table>
+<h3>6.2 Data Transfer Instructions</h3>
+<pre><code class="language-assembly">; Register to register
+MOV A, R1        ; Copy R1 to A
+MOV R2, A        ; Copy A to R2
+
+; Immediate to register
+MOV A, #20H      ; Load 20H into A
+
+; Immediate to accumulator
+MOV A, #0FFH     ; Load FFH into A (set all bits)
+
+; Register to port
+MOV P1, #0FFH    ; Set all pins of P1 high
+
+; Direct to accumulator
+MOV A, 30H       ; Load from memory 30H to A
+
+; Direct to direct
+MOV 30H, 40H     ; Copy from 40H to 30H
+
+; Accumulator to direct
+MOV 30H, A       ; Copy A to 30H
+
+; Stack operations
+PUSH ACC         ; Push A onto stack
+POP B            ; Pop from stack into B
+
+; Exchange
+XCH A, R1        ; Exchange A and R1
+XCHD A, @R0      ; Exchange low nibble of A and @R0
+
+; Move character (for indexed addressing)
+MOVC A, @A+DPTR  ; Move from program memory (A + DPTR) to A
+MOVC A, @A+PC    ; Move from program memory (A + PC) to A
+
+; Move xdata (external data memory)
+MOVX A, @DPTR    ; Move from external data memory to A
+MOVX @DPTR, A    ; Move A to external data memory
+
+; Move bit
+MOV C, 05H       ; Move bit at 05H to carry flag
+MOV 05H, C       ; Move carry flag to bit at 05H
+</code></pre>
+<h3>6.3 Arithmetic Instructions</h3>
+<pre><code class="language-assembly">; Addition
+ADD A, #20H      ; A = A + 20H
+ADD A, R1        ; A = A + R1
+ADD A, 30H       ; A = A + memory[30H]
+ADD A, @R0       ; A = A + memory[@R0]
+ADDC A, #20H     ; A = A + 20H + Carry
+
+; Subtraction
+SUBB A, #20H     ; A = A - 20H - Carry (subtract with borrow)
+
+; Increment
+INC A            ; A = A + 1
+INC R1           ; R1 = R1 + 1
+INC 30H          ; memory[30H] = memory[30H] + 1
+
+; Decrement
+DEC A            ; A = A - 1
+DEC R1           ; R1 = R1 - 1
+
+; Multiplication (8-bit × 8-bit = 16-bit result)
+MUL AB           ; A × B, result in BA (A = high byte, B = low byte)
+; Example: A = 05H, B = 06H → A = 00H, B = 1EH (30 decimal)
+
+; Division (8-bit ÷ 8-bit = 8-bit quotient, 8-bit remainder)
+DIV AB           ; A ÷ B, A = quotient, B = remainder
+; Example: A = 20H, B = 03H → A = 08H, B = 02H (32 ÷ 3 = 10 remainder 2)
+
+; Decimal Adjust Accumulator (after BCD addition)
+DA A             ; Adjust A for BCD arithmetic
+</code></pre>
+<h3>6.4 Logical Instructions</h3>
+<pre><code class="language-assembly">; AND
+ANL A, #20H      ; A = A AND 20H
+ANL A, R1        ; A = A AND R1
+ANL A, 30H       ; A = A AND memory[30H]
+ANL A, @R0       ; A = A AND memory[@R0]
+ANL 30H, A       ; memory[30H] = memory[30H] AND A
+ANL C, bit       ; C = C AND bit
+
+; OR
+ORL A, #20H      ; A = A OR 20H
+ORL A, R1        ; A = A OR R1
+ORL 30H, A       ; memory[30H] = memory[30H] OR A
+ORL C, bit       ; C = C OR bit
+
+; Exclusive OR
+XRL A, #20H      ; A = A XOR 20H
+XRL A, R1        ; A = A XOR R1
+XRL 30H, A       ; memory[30H] = memory[30H] XOR A
+
+; NOT (Complement)
+CPL A            ; A = NOT A (complement)
+CPL C            ; C = NOT C (complement carry)
+
+; Rotate
+RL A             ; Rotate A left (bit 7 → bit 0)
+RR A             ; Rotate A right (bit 0 → bit 7)
+RLC A            ; Rotate A left through carry
+RRC A            ; Rotate A right through carry
+
+; Swap
+SWAP A           ; Swap high and low nibbles of A
+</code></pre>
+<h3>6.5 Bit Manipulation Instructions</h3>
+<pre><code class="language-assembly">; Set bit
+SETB C           ; Set carry flag
+SETB bit         ; Set the specified bit to 1
+SETB 05H         ; Set bit 05H to 1
+
+; Clear bit
+CLR C            ; Clear carry flag
+CLR bit          ; Clear the specified bit to 0
+CLR 05H          ; Clear bit 05H to 0
+
+; Test and branch
+JB bit, rel      ; Jump if bit = 1
+JNB bit, rel     ; Jump if bit = 0
+JBC bit, rel     ; Jump if bit = 1, then clear bit
+
+; Bit operations with accumulator
+ANL C, bit       ; C = C AND bit
+ANL C, /bit      ; C = C AND NOT(bit)
+ORL C, bit       ; C = C OR bit
+ORL C, /bit      ; C = C OR NOT(bit)
+</code></pre>
+<h3>6.6 Branch Instructions</h3>
+<pre><code class="language-assembly">; Unconditional jumps
+SJMP rel         ; Short jump (relative, -128 to +127)
+LJMP addr16      ; Long jump (absolute, 16-bit address)
+AJMP addr11      ; Absolute jump (11-bit address within 2 KB page)
+RET              ; Return from subroutine
+RETI             ; Return from interrupt
+
+; Conditional jumps based on accumulator
+JZ rel           ; Jump if A = 0
+JNZ rel          ; Jump if A ≠ 0
+CJNE A, #data, rel  ; Compare A with data, jump if not equal
+CJNE A, direct, rel  ; Compare A with direct address, jump if not equal
+
+; Jump based on carry
+JC rel           ; Jump if carry = 1
+JNC rel          ; Jump if carry = 0
+
+; Jump based on lower 4 bits of A
+DJNZ Rn, rel     ; Decrement Rn, jump if not zero
+DJNZ direct, rel  ; Decrement direct, jump if not zero
+
+; Relative jump (signed)
+SJMP rel         ; PC = PC + 2 + rel
+</code></pre>
+<h3>6.7 Machine Control Instructions</h3>
+<pre><code class="language-assembly">NOP              ; No operation (1 cycle)
+RET              ; Return from subroutine
+RETI             ; Return from interrupt
+END              ; End of program (assembler directive)
+</code></pre>
+<hr>
+<h2>7. Assembly Language Programming</h2>
+<h3>7.1 Program Structure</h3>
+<pre><code class="language-assembly">; Program header
+; Program: Description
+; Author: Name
+; Date: Date
+; Description: What the program does
+
+ORG 0000H         ; Assembly origin (start address)
+START:
+    ; Program code here
+    MOV A, #0FFH  ; Load FFH into A
+    MOV P1, A     ; Send to Port 1
+    SJMP &lt;span class=&quot;math-src&quot; data-math=&quot;0&quot;&gt;&lt;/span&gt; = current address)
+END               ; End of assembly
+</code></pre>
+<h3>7.2 Common Directives</h3>
+<table>
+<thead>
+<tr>
+<th>Directive</th>
+<th>Description</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ORG</strong></td>
+<td>Set program origin address</td>
+<td><code>ORG 0000H</code></td>
+</tr>
+<tr>
+<td><strong>END</strong></td>
+<td>End of assembly program</td>
+<td><code>END</code></td>
+</tr>
+<tr>
+<td><strong>DB</strong></td>
+<td>Define byte</td>
+<td><code>TABLE: DB 1, 2, 3</code></td>
+</tr>
+<tr>
+<td><strong>DW</strong></td>
+<td>Define word</td>
+<td><code>COUNT DW 100</code></td>
+</tr>
+<tr>
+<td><strong>EQU</strong></td>
+<td>Equate symbol to value</td>
+<td><code>FLAG EQU 20H</code></td>
+</tr>
+<tr>
+<td><strong>BIT</strong></td>
+<td>Define bit address</td>
+<td><code>LED BIT P1.0</code></td>
+</tr>
+<tr>
+<td><strong>;</strong></td>
+<td>Single-line comment</td>
+<td><code>; This is a comment</code></td>
+</tr>
+</tbody>
+</table>
+<h3>7.3 Sample Programs</h3>
+<p><strong>Program 1: Blink LED on P1</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+START:
+    MOV P1, #00H      ; Turn on all LEDs (active low)
+    ACALL DELAY       ; Call delay
+    MOV P1, #0FFH     ; Turn off all LEDs
+    ACALL DELAY       ; Call delay
+    SJMP START        ; Repeat
+
+DELAY:                ; Delay subroutine
+    MOV R6, #02H
+D1:  MOV R7, #0FFH
+D2:  DJNZ R7, D2     ; Inner loop
+     DJNZ R6, D1     ; Outer loop
+     RET             ; Return to caller
+END
+</code></pre>
+<p><strong>Program 2: Add two numbers</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+    MOV R1, #25H      ; First number
+    MOV R2, #34H      ; Second number
+    MOV A, R1         ; A = 25H
+    ADD A, R2         ; A = 25H + 34H = 59H
+    MOV R3, A         ; Store result in R3
+    SJMP $
+END
+</code></pre>
+<p><strong>Program 3: Find largest of 3 numbers</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+    MOV R1, #50H      ; First number
+    MOV R2, #80H      ; Second number
+    MOV R3, #60H      ; Third number
+    MOV A, R1         ; A = 50H
+    CLR C
+    SUBB A, R2        ; Compare A with R2
+    JC NUM2_LARGER    ; If CY=1, R2 &gt; A
+    MOV A, R1
+    CLR C
+    SUBB A, R3        ; Compare A with R3
+    JC NUM3_LARGER    ; If CY=1, R3 &gt; A
+    SJMP DISPLAY      ; R1 is largest
+NUM2_LARGER:
+    MOV A, R2
+    CLR C
+    SUBB A, R3
+    JC NUM3_LARGER
+    SJMP DISPLAY
+NUM3_LARGER:
+    MOV A, R3
+DISPLAY:
+    MOV P1, A         ; Display result on P1
+    SJMP $
+END
+</code></pre>
+<hr>
+<h2>8. Solved Examples</h2>
+<p><strong>Example 1:</strong> Write an 8051 assembly program to toggle all pins of Port 1 continuously.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+START:
+    MOV P1, #00H      ; Set all pins low
+    ACALL DELAY
+    MOV P1, #0FFH     ; Set all pins high
+    ACALL DELAY
+    SJMP START        ; Repeat
+
+DELAY:
+    MOV R6, #02H
+D1:  MOV R7, #0FFH
+D2:  DJNZ R7, D2
+     DJNZ R6, D1
+     RET
+END
+</code></pre>
+<p><strong>Example 2:</strong> Write a program to add two 8-bit numbers stored at 30H and 31H, store result at 32H.</p>
+<p><strong>Solution:</strong></p>
+<pre><code class="language-assembly">ORG 0000H
+    MOV DPTR, #30H    ; Point to first number
+    MOVX A, @DPTR     ; A = content[30H]
+    INC DPTR          ; Point to second number
+    MOV R1, A         ; Save first number
+    MOVX A, @DPTR     ; A = content[30H+1]
+    ADD A, R1         ; A = content[30H] + content[31H]
+    MOV 32H, A        ; Store result at 32H
+    SJMP $
+END
+</code></pre>
+<p><strong>Example 3:</strong> Identify the addressing mode used in the following instructions:</p>
+<p><strong>Solution:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Instruction</th>
+<th>Addressing Mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MOV A, #20H</td>
+<td>Immediate</td>
+</tr>
+<tr>
+<td>MOV A, 30H</td>
+<td>Direct</td>
+</tr>
+<tr>
+<td>MOV A, R1</td>
+<td>Register</td>
+</tr>
+<tr>
+<td>MOV A, @R0</td>
+<td>Register Indirect</td>
+</tr>
+<tr>
+<td>MOVC A, @A+DPTR</td>
+<td>Indexed</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>9. Exam Preparation Tips</h2>
+<p><strong>High-Yield Topics (Focus on these):</strong>
+1. <strong>8051 architecture and pin diagram</strong> — Diagram-based, very important
+2. <strong>Memory organization</strong> — Internal and external
+3. <strong>SFRs</strong> — Important registers and their addresses
+4. <strong>Addressing modes</strong> — All 5 modes with examples
+5. <strong>Instruction set</strong> — Classification and examples
+6. <strong>Assembly programs</strong> — LED blinking, addition, delay</p>
+<p><strong>Expected Question Distribution:</strong>
+- <strong>2 marks:</strong> Define microcontroller; What is SFR?; Define 8051
+- <strong>5 marks:</strong> Explain 8051 memory organization; Explain addressing modes; Differentiate microprocessor and microcontroller
+- <strong>10 marks:</strong> Draw and explain 8051 architecture; Explain instruction set with examples; Write assembly programs for LED blinking and addition</p>
+<p><strong>Common Mistakes to Avoid:</strong>
+- ❌ Forgetting that P0 needs external pull-ups when used as I/O
+- ❌ Confusing internal and external memory addresses
+- ❌ Not understanding the difference between SJMP, LJMP, and AJMP
+- ❌ Forgetting that MUL and DIV affect the carry flag
+- ❌ Confusing direct addressing with register indirect addressing
+- ❌ Not writing the delay subroutine correctly</p>
+<hr>
+<h2>10. Quick Revision Checklist</h2>
+<ul>
+<li>[ ] Can I explain the difference between microprocessor and microcontroller?</li>
+<li>[ ] Can I draw and explain the 8051 block diagram?</li>
+<li>[ ] Can I list all 40 pins and their functions?</li>
+<li>[ ] Can I explain 8051 memory organization (program and data)?</li>
+<li>[ ] Can I list and explain important SFRs?</li>
+<li>[ ] Can I explain all 5 I/O ports and their alternate functions?</li>
+<li>[ ] Can I explain all 5 addressing modes with examples?</li>
+<li>[ ] Can I classify all instruction categories?</li>
+<li>[ ] Can I write data transfer instructions?</li>
+<li>[ ] Can I write arithmetic instructions (ADD, SUBB, MUL, DIV)?</li>
+<li>[ ] Can I write logical instructions (AND, OR, XOR, rotate)?</li>
+<li>[ ] Can I write bit manipulation instructions (SETB, CLR, JB, JNB)?</li>
+<li>[ ] Can I write branch instructions (SJMP, LJMP, JZ, JNZ)?</li>
+<li>[ ] Can I write assembly programs (LED blink, add, delay)?</li>
+<li>[ ] Can I explain assembly directives (ORG, END, DB, EQU)?</li>
+</ul>
+<hr>
+<p><em>Notes prepared for B.Tech/M.Tech CSE (Cyber Security) Semester III — National Forensic Sciences University.</em></p></div></section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span>National Forensic Sciences University, B.Tech / M.Tech CSE (Cyber Security), Semester III</span>
+    <span>Built from the course syllabus and unit notes. Session W.E.F. 2025-26.</span>
+  </div>
+</footer>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../src/app.js"></script>
+</body>
+</html>
